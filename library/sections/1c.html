@@ -1,0 +1,903 @@
+<style>
+/* 1c: hero effects. Taller stages, content laid out absolutely. */
+#d-1c-01 .stage,#d-1c-02 .stage,#d-1c-03 .stage,#d-1c-04 .stage,#d-1c-05 .stage,#d-1c-06 .stage,#d-1c-07 .stage,#d-1c-08 .stage,#d-1c-09 .stage{height:320px;padding:0;display:block}
+#d-1c-02 .after .stage,#d-1c-03 .after .stage,#d-1c-04 .after .stage,#d-1c-06 .after .stage,#d-1c-07 .after .stage{touch-action:pan-y}
+#d-1c-02 .stage,#d-1c-06 .stage,#d-1c-07 .stage,#d-1c-08 .stage{-webkit-user-select:none;user-select:none}
+#d-1c-03 canvas,#d-1c-04 canvas,#d-1c-05 canvas{position:absolute;inset:0;width:100%;height:100%;display:block}
+#d-1c-06 .vh,#d-1c-08 .vh,#d-1c-09 .vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+#d-1c-05 .hit,#d-1c-07 .hit{position:absolute;inset:0;width:100%;height:100%;padding:0;border:0;border-radius:10px;background:none;outline-offset:-4px}
+
+/* 01 exploded view */
+#d-1c-01 .ex{position:absolute;inset:0;--cx:clamp(84px,37%,190px);--by:250px;--gap:6px}
+#d-1c-01 .ex.open{--gap:24px}
+#d-1c-01 .hl{position:absolute;left:18px;top:48px;margin:0;font:900 28px/1.02 Nunito,sans-serif}
+#d-1c-01 .sub{position:absolute;left:18px;top:112px;margin:0;font:700 13px/1.3 Nunito,sans-serif;color:#287ACA}
+#d-1c-01 .floor{position:absolute;left:calc(var(--cx) - 64px);top:calc(var(--by) + 16px);width:128px;height:28px;border-radius:50%;background:radial-gradient(closest-side,rgba(9,40,73,.22),rgba(9,40,73,0))}
+#d-1c-01 .iso{position:absolute;left:calc(var(--cx) - 35px);top:calc(var(--by) - 35px);width:70px;height:70px;transform-style:preserve-3d;transform:rotateX(58deg) rotateZ(45deg);pointer-events:none}
+#d-1c-01 .ly{position:absolute;inset:0;border-radius:12px;display:grid;place-items:center;transform:translateZ(calc(var(--i) * var(--gap)));transition:transform .8s cubic-bezier(.22,1,.36,1) calc(var(--i) * 35ms)}
+#d-1c-01 .l0{background:linear-gradient(135deg,#4aa3ea,#287ACA);box-shadow:6px 6px 0 #1b5c9e}
+#d-1c-01 .l1{background:rgba(118,221,255,.45);box-shadow:6px 6px 0 rgba(40,122,202,.45)}
+#d-1c-01 .l1 em{width:28px;height:28px;border-radius:6px;background:linear-gradient(135deg,#fff,#76DDFF 55%,#287ACA);box-shadow:3px 3px 0 #1b5c9e}
+#d-1c-01 .l2{padding:6px;border:2px solid #76DDFF;background:radial-gradient(circle,#287ACA 2.2px,transparent 2.8px) 0 0/25% 16.666% content-box,rgba(232,252,255,.75);box-shadow:6px 6px 0 rgba(118,221,255,.6)}
+#d-1c-01 .l3{border:2px solid #fff;background:rgba(255,255,255,.55);box-shadow:6px 6px 0 rgba(191,248,255,.8)}
+#d-1c-01 .l3 b{font:900 30px/1 Nunito,sans-serif;color:#092849;transform:rotate(-45deg)}
+#d-1c-01 .l4{border:2px solid #fff;background:linear-gradient(135deg,rgba(255,255,255,.9),rgba(191,248,255,.35));box-shadow:6px 6px 0 rgba(118,221,255,.5)}
+#d-1c-01 .lbl{list-style:none;margin:0;padding:0}
+#d-1c-01 .lbl li{position:absolute;left:calc(var(--cx) + 52px);top:calc(var(--by) - var(--i) * 20.35px - 9px);display:flex;align-items:center;gap:6px;font:800 12px/18px Nunito,sans-serif;white-space:nowrap;opacity:0;transform:translateX(-8px);transition:opacity .2s,transform .2s;pointer-events:none}
+#d-1c-01 .lbl li::before{content:"";width:16px;height:1.5px;background:currentColor;opacity:.6}
+#d-1c-01 .ex.open .lbl li{opacity:1;transform:none;transition:opacity .4s calc(.3s + (4 - var(--i)) * 60ms),transform .6s cubic-bezier(.22,1,.36,1) calc(.3s + (4 - var(--i)) * 60ms)}
+#d-1c-01 .hit{position:absolute;left:calc(var(--cx) - 80px);top:136px;width:160px;height:172px;padding:0;border:0;border-radius:24px;background:none}
+
+/* 02 before/after hero */
+#d-1c-02 .stage{--x:0px}
+#d-1c-02 .lay{position:absolute;inset:0}
+#d-1c-02 .lay svg{position:absolute;inset:0;width:100%;height:100%;display:block}
+#d-1c-02 .copy{position:absolute;left:18px;top:50px}
+#d-1c-02 .hl{margin:0;font:800 46px/.9 "Barlow Condensed",sans-serif;text-transform:uppercase;color:#09283a}
+#d-1c-02 .hl em{font-style:normal}
+#d-1c-02 .sub{margin:8px 0 12px;font:500 13px/1.35 "DM Sans",sans-serif;color:#1d4b5f}
+#d-1c-02 .cta{display:inline-block;padding:7px 13px;border-radius:99px;background:#09283a;color:#f7fbf7;font:700 12px/1 "DM Sans",sans-serif}
+#d-1c-02 .dusk .hl{color:#f7fbf7}
+#d-1c-02 .dusk .hl em{color:#ffbf47}
+#d-1c-02 .dusk .sub{color:#ffe7c2}
+#d-1c-02 .dusk .cta{color:#ffbf47}
+#d-1c-02 .pill{position:absolute;bottom:12px;padding:3px 9px;border-radius:99px;font:700 11px/1.4 "DM Sans",sans-serif;letter-spacing:.08em;text-transform:uppercase}
+#d-1c-02 .day .pill{left:12px;background:#09283a;color:#f7fbf7}
+#d-1c-02 .dusk .pill{right:12px;background:#ffbf47;color:#09283a}
+#d-1c-02 .win{position:absolute;inset:0;overflow:hidden;transform:translateX(var(--x));will-change:transform}
+#d-1c-02 .win>.lay{transform:translateX(calc(-1 * var(--x)));will-change:transform}
+#d-1c-02 .line{position:absolute;top:0;bottom:0;left:-1px;width:2px;background:#f7fbf7;box-shadow:0 0 0 1px rgba(9,40,58,.15);transform:translateX(var(--x));will-change:transform;pointer-events:none}
+#d-1c-02 .knob{position:absolute;left:-21px;top:calc(50% - 21px);width:42px;height:42px;padding:0;border:0;border-radius:50%;background:#f7fbf7;color:#09283a;box-shadow:0 4px 14px rgba(9,40,58,.35);display:grid;place-items:center;transform:translateX(var(--x));will-change:transform;touch-action:none;cursor:ew-resize}
+
+/* 03 liquid distortion */
+#d-1c-03 .stage{background:#0b2f55}
+
+/* 04 particle portrait */
+#d-1c-04 .stage{background:radial-gradient(120% 90% at 70% 60%,#0f3b66,#071d33);color:#E8FCFF}
+#d-1c-04 .copy,#d-1c-05 .copy{position:absolute;left:18px;top:48px;pointer-events:none}
+#d-1c-04 .kick{margin:0 0 6px;font:700 10px/1 "JetBrains Mono",monospace;letter-spacing:.14em;text-transform:uppercase;color:#76DDFF}
+#d-1c-04 .hl{margin:0;font:900 26px/1.02 Nunito,sans-serif}
+#d-1c-04 .hl em{font-style:normal;color:#FFDA69}
+#d-1c-04 .sub{margin:8px 0 0;max-width:11em;font:600 12px/1.35 Nunito,sans-serif;color:#9fd8f0}
+
+/* 05 dither explosion */
+#d-1c-05 .stage{background:radial-gradient(130% 100% at 70% 55%,#0d2a45,#040d17);color:#f7fbf7}
+#d-1c-05 .hl{margin:0;font:900 28px/1.02 Nunito,sans-serif}
+#d-1c-05 .sub{margin:8px 0 0;font:500 11px/1.35 "JetBrains Mono",monospace;color:#76DDFF}
+#d-1c-05 .hit{cursor:crosshair}
+
+/* 06 magnetic type */
+#d-1c-06 .mg{position:absolute;inset:0;container-type:inline-size;background:radial-gradient(circle,rgba(247,251,247,.09) 1px,transparent 1.5px) 0 0/14px 14px}
+#d-1c-06 .kick{position:absolute;left:18px;top:50px;margin:0;font:700 11px/1 "DM Sans",sans-serif;letter-spacing:.16em;text-transform:uppercase;color:#72e1cf}
+#d-1c-06 .hl{position:absolute;left:18px;top:70px;margin:0;font:800 min(80px,22cqw)/.92 "Barlow Condensed",sans-serif;color:#f7fbf7}
+#d-1c-06 .w{white-space:nowrap}
+#d-1c-06 .ch{display:inline-block}
+#d-1c-06 .after .ch{will-change:transform}
+#d-1c-06 .sub{position:absolute;left:18px;bottom:20px;margin:0;font:500 13px/1.4 "DM Sans",sans-serif;color:#cfe3e8}
+#d-1c-06 .halo{position:absolute;left:0;top:0;width:150px;height:150px;margin:-75px 0 0 -75px;border-radius:50%;pointer-events:none;background:radial-gradient(circle,#ff755e 1.4px,transparent 1.9px) 0 0/10px 10px;-webkit-mask-image:radial-gradient(closest-side,#000 20%,rgba(0,0,0,.35) 60%,transparent);mask-image:radial-gradient(closest-side,#000 20%,rgba(0,0,0,.35) 60%,transparent);will-change:transform}
+
+/* 07 spotlight reveal */
+@property --k1c-r{syntax:'<length>';inherits:false;initial-value:62px}
+#d-1c-07 .sp,#d-1c-07 .fr,#d-1c-07 .bp{position:absolute;inset:0}
+#d-1c-07 .bp{color:#fff;background:linear-gradient(rgba(255,255,255,.13) 1px,transparent 1px) 0 0/16px 16px,linear-gradient(90deg,rgba(255,255,255,.13) 1px,transparent 1px) 0 0/16px 16px,#1446b8;--k1c-r:62px;clip-path:circle(var(--k1c-r) at var(--x,50%) var(--y,50%));transition:--k1c-r .7s cubic-bezier(.22,1,.36,1);pointer-events:none}
+#d-1c-07 .sp.full .bp{--k1c-r:620px}
+#d-1c-07 .hl{position:absolute;left:18px;top:50px;margin:0;font:900 30px/1.02 Nunito,sans-serif}
+#d-1c-07 .bp .hl{color:transparent;-webkit-text-stroke:1.2px #fff}
+#d-1c-07 .sub{position:absolute;left:18px;top:120px;margin:0;font:700 13px/1.3 Nunito,sans-serif;color:#287ACA}
+#d-1c-07 .bp .sub{font:500 11px/1.3 "JetBrains Mono",monospace;color:#d6e4ff;top:122px}
+#d-1c-07 .cube{position:absolute;right:14px;top:146px;width:132px;height:142px;overflow:visible}
+#d-1c-07 .ring{position:absolute;left:0;top:0;width:124px;height:124px;margin:-62px 0 0 -62px;border-radius:50%;border:1.5px solid rgba(255,255,255,.9);box-shadow:0 0 0 1px rgba(9,40,73,.25),0 10px 30px rgba(9,40,73,.25);pointer-events:none;will-change:transform;transition:opacity .3s}
+#d-1c-07 .sp.full .ring{opacity:0}
+#d-1c-07 .hit{cursor:pointer}
+
+/* 08 gravity headline */
+#d-1c-08 .gv{position:absolute;inset:0;container-type:inline-size}
+#d-1c-08 .kick{position:absolute;left:18px;top:50px;margin:0;font:800 12px/1 Nunito,sans-serif;letter-spacing:.14em;text-transform:uppercase;color:#287ACA}
+#d-1c-08 .hl{position:absolute;left:0;right:0;top:118px;margin:0;text-align:center;font:900 min(66px,17cqw)/1 Nunito,sans-serif;color:#092849}
+#d-1c-08 .ground{position:absolute;left:14px;right:14px;bottom:20px;height:2px;border-radius:2px;background:rgba(9,40,73,.18)}
+#d-1c-08 .after .hl{top:0;bottom:0}
+#d-1c-08 .after .ch{position:absolute;left:0;top:0;touch-action:none;cursor:grab;will-change:transform}
+#d-1c-08 .after .ch:active{cursor:grabbing}
+
+/* 09 split-flap headline */
+#d-1c-09 .sf{position:absolute;inset:0;padding-top:24px;display:flex;flex-direction:column;align-items:center;justify-content:center;container-type:inline-size}
+#d-1c-09 .kick{margin:0 0 12px;font:600 16px/1 "DM Sans",sans-serif;color:#f7fbf7}
+#d-1c-09 .board{margin:0}
+#d-1c-09 .tiles{display:flex;gap:3px}
+#d-1c-09 .tl{--tw:min(34px,calc((100cqw - 56px) / 10));--th:calc(var(--tw) * 1.45);position:relative;width:var(--tw);height:var(--th);perspective:180px;border-radius:4px;box-shadow:0 3px 0 rgba(0,0,0,.35);font:800 calc(var(--th) * .72)/var(--th) "Barlow Condensed",sans-serif;color:#f7fbf7;text-align:center}
+#d-1c-09 .tl::after{content:"";position:absolute;left:0;right:0;top:calc(50% - .5px);height:1px;background:rgba(4,16,24,.7);z-index:2}
+#d-1c-09 .h{position:absolute;left:0;right:0;height:50%;overflow:hidden;backface-visibility:hidden}
+#d-1c-09 .h>span{display:block;height:var(--th)}
+#d-1c-09 .top,#d-1c-09 .ft{top:0;border-radius:4px 4px 0 0;background:linear-gradient(#21506a,#1a4459);transform-origin:50% 100%}
+#d-1c-09 .bot,#d-1c-09 .fb{bottom:0;border-radius:0 0 4px 4px;background:linear-gradient(#173d52,#123245);transform-origin:50% 0}
+#d-1c-09 .bot>span,#d-1c-09 .fb>span{transform:translateY(-50%)}
+#d-1c-09 .ft{transform:rotateX(-90deg)}
+#d-1c-09 .fb{transform:rotateX(90deg)}
+#d-1c-09 .sub{margin:16px 0 0;padding:0 12px;font:700 10px/1.3 "DM Sans",sans-serif;letter-spacing:.18em;text-transform:uppercase;color:#ffbf47;text-align:center}
+</style>
+
+<article class="d" id="d-1c-01" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">1</span>
+    <h3>Exploded view</h3>
+    <p class="d-what">The object splits into labelled layers on scroll or hover, so people see how it's built, not just its surface.</p>
+    <p class="d-fit"><b>With care</b> On the Ice Cave explanation screen a tap could split the 24 cube into its factor-grid layers; keep scroll-driven motion out of the game itself.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Scroll the cube to mid-screen, then hover or tap it on both sides.</p>
+    </div>
+    <pre class="d-code"><code>.layer { transform: translateZ(calc(var(--i) * var(--gap)));
+         transition: transform .8s cubic-bezier(.22,1,.36,1); }
+.cube:hover, .cube.open { --gap: 24px; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-02" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">2</span>
+    <h3>Before/after hero</h3>
+    <p class="d-what">One hero, two looks: a divider wipes between them as you drag, so the page shows its range in one screen.</p>
+    <p class="d-fit"><b>With care</b> A Last Light recap card could wipe between the island before and after the rescue, with a big handle for small fingers.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Drag across both heroes, or watch the divider drift on its own.</p>
+    </div>
+    <pre class="d-code"><code>.sunset { transform: translateX(var(--x)); overflow: hidden; }
+.sunset &gt; .scene { transform: translateX(calc(-1 * var(--x))); }
+hero.onpointermove = e =&gt; hero.style.setProperty('--x', e.clientX - rect.left + 'px');</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-03" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">3</span>
+    <h3>Liquid distortion</h3>
+    <p class="d-what">The hero ripples like water under the pointer, so a flat background feels alive and touchable.</p>
+    <p class="d-fit"><b>With care</b> Only as water behind the Ice Cave title screen; never over question text, because warped words are hard for young readers.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Move or drag a finger over both headlines.</p>
+    </div>
+    <pre class="d-code"><code>const a = 9 * (1 - d / R) ** 2 * Math.sin(d * .3 - t * 5);   // ripple
+const sx = x - ux * a - vx * g, sy = y - uy * a - vy * g;    // + pointer drag
+out[k] = src[(sy | 0) * W + (sx | 0)];                       // displaced pixel</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-04" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">4</span>
+    <h3>Particle portrait</h3>
+    <p class="d-what">The figure is a thousand dots that scatter from the pointer and spring back, so the hero rewards poking.</p>
+    <p class="d-fit"><b>With care</b> The guide bird on the Ice Cave title screen could scatter into frost when tapped; keep it under 1,000 dots for school tablets.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Move or drag a finger through both birds.</p>
+    </div>
+    <pre class="d-code"><code>if (d &lt; 56) { const f = (1 - d / 56) ** 2 * 3.2; p.vx += dx / d * f; p.vy += dy / d * f; }
+p.vx = (p.vx + (p.hx - p.x) * .045) * .86;   // spring home, damped
+p.x += p.vx;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-05" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">5</span>
+    <h3>Dither explosion</h3>
+    <p class="d-what">A dithered planet bursts into streaking dots on tap and re-forms, turning a still graphic into a small event.</p>
+    <p class="d-fit"><b>Skip</b> The 1-bit dither look clashes with our glossy ice and sunset art, and the crystal pop already gives us the reward moment.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap or click anywhere on both planets.</p>
+    </div>
+    <pre class="d-code"><code>const on = light &gt; (BAYER[(gy % 4) * 4 + gx % 4] + .5) / 16;  // 4×4 ordered dither
+dot.vx += dx / dist * (6 + Math.random() * 14);              // burst
+dot.vx = (dot.vx + (dot.hx - dot.x) * .03) * .86;            // re-form</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-06" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">6</span>
+    <h3>Magnetic type</h3>
+    <p class="d-what">Headline letters lean away from the pointer and spring back, so the type itself feels physical.</p>
+    <p class="d-fit"><b>With care</b> The Last Light title logo could lean away from a finger; never on question or keypad text, which must stay still.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Move or drag a finger over both headlines.</p>
+    </div>
+    <pre class="d-code"><code>const f = Math.max(0, 1 - d / 110) ** 2;
+l.vx = (l.vx + (dx / d * f * 44 - l.x) * .16) * .72;  l.x += l.vx;
+el.style.transform = `translate(${l.x}px, ${l.y}px) rotate(${l.r}deg)`;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-07" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">7</span>
+    <h3>Spotlight reveal</h3>
+    <p class="d-what">A spotlight follows the pointer and uncovers a hidden blueprint layer underneath, showing what the hero is made of.</p>
+    <p class="d-fit"><b>Yes</b> An Ice Cave hint lens: drag it over a cube to see the 4 × 6 grid and the factor pairs hiding inside 24.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Move over both heroes, then click or tap to open the whole blueprint.</p>
+    </div>
+    <pre class="d-code"><code>@property --r { syntax: '&lt;length&gt;'; inherits: false; initial-value: 62px; }
+.blueprint { clip-path: circle(var(--r) at var(--x) var(--y));
+             transition: --r .7s cubic-bezier(.22,1,.36,1); }
+.hero.full .blueprint { --r: 620px; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-08" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">8</span>
+    <h3>Gravity headline</h3>
+    <p class="d-what">Letters drop in with real gravity, bounce, and can be flicked around, so the headline becomes a toy.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light finale could drop RESCUED letter by letter for kids to toss around, while the Next button stays still.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press Play both, then grab a letter and toss it.</p>
+      <button type="button" class="d-play">Play both</button>
+    </div>
+    <pre class="d-code"><code>l.vy += .55;  l.x += l.vx;  l.y += l.vy;           // gravity
+if (l.y &gt; floor) { l.y = floor; l.vy *= -.42; l.vx *= .9; l.va = l.vx / l.r * .3; }
+// on release: l.vx = pointer.vx; l.vy = pointer.vy;   // toss</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1c-09" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">9</span>
+    <h3>Split-flap headline</h3>
+    <p class="d-what">Letters flip through characters like a departure board before landing on the word, building a beat of anticipation.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light mission brief and map, where NEXT MISSION flips to KITE POINT before the crew sets off.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press Play both to fly to the next mission.</p>
+      <button type="button" class="d-play">Play both</button>
+    </div>
+    <pre class="d-code"><code>top.animate([{ transform: 'rotateX(0)' }, { transform: 'rotateX(-90deg)' }],
+  { duration: 35, easing: 'ease-in', fill: 'forwards' });
+bottom.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0)' }],
+  { duration: 35, delay: 35, easing: 'ease-out', fill: 'both' });</code></pre>
+  </div>
+</article>
+
+<script>
+{
+  const $ = (s, r = document) => r.querySelector(s);
+  const clamp = (v, a, b) => (v < a ? a : v > b ? b : v);
+  const now = () => performance.now();
+  const dprOf = max => Math.min(max, window.devicePixelRatio || 1);
+
+  /* re-run cb once the canvas / measured fonts have arrived */
+  const fontsReady = cb => {
+    if (!document.fonts) return;
+    Promise.all(['900 40px Nunito', '800 40px "Barlow Condensed"'].map(f => document.fonts.load(f).catch(() => {}))).then(() => cb());
+    document.fonts.ready.then(() => cb());
+  };
+
+  /* rAF loop that only runs while the article is on screen; dt is measured in 60 fps frames */
+  const loop = (art, step) => {
+    let raf = 0, last = 0;
+    const tick = t => { raf = requestAnimationFrame(tick); const dt = last ? Math.min(3, (t - last) / 16.667) : 1; last = t; step(t / 1000, dt); };
+    DD.inView(art, v => {
+      if (v && !raf) { last = 0; raf = requestAnimationFrame(tick); }
+      else if (!v && raf) { cancelAnimationFrame(raf); raf = 0; }
+    });
+  };
+
+  /* pointer on a stage: mouse hover or a dragging finger; glides along idle(t, w, h) when nobody points */
+  const pointer = (stage, idle, hold = 1200) => {
+    const p = { x: 0, y: 0, vx: 0, vy: 0, tx: 0, ty: 0, w: stage.clientWidth, h: stage.clientHeight, on: false, t: -1e9, init: false, live: false };
+    new ResizeObserver(() => { p.w = stage.clientWidth; p.h = stage.clientHeight; }).observe(stage);
+    const set = e => { const r = stage.getBoundingClientRect(); p.tx = e.clientX - r.left; p.ty = e.clientY - r.top; p.t = now(); p.on = true; };
+    const off = () => { p.on = false; p.t = now(); };
+    stage.addEventListener('pointermove', set);
+    stage.addEventListener('pointerdown', set);
+    stage.addEventListener('pointerleave', off);
+    stage.addEventListener('pointercancel', off);
+    stage.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') off(); });
+    p.step = (t, dt) => {
+      p.live = p.on || now() - p.t < hold;
+      const [gx, gy] = p.live ? [p.tx, p.ty] : idle(DD.reduced ? 0 : t, p.w, p.h);
+      if (!p.init) { p.x = gx; p.y = gy; p.init = true; }
+      const k = 1 - Math.pow(p.live ? .65 : .95, dt);
+      const nx = p.x + (gx - p.x) * k, ny = p.y + (gy - p.y) * k;
+      p.vx = (nx - p.x) / dt; p.vy = (ny - p.y) / dt; p.x = nx; p.y = ny;
+    };
+    return p;
+  };
+
+  /* 01 exploded view: CSS 3D layers, opened by scrolling to mid-screen, hover or tap */
+  {
+    const id = 'd-1c-01';
+    const L = [['Ice base', ''], ['Crystal', '<em></em>'], ['4 × 6 grid', ''], ['Number 24', '<b>24</b>'], ['Frost glass', '']];
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<div class="ex"><p class="hl">Built in<br>layers.</p><p class="sub">One ice cube, five parts.</p><span class="floor"></span>` +
+        `<div class="iso" role="img" aria-label="An ice cube made of five stacked layers">${L.map((l, i) => `<i class="ly l${i}" style="--i:${i}">${l[1]}</i>`).join('')}</div>` +
+        (after ? `<ul class="lbl">${L.map((l, i) => `<li style="--i:${i}">${l[0]}</li>`).reverse().join('')}</ul><button type="button" class="hit" aria-label="Take the ice cube apart" aria-pressed="false"></button>` : '') + `</div>`;
+    });
+    const st = $(`#${id} .after .stage`), ex = st.querySelector('.ex'), hit = st.querySelector('.hit');
+    let band = false, hover = false, manual = null;
+    const apply = () => { const o = manual ?? (band || hover); ex.classList.toggle('open', o); hit.setAttribute('aria-pressed', String(o)); };
+    if (!DD.reduced) new IntersectionObserver(es => { band = es[es.length - 1].isIntersecting; manual = null; apply(); }, { rootMargin: '-30% 0px -30% 0px' }).observe(st);
+    hit.addEventListener('pointerenter', e => { if (e.pointerType === 'mouse') { hover = true; apply(); } });
+    hit.addEventListener('pointerleave', e => { if (e.pointerType === 'mouse') { hover = false; manual = null; apply(); } });
+    hit.addEventListener('click', () => { manual = !ex.classList.contains('open'); apply(); });
+  }
+
+  /* 02 before/after hero: island by day, wiped to sunset by a divider (compositor-only transforms) */
+  {
+    const id = 'd-1c-02', art = document.getElementById(id);
+    let n = 0;
+    const scene = dusk => {
+      const u = 'k1c2s' + (n++);
+      const c = dusk
+        ? { sky: ['#102f45', '#5a3a5c', '#ff755e', '#ffbf47'], sea: ['#1d4b5f', '#09283a'], cloud: '#ff9a7a', land: '#0b2233', grass: '#0b2233', tower: '#0b2233', stripe: '#0b2233', roof: '#0b2233', trunk: '#0b2233', leaf: '#0b2233' }
+        : { sky: ['#6fc6f2', '#93d6f6', '#c6eefb', '#E8FCFF'], sea: ['#3cc3e6', '#1b86b8'], cloud: '#ffffff', land: '#ffd98a', grass: '#56c98a', tower: '#f7fbf7', stripe: '#ff755e', roof: '#1d4b5f', trunk: '#b07a45', leaf: '#2fae6b' };
+      const sun = dusk
+        ? '<circle cx="250" cy="224" r="62" fill="#ffbf47" opacity=".22"/><circle cx="250" cy="224" r="40" fill="#ffbf47"/>'
+        : '<circle cx="356" cy="74" r="40" fill="#FFDA69" opacity=".3"/><circle cx="356" cy="74" r="24" fill="#FFDA69"/>';
+      const waves = dusk
+        ? '<path d="M222 236h56M232 248h36M240 260h20M246 272h8" stroke="#ffbf47" stroke-width="3" stroke-linecap="round"/>'
+        : '<path d="M170 248h40M226 266h56M176 290h34M300 298h60" stroke="#fff" stroke-opacity=".55" stroke-width="2.5" stroke-linecap="round"/>';
+      return `<svg viewBox="0 0 400 320" preserveAspectRatio="xMaxYMax slice" aria-hidden="true"><defs>` +
+        `<linearGradient id="${u}k" x1="0" y1="0" x2="0" y2="1">${c.sky.map((s, i) => `<stop offset="${i / 3}" stop-color="${s}"/>`).join('')}</linearGradient>` +
+        `<linearGradient id="${u}s" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="${c.sea[0]}"/><stop offset="1" stop-color="${c.sea[1]}"/></linearGradient>` +
+        `<linearGradient id="${u}b" x1="1" y1="0" x2="0" y2="0"><stop offset="0" stop-color="#ffbf47" stop-opacity=".6"/><stop offset="1" stop-color="#ffbf47" stop-opacity="0"/></linearGradient></defs>` +
+        `<rect width="400" height="232" fill="url(#${u}k)"/>${sun}` +
+        `<g fill="${c.cloud}" opacity=".85"><rect x="190" y="60" width="72" height="16" rx="8"/><rect x="208" y="50" width="34" height="16" rx="8"/><rect x="286" y="132" width="52" height="11" rx="5.5"/></g>` +
+        `<rect y="222" width="400" height="98" fill="url(#${u}s)"/>${waves}` +
+        (dusk ? `<path d="M352 145 150 108v76Z" fill="url(#${u}b)"/>` : '') +
+        `<path d="M262 230Q290 200 328 199Q374 199 400 222V236H262Z" fill="${c.land}"/>` +
+        `<path d="M280 214Q314 196 352 200Q380 204 400 214Q340 206 280 214Z" fill="${c.grass}"/>` +
+        `<path d="M296 214Q292 188 302 166" stroke="${c.trunk}" stroke-width="5" fill="none" stroke-linecap="round"/>` +
+        `<g fill="${c.leaf}"><ellipse cx="290" cy="166" rx="16" ry="5" transform="rotate(-24 290 166)"/><ellipse cx="315" cy="166" rx="16" ry="5" transform="rotate(24 315 166)"/><ellipse cx="302" cy="159" rx="5" ry="13"/></g>` +
+        `<path d="M342 212 348 150h14l6 62Z" fill="${c.tower}"/><path d="M345 184h20l1 12h-22ZM347 160h16l1 10h-18Z" fill="${c.stripe}"/>` +
+        `<rect x="347" y="137" width="16" height="13" rx="2" fill="#ffbf47"/><path d="M344 139 355 127l11 12Z" fill="${c.roof}"/></svg>`;
+    };
+    const layer = (dusk, after) => `<div class="lay ${dusk ? 'dusk' : 'day'}">${scene(dusk)}<div class="copy">` +
+      `<p class="hl">${dusk ? 'Last<br><em>light.</em>' : 'Calm<br><em>tide.</em>'}</p>` +
+      `<p class="sub">${dusk ? 'Kite Point, 18:40.<br>Tide rising.' : 'Kite Point, 10:00.<br>Calm water.'}</p><span class="cta">Start mission</span></div>` +
+      (after ? `<span class="pill">${dusk ? 'Sunset' : 'Day'}</span>` : '') + `</div>`;
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = layer(false, after) + (after ? `<div class="win">${layer(true, true)}</div><span class="line"></span>` +
+        `<button type="button" class="knob" aria-label="Compare day and sunset with the arrow keys"><svg width="20" height="12" viewBox="0 0 20 12" aria-hidden="true"><path d="M6 1 1 6l5 5M14 1l5 5-5 5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg></button>` : '');
+    });
+    const st = $(`#${id} .after .stage`), knob = st.querySelector('.knob');
+    const p = pointer(st, (t, w) => [w * (.5 + .26 * Math.sin(t * .7)), 0], 5000);
+    knob.addEventListener('keydown', e => {
+      const d = e.key === 'ArrowLeft' ? -1 : e.key === 'ArrowRight' ? 1 : 0;
+      if (!d) return;
+      e.preventDefault(); p.tx = clamp((p.live ? p.tx : p.x) + d * p.w * .06, 6, p.w - 6); p.on = true;
+    });
+    knob.addEventListener('blur', () => { p.on = false; p.t = now(); });
+    let lastX = -1;
+    loop(art, (t, dt) => {
+      p.step(t, dt);
+      const x = Math.round(clamp(p.x, 0, p.w) * 10) / 10;
+      if (x !== lastX) { st.style.setProperty('--x', x + 'px'); lastX = x; }
+    });
+  }
+
+  /* 03 liquid distortion: pre-rendered hero, pixels displaced in a small window around the pointer */
+  {
+    const id = 'd-1c-03', art = document.getElementById(id);
+    const paint = (c, w, h) => {
+      const g = c.createLinearGradient(0, 0, 0, h); g.addColorStop(0, '#0b2f55'); g.addColorStop(1, '#0f5d8c');
+      c.fillStyle = g; c.fillRect(0, 0, w, h);
+      const R = Math.min(w * .17, 56), ox = w - R - 22, oy = 98;
+      const rg = c.createRadialGradient(ox - R * .35, oy - R * .4, R * .1, ox, oy, R);
+      rg.addColorStop(0, '#E8FCFF'); rg.addColorStop(.55, '#76DDFF'); rg.addColorStop(1, '#287ACA');
+      c.fillStyle = rg; c.beginPath(); c.arc(ox, oy, R, 0, Math.PI * 2); c.fill();
+      c.fillStyle = 'rgba(118,221,255,.5)';
+      for (let y = 204; y < h - 6; y += 10) c.fillRect(0, y, w, 3);
+      c.textBaseline = 'alphabetic';
+      c.fillStyle = '#76DDFF'; c.font = '700 11px "JetBrains Mono", monospace'; c.fillText('ICE CAVE MATHS', 18, 124);
+      c.font = '900 64px Nunito, sans-serif';
+      const fs = Math.min(64, 64 * (w - 36) / c.measureText('Thin ice.').width);
+      c.font = `900 ${fs}px Nunito, sans-serif`; c.fillStyle = '#E8FCFF'; c.fillText('Thin ice.', 16, 184);
+    };
+    const st = {};
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = '<canvas role="img" aria-label="Headline: Thin ice. Ice Cave Maths, over lines of water"></canvas>';
+      st[after ? 'a' : 'b'] = stage;
+    });
+    const cvB = st.b.firstChild, cvA = st.a.firstChild, ctxA = cvA.getContext('2d');
+    let base, src, out, o32, W = 0, H = 0, r = 1, RR = 0, S = 0, dist, ux, uy, amp, drg;
+    const drawB = () => {
+      const w = cvB.clientWidth, h = cvB.clientHeight; if (!w) return;
+      const q = dprOf(1.5); cvB.width = Math.round(w * q); cvB.height = Math.round(h * q);   /* same resolution cap as the after canvas */
+      const c = cvB.getContext('2d'); c.setTransform(q, 0, 0, q, 0, 0); paint(c, w, h);
+    };
+    const buildA = () => {
+      const w = cvA.clientWidth, h = cvA.clientHeight; if (!w) return;
+      r = dprOf(1.5); W = Math.round(w * r); H = Math.round(h * r); cvA.width = W; cvA.height = H;
+      base = document.createElement('canvas'); base.width = W; base.height = H;
+      const bc = base.getContext('2d', { willReadFrequently: true }); bc.setTransform(r, 0, 0, r, 0, 0); paint(bc, w, h);
+      src = new Uint32Array(bc.getImageData(0, 0, W, H).data.buffer);
+      RR = Math.round(74 * r); S = RR * 2 + 1;
+      out = ctxA.createImageData(S, S); o32 = new Uint32Array(out.data.buffer);
+      dist = new Uint16Array(S * S); ux = new Float32Array(S * S); uy = new Float32Array(S * S);
+      for (let j = 0, k = 0; j < S; j++) for (let i = 0; i < S; i++, k++) {
+        const dx = i - RR, dy = j - RR, d = Math.hypot(dx, dy);
+        dist[k] = Math.min(RR, Math.round(d)); ux[k] = d ? dx / d : 0; uy[k] = d ? dy / d : 0;
+      }
+      amp = new Float32Array(RR + 1); drg = new Float32Array(RR + 1);
+      ctxA.drawImage(base, 0, 0);
+    };
+    const ro03 = new ResizeObserver(es => es.forEach(e => (e.target === st.a ? buildA : drawB)()));
+    ro03.observe(st.a); ro03.observe(st.b);
+    fontsReady(() => { drawB(); buildA(); });
+    const p = pointer(st.a, (t, w, h) => [w * (.5 + .36 * Math.sin(t * .45)), h * (.6 + .2 * Math.sin(t * .77))]);
+    let still = false;
+    loop(art, (t, dt) => {
+      if (!W) return;
+      p.step(t, dt);
+      if (DD.reduced && !p.live) { if (!still) { ctxA.drawImage(base, 0, 0); still = true; } return; }
+      still = false;
+      ctxA.drawImage(base, 0, 0);
+      const A = (5 + 6 * Math.min(1, Math.hypot(p.vx, p.vy) / 5)) * r;
+      for (let d = 0; d <= RR; d++) { const q = 1 - d / RR, e = q * q; amp[d] = A * e * Math.sin(d / r * .3 - t * 5); drg[d] = e * q; }
+      const vx = clamp(p.vx, -12, 12) * r * 2.2, vy = clamp(p.vy, -12, 12) * r * 2.2;
+      const ox = Math.round(p.x * r) - RR, oy = Math.round(p.y * r) - RR;
+      for (let j = 0, k = 0; j < S; j++) {
+        const ty = oy + j;
+        if (ty < 0 || ty >= H) { k += S; continue; }
+        for (let i = 0; i < S; i++, k++) {
+          const tx = ox + i;
+          if (tx < 0 || tx >= W) continue;
+          const d = dist[k];
+          if (d >= RR) { o32[k] = src[ty * W + tx]; continue; }
+          const a = amp[d], g = drg[d];
+          let sx = (tx - ux[k] * a - vx * g) | 0, sy = (ty - uy[k] * a - vy * g) | 0;
+          if (sx < 0) sx = 0; else if (sx >= W) sx = W - 1;
+          if (sy < 0) sy = 0; else if (sy >= H) sy = H - 1;
+          o32[k] = src[sy * W + sx];
+        }
+      }
+      ctxA.putImageData(out, ox, oy);
+    });
+  }
+
+  /* 04 particle portrait: the guide bird drawn offscreen, sampled into springy dots */
+  {
+    const id = 'd-1c-04', art = document.getElementById(id);
+    const PAL = ['#5cc8f5', '#E8FCFF', '#287ACA', '#FFDA69', '#BFF8FF'];
+    const RGB = PAL.map(h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16)));
+    const bird = (c, x, y, s) => {
+      const E = (ex, ey, rx, ry, rot, col) => { c.fillStyle = col; c.beginPath(); c.ellipse(x + ex * s, y + ey * s, rx * s, ry * s, rot, 0, Math.PI * 2); c.fill(); };
+      const T = (pts, col) => { c.fillStyle = col; c.beginPath(); pts.forEach(([px, py], i) => (i ? c.lineTo : c.moveTo).call(c, x + px * s, y + py * s)); c.closePath(); c.fill(); };
+      c.fillStyle = '#BFF8FF'; c.beginPath();
+      if (c.roundRect) c.roundRect(x - .62 * s, y + .54 * s, 1.24 * s, .18 * s, .07 * s); else c.rect(x - .62 * s, y + .54 * s, 1.24 * s, .18 * s);
+      c.fill();
+      c.fillStyle = '#FFDA69'; c.fillRect(x - .13 * s, y + .4 * s, .06 * s, .16 * s); c.fillRect(x + .06 * s, y + .4 * s, .06 * s, .16 * s);
+      T([[.3, -.02], [.68, -.2], [.64, .16]], '#287ACA');
+      E(.04, .08, .44, .37, 0, '#5cc8f5');
+      E(-.2, -.3, .27, .26, 0, '#5cc8f5');
+      T([[-.24, -.5], [-.16, -.66], [-.08, -.52]], '#5cc8f5');
+      E(-.1, .17, .27, .24, 0, '#E8FCFF');
+      E(.17, .04, .25, .15, -.45, '#287ACA');
+      T([[-.42, -.37], [-.66, -.27], [-.42, -.19]], '#FFDA69');
+      E(-.29, -.34, .08, .08, 0, '#E8FCFF');
+      E(-.31, -.34, .042, .042, 0, '#092849');
+    };
+    const geo = (w, h) => { const s = clamp(w * .42, 110, 160); return [w * .64, h - .72 * s - 14, s]; };
+    const st = {};
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<canvas role="img" aria-label="The guide bird on an ice ledge${after ? ', made of dots' : ''}"></canvas><div class="copy"><p class="kick">Ice Cave Maths</p><p class="hl">Meet your<br><em>guide.</em></p><p class="sub">Your guide through every cave.</p></div>`;
+      st[after ? 'a' : 'b'] = stage;
+    });
+    const cvB = st.b.firstChild, cvA = st.a.firstChild, ctx = cvA.getContext('2d');
+    let N = 0, X, Y, VX, VY, HX, HY, buckets = [], sz = 2, W = 0, H = 0, q = 1;
+    const drawB = () => {
+      const w = cvB.clientWidth, h = cvB.clientHeight; if (!w) return;
+      const r = dprOf(2); cvB.width = Math.round(w * r); cvB.height = Math.round(h * r);
+      const c = cvB.getContext('2d'); c.setTransform(r, 0, 0, r, 0, 0); const [x, y, s] = geo(w, h); bird(c, x, y, s);
+    };
+    const buildA = () => {
+      const w = cvA.clientWidth, h = cvA.clientHeight; if (!w) return;
+      W = w; H = h; q = dprOf(2); cvA.width = Math.round(w * q); cvA.height = Math.round(h * q);
+      const off = document.createElement('canvas'); off.width = w; off.height = h;
+      const oc = off.getContext('2d', { willReadFrequently: true }); const [bx, by, bs] = geo(w, h); bird(oc, bx, by, bs);
+      const d = oc.getImageData(0, 0, w, h).data;
+      let pts = [], step = 3;
+      for (; step < 9; step++) {
+        pts = [];
+        for (let y = step >> 1, row = 0; y < h; y += step, row++) for (let x = (step >> 1) + (row & 1 ? step >> 1 : 0); x < w; x += step) {
+          const i = (y * w + x) * 4;
+          if (d[i + 3] < 140) continue;
+          let best = 0, bd = 1e9;
+          for (let m = 0; m < RGB.length; m++) { const c = RGB[m], e = (c[0] - d[i]) ** 2 + (c[1] - d[i + 1]) ** 2 + (c[2] - d[i + 2]) ** 2; if (e < bd) { bd = e; best = m; } }
+          if (bd < 9000) pts.push(x, y, best);   /* the dark pupil stays a hole */
+        }
+        if (pts.length / 3 <= 1400) break;
+      }
+      const groups = PAL.map(() => []);
+      for (let k = 0; k < pts.length; k += 3) groups[pts[k + 2]].push(pts[k], pts[k + 1]);
+      N = pts.length / 3; X = new Float32Array(N); Y = new Float32Array(N); VX = new Float32Array(N); VY = new Float32Array(N); HX = new Float32Array(N); HY = new Float32Array(N);
+      buckets = []; let i = 0;
+      groups.forEach((arr, m) => { const a = i; for (let k = 0; k < arr.length; k += 2, i++) { HX[i] = X[i] = arr[k]; HY[i] = Y[i] = arr[k + 1]; } if (i > a) buckets.push([a, i, PAL[m]]); });
+      sz = step * .62;
+    };
+    const ro04 = new ResizeObserver(es => es.forEach(e => (e.target === st.a ? buildA : drawB)()));
+    ro04.observe(st.a); ro04.observe(st.b);
+    const p = pointer(st.a, (t, w, h) => { if (DD.reduced) return [-999, -999]; const [x, y, s] = geo(w, h); return [x + s * .8 * Math.sin(t * .5), y - s * .12 + s * .42 * Math.sin(t * .83)]; });
+    loop(art, (t, dt) => {
+      if (!N) return;
+      p.step(t, dt);
+      const R = 56, R2 = R * R, px = p.x, py = p.y, pvx = clamp(p.vx, -16, 16), pvy = clamp(p.vy, -16, 16);
+      const str = (p.live ? 3.2 : 2) * dt, k = .045 * dt, damp = Math.pow(.86, dt);
+      for (let i = 0; i < N; i++) {
+        const x = X[i], y = Y[i], dx = x - px, dy = y - py, d2 = dx * dx + dy * dy;
+        let vx = VX[i], vy = VY[i];
+        if (d2 < R2) { const d = Math.sqrt(d2) || 1, f = 1 - d / R, f2 = f * f * str; vx += dx / d * f2 + pvx * f * .1 * dt; vy += dy / d * f2 + pvy * f * .1 * dt; }
+        vx = (vx + (HX[i] - x) * k) * damp; vy = (vy + (HY[i] - y) * k) * damp;
+        X[i] = x + vx * dt; Y[i] = y + vy * dt; VX[i] = vx; VY[i] = vy;
+      }
+      ctx.setTransform(q, 0, 0, q, 0, 0); ctx.clearRect(0, 0, W, H);
+      const o = sz / 2;
+      for (const [a, b, col] of buckets) { ctx.fillStyle = col; for (let i = a; i < b; i++) ctx.fillRect(X[i] - o, Y[i] - o, sz, sz); }
+    });
+  }
+
+  /* 05 dither explosion: ordered-dither planet; dots burst away from the tap, then spring home */
+  {
+    const id = 'd-1c-05', art = document.getElementById(id);
+    const BAY = [0, 8, 2, 10, 12, 4, 14, 6, 3, 11, 1, 9, 15, 7, 13, 5], C = 3;
+    const geo = w => [w * .66, 188, clamp(w * .19, 50, 76)];
+    const planet = w => {
+      const [cx, cy, R] = geo(w), rx = R * 1.75, ry = R * .36, ca = Math.cos(.32), sa = Math.sin(.32);
+      const ln = Math.hypot(-.55, -.6, .58), lx = -.55 / ln, ly = -.6 / ln, lz = .58 / ln, out = [];
+      for (let gy = Math.floor((cy - R - 40) / C); gy * C < cy + R + 40; gy++) for (let gx = Math.max(0, Math.floor((cx - rx - 8) / C)); gx * C < cx + rx + 8; gx++) {
+        const x = gx * C + 1.5, y = gy * C + 1.5, th = (BAY[(gy & 3) * 4 + (gx & 3)] + .5) / 16;
+        const dx = x - cx, dy = y - cy, q2 = (dx * dx + dy * dy) / (R * R);
+        const u = dx * ca + dy * sa, v = -dx * sa + dy * ca, e = (u / rx) ** 2 + (v / ry) ** 2;
+        if (e > .5 && e < 1 && (v > 0 || q2 >= 1)) { if (.42 + .22 * Math.sin(Math.sqrt(e) * 34) > th) out.push(x, y, 1); continue; }
+        if (q2 < 1) {
+          const nx = dx / R, ny = dy / R, nz = Math.sqrt(1 - q2);
+          const l = Math.pow(Math.max(0, nx * lx + ny * ly + nz * lz), .75) * (.84 + .16 * Math.sin(ny * 10 + nx * 3));
+          if (l > th) out.push(x, y, 0);
+        }
+      }
+      return out;
+    };
+    const st = {}, sys = {};
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<canvas role="img" aria-label="A dithered ice planet with a ring"></canvas>${after ? '<button type="button" class="hit" aria-label="Burst the planet into dots"></button>' : ''}<div class="copy"><p class="hl">Signal<br>&amp; noise.</p><p class="sub">Ice planet K-24, in 1-bit.</p></div>`;
+      st[after ? 'a' : 'b'] = stage;
+    });
+    const COL = ['#dff7ff', '#FFDA69'];
+    const draw = s => {
+      const c = s.ctx; c.setTransform(s.q, 0, 0, s.q, 0, 0); c.clearRect(0, 0, s.w, s.h);
+      c.fillStyle = 'rgba(118,221,255,.45)';
+      for (let i = 0; i < s.stars.length; i += 3) c.fillRect(s.stars[i], s.stars[i + 1], s.stars[i + 2], s.stars[i + 2]);
+      for (let k = 0; k < 2; k++) {
+        c.strokeStyle = c.fillStyle = COL[k]; c.lineWidth = 1.3;
+        let lines = false; c.beginPath();
+        for (let i = 0; i < s.n; i++) {
+          if (s.C[i] !== k) continue;
+          const vx = s.VX[i], vy = s.VY[i];
+          if (vx * vx + vy * vy > 2.5) { c.moveTo(s.X[i] - vx * 2.4, s.Y[i] - vy * 2.4); c.lineTo(s.X[i], s.Y[i]); lines = true; }
+        }
+        if (lines) c.stroke();
+        c.beginPath();
+        for (let i = 0; i < s.n; i++) {
+          if (s.C[i] !== k) continue;
+          const vx = s.VX[i], vy = s.VY[i];
+          if (vx * vx + vy * vy <= 2.5) c.rect(s.X[i] - 1, s.Y[i] - 1, 2, 2);
+        }
+        c.fill();
+      }
+    };
+    const build = key => {
+      const cv = st[key].firstChild, w = cv.clientWidth, h = cv.clientHeight; if (!w) return;
+      const q = dprOf(2); cv.width = Math.round(w * q); cv.height = Math.round(h * q);
+      const d = planet(w), n = d.length / 3;
+      const s = { ctx: cv.getContext('2d'), w, h, q, n, X: new Float32Array(n), Y: new Float32Array(n), VX: new Float32Array(n), VY: new Float32Array(n), HX: new Float32Array(n), HY: new Float32Array(n), C: new Uint8Array(n), stars: [] };
+      for (let i = 0; i < n; i++) { s.HX[i] = s.X[i] = d[i * 3]; s.HY[i] = s.Y[i] = d[i * 3 + 1]; s.C[i] = d[i * 3 + 2]; }
+      let seed = 7; const rnd = () => (seed = (seed * 16807) % 2147483647) / 2147483647;
+      for (let i = 0; i < 46; i++) s.stars.push(rnd() * w, 40 + rnd() * (h - 50), rnd() < .2 ? 1.6 : 1);
+      sys[key] = s; draw(s);
+    };
+    const ro05 = new ResizeObserver(es => es.forEach(e => build(e.target === st.a ? 'a' : 'b')));
+    ro05.observe(st.a); ro05.observe(st.b);
+
+    let t0 = -1e9, raf = 0, last = 0, vis = false;
+    const tick = t => {
+      raf = 0; const s = sys.a; if (!s || !vis) return;
+      const dt = last ? Math.min(3, (t - last) / 16.667) : 1; last = t;
+      const age = (now() - t0) / 1000, k = age < .5 ? 0 : Math.min(1, (age - .5) / .45) * .03, damp = Math.pow(age < .5 ? .955 : .86, dt);
+      let moving = false;
+      for (let i = 0; i < s.n; i++) {
+        const vx = (s.VX[i] + (s.HX[i] - s.X[i]) * k * dt) * damp, vy = (s.VY[i] + (s.HY[i] - s.Y[i]) * k * dt) * damp;
+        s.X[i] += vx * dt; s.Y[i] += vy * dt; s.VX[i] = vx; s.VY[i] = vy;
+        if (!moving && (Math.abs(vx) + Math.abs(vy) > .02 || Math.abs(s.X[i] - s.HX[i]) + Math.abs(s.Y[i] - s.HY[i]) > .3)) moving = true;
+      }
+      if (!moving) { s.X.set(s.HX); s.Y.set(s.HY); s.VX.fill(0); s.VY.fill(0); }
+      draw(s);
+      if (moving || age < 1) raf = requestAnimationFrame(tick); else last = 0;
+    };
+    const kick = () => { if (!raf && vis) { last = 0; raf = requestAnimationFrame(tick); } };
+    DD.inView(art, v => { vis = v; if (v) kick(); else if (raf) { cancelAnimationFrame(raf); raf = 0; last = 0; } });
+    const burst = (bx, by) => {
+      const s = sys.a; if (!s) return;
+      for (let i = 0; i < s.n; i++) {
+        const dx = s.X[i] - bx, dy = s.Y[i] - by, d = Math.hypot(dx, dy) || 1, sp = (6 + Math.random() * 14) * (.55 + .45 * Math.exp(-d / 140));
+        s.VX[i] += dx / d * sp; s.VY[i] += dy / d * sp;
+      }
+      t0 = now(); kick();
+    };
+    const hit = st.a.querySelector('.hit');
+    hit.addEventListener('pointerdown', e => { const r = st.a.getBoundingClientRect(); burst(e.clientX - r.left, e.clientY - r.top); });
+    hit.addEventListener('click', e => { if (e.detail === 0 && sys.a) { const [cx, cy] = geo(sys.a.w); burst(cx - 8, cy - 6); } });
+    DD.onceInView(art, () => setTimeout(() => { if (sys.a) { const [cx, cy] = geo(sys.a.w); burst(cx - 8, cy - 6); } }, 400));
+  }
+
+  /* 06 magnetic type: letters pushed from the pointer by a falloff, sprung back to rest */
+  {
+    const id = 'd-1c-06', art = document.getElementById(id);
+    const word = w => `<span class="w">${[...w].map(c => `<span class="ch">${c}</span>`).join('')}</span>`;
+    const st = {};
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<div class="mg"><p class="kick">Mission 4 · Kite Point</p>${after ? '<span class="halo"></span>' : ''}<p class="hl"><span class="vh">Last light rescue.</span><span aria-hidden="true">${word('Last')} ${word('light')}<br>${word('rescue.')}</span></p><p class="sub">Five islands, one rope.<br>Home before the tide.</p></div>`;
+      st[after ? 'a' : 'b'] = stage;
+    });
+    const sa = st.a, hl = sa.querySelector('.hl'), halo = sa.querySelector('.halo');
+    const L = [...sa.querySelectorAll('.ch')].map(el => ({ el, cx: 0, cy: 0, x: 0, y: 0, r: 0, vx: 0, vy: 0, vr: 0, c: -1, s: '' }));
+    let box = { x: 0, y: 0, w: 1, h: 1 };
+    const measure = () => {
+      const ox = hl.offsetLeft, oy = hl.offsetTop;
+      L.forEach(l => { l.cx = ox + l.el.offsetLeft + l.el.offsetWidth / 2; l.cy = oy + l.el.offsetTop + l.el.offsetHeight / 2; });
+      box = { x: ox, y: oy, w: hl.offsetWidth, h: hl.offsetHeight };
+    };
+    const ro06 = new ResizeObserver(measure); ro06.observe(sa);
+    fontsReady(measure);
+    const p = pointer(sa, t => (DD.reduced ? [-999, -999] : [box.x + box.w * (.5 + .55 * Math.sin(t * .55)), box.y + box.h * (.5 + .42 * Math.sin(t * 1.13))]));
+    loop(art, (t, dt) => {
+      p.step(t, dt);
+      halo.style.transform = `translate(${p.x.toFixed(1)}px,${p.y.toFixed(1)}px)`;
+      const k = .16 * dt, damp = Math.pow(.72, dt);
+      for (const l of L) {
+        const dx = l.cx - p.x, dy = l.cy - p.y, d = Math.hypot(dx, dy) || 1, f = Math.max(0, 1 - d / 110) ** 2;
+        l.vx = (l.vx + (dx / d * f * 44 - l.x) * k) * damp; l.vy = (l.vy + (dy / d * f * 44 - l.y) * k) * damp; l.vr = (l.vr + (dx / d * f * 26 - l.r) * k) * damp;
+        l.x += l.vx * dt; l.y += l.vy * dt; l.r += l.vr * dt;
+        const s = `translate(${l.x.toFixed(1)}px,${l.y.toFixed(1)}px) rotate(${l.r.toFixed(1)}deg)`;
+        if (s !== l.s) { l.el.style.transform = s; l.s = s; }
+        const cq = Math.round(Math.min(1, Math.hypot(l.x, l.y) / 22) * 20);
+        if (cq !== l.c) { l.c = cq; const m = cq / 20; l.el.style.color = `rgb(${247 + 8 * m | 0},${251 - 60 * m | 0},${247 - 176 * m | 0})`; }
+      }
+    });
+  }
+
+  /* 07 spotlight reveal: blueprint layer clipped to a circle at the pointer; click opens it fully */
+  {
+    const id = 'd-1c-07', art = document.getElementById(id);
+    const front = '<svg class="cube" viewBox="0 0 140 150" aria-hidden="true">' +
+      '<path d="M70 10 130 42 70 74 10 42Z" fill="#E8FCFF"/><path d="M10 42 70 74v68L10 110Z" fill="#a6ecff"/><path d="M70 74 130 42v68l-60 32Z" fill="#76DDFF"/>' +
+      '<path d="M70 10 130 42v68l-60 32-60-32V42ZM70 74v68M10 42l60 32 60-32" fill="none" stroke="#fff" stroke-width="2.5" stroke-linejoin="round"/>' +
+      '<text transform="matrix(1 .533 0 1 40 92)" text-anchor="middle" dominant-baseline="central" font-family="Nunito, sans-serif" font-weight="900" font-size="30" fill="#092849">24</text></svg>';
+    let grid = '';
+    for (let k = 1; k < 4; k++) grid += `M${10 + 15 * k} ${42 + 8 * k}v68`;
+    for (let k = 1; k < 6; k++) grid += `M10 ${(42 + 68 * k / 6).toFixed(1)}l60 32`;
+    const blue = '<svg class="cube" viewBox="0 0 140 150" aria-hidden="true" fill="none" stroke="#fff" stroke-linejoin="round">' +
+      `<path d="${grid}" stroke-opacity=".6" stroke-width="1"/>` +
+      '<path d="M70 10 130 42v68l-60 32-60-32V42ZM70 74v68M10 42l60 32 60-32" stroke-width="1.4" stroke-dasharray="4 3"/>' +
+      '<path d="M2 42v68M6 124l60 32" stroke-opacity=".7"/>' +
+      '<g fill="#fff" stroke="none" font-family="JetBrains Mono, monospace" font-size="11"><text x="-10" y="80">6</text><text x="30" y="152">4</text>' +
+      '<text transform="matrix(1 -.533 0 1 100 94)" text-anchor="middle" font-size="12">4 × 6</text></g></svg>';
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<div class="sp"><div class="fr"><p class="hl">What you<br>see.</p><p class="sub">One ice cube. Looks simple.</p>${front}</div>` +
+        (after ? `<div class="bp" aria-hidden="true"><p class="hl">What it&rsquo;s<br>made of.</p><p class="sub">24 = 1×24 · 2×12 · 3×8 · 4×6</p>${blue}</div><span class="ring"></span><button type="button" class="hit" aria-label="Show the whole blueprint" aria-pressed="false"></button>` : '') + '</div>';
+    });
+    const sa = $(`#${id} .after .stage`), sp = sa.querySelector('.sp'), bp = sa.querySelector('.bp'), ring = sa.querySelector('.ring'), hit = sa.querySelector('.hit');
+    hit.addEventListener('click', () => { const o = sp.classList.toggle('full'); hit.setAttribute('aria-pressed', String(o)); });
+    const p = pointer(sa, (t, w, h) => [w * (.52 + .3 * Math.sin(t * .5)), h * (.55 + .2 * Math.sin(t * .8))], 3000);
+    let lx = -1, ly = -1;
+    loop(art, (t, dt) => {
+      p.step(t, dt);
+      const x = Math.round(p.x), y = Math.round(p.y);
+      if (x === lx && y === ly) return;
+      lx = x; ly = y;
+      bp.style.setProperty('--x', x + 'px'); bp.style.setProperty('--y', y + 'px');
+      ring.style.transform = `translate(${x}px,${y}px)`;
+    });
+  }
+
+  /* 08 gravity headline: circle physics per letter, bounce, roll, grab and toss */
+  {
+    const id = 'd-1c-08', art = document.getElementById(id), WORD = 'GRAVITY';
+    const st = {};
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<div class="gv"><p class="kick">Ice Cave · Level 3</p><p class="hl"><span class="vh">Gravity</span>${[...WORD].map(c => `<span class="ch" aria-hidden="true">${c}</span>`).join('')}</p><span class="ground"></span></div>`;
+      st[after ? 'a' : 'b'] = stage;
+    });
+    const sa = st.a, hb = st.b.querySelector('.hl');
+    const L = [...sa.querySelectorAll('.ch')].map(el => ({ el, w: 0, h: 0, r: 20, x: 0, y: 0, vx: 0, vy: 0, a: 0, va: 0, tilt: 0, held: false, s: '' }));
+    let W = 0, H = 0, played = false;
+    const Q = Math.PI / 2, TAU = Math.PI * 2;
+    const floorY = l => H - 22 - l.r;
+    /* letters are boxes: on the floor they settle onto their base or a side (never upside down), plus a small own tilt */
+    const rest = l => { const w = l.a - l.tilt, wr = w - TAU * Math.round(w / TAU); return l.a - wr + (Math.abs(wr) < 1.05 ? 0 : Math.sign(wr) * Q); };
+    const rowX = () => {
+      const d = L.reduce((s, l) => s + l.r * 2, 0), g = clamp((W - 16 - d) / (L.length - 1), 0, 6);
+      let x = (W - d - g * (L.length - 1)) / 2;
+      return L.map(l => { const c = x + l.r; x += l.r * 2 + g; return c; });
+    };
+    const render = () => {
+      for (const l of L) {
+        const s = `translate(${(l.x - l.w / 2).toFixed(1)}px,${(l.y - l.h / 2).toFixed(1)}px) rotate(${l.a.toFixed(3)}rad)`;
+        if (s !== l.s) { l.el.style.transform = s; l.s = s; }
+      }
+    };
+    const measure = () => {
+      W = sa.clientWidth; H = sa.clientHeight; if (!W) return;
+      L.forEach(l => { l.w = l.el.offsetWidth; l.h = l.el.offsetHeight; l.r = Math.max(l.w / 2, l.h * .36) * .94; });
+      if (!played) { const xs = rowX(); L.forEach((l, i) => { l.x = xs[i]; l.y = floorY(l); l.vx = l.vy = l.va = l.a = 0; }); }
+      else L.forEach(l => { l.x = clamp(l.x, l.r + 6, W - l.r - 6); l.y = Math.min(l.y, floorY(l)); });
+      render();
+    };
+    const ro08 = new ResizeObserver(measure); ro08.observe(sa);
+    fontsReady(measure);
+    const step = dt => {
+      const h = dt / 2;
+      for (let pass = 0; pass < 2; pass++) {
+        for (const l of L) {
+          if (l.held) continue;
+          l.vy += .55 * h; l.x += l.vx * h; l.y += l.vy * h; l.a += l.va * h;
+          const fy = floorY(l);
+          if (l.y >= fy) { l.y = fy; if (l.vy > 0) l.vy = l.vy > 1.5 ? -l.vy * .42 : 0; l.vx *= Math.pow(.9, h); l.va = l.vx / l.r * .3 + (rest(l) - l.a) * .08; }
+          else l.va *= Math.pow(.99, h);
+          if (l.x < l.r + 6) { l.x = l.r + 6; l.vx = Math.abs(l.vx) * .5; }
+          else if (l.x > W - l.r - 6) { l.x = W - l.r - 6; l.vx = -Math.abs(l.vx) * .5; }
+        }
+        for (let i = 0; i < L.length; i++) for (let j = i + 1; j < L.length; j++) {
+          const A = L[i], B = L[j], dx = B.x - A.x, dy = B.y - A.y, m = A.r + B.r, d2 = dx * dx + dy * dy;
+          if (d2 >= m * m) continue;
+          const wa = A.held ? 0 : 1, wb = B.held ? 0 : 1, ws = wa + wb;
+          if (!ws) continue;
+          const d = Math.sqrt(d2) || .01, nx = dx / d, ny = dy / d, ov = m - d;
+          A.x -= nx * ov * wa / ws; A.y -= ny * ov * wa / ws; B.x += nx * ov * wb / ws; B.y += ny * ov * wb / ws;
+          const rv = (B.vx - A.vx) * nx + (B.vy - A.vy) * ny;
+          if (rv < 0) {
+            const jj = -(1 + (rv < -2 ? .35 : 0)) * rv / ws;
+            A.vx -= jj * nx * wa; A.vy -= jj * ny * wa; B.vx += jj * nx * wb; B.vy += jj * ny * wb;
+            const tv = (B.vx - A.vx) * -ny + (B.vy - A.vy) * nx;
+            A.va = clamp(A.va + tv * .004 * wa, -.15, .15); B.va = clamp(B.va - tv * .004 * wb, -.15, .15);
+          }
+        }
+      }
+    };
+    L.forEach(l => {
+      let ox = 0, oy = 0, lt = 0;
+      const at = e => { const r = sa.getBoundingClientRect(); return [e.clientX - r.left, e.clientY - r.top]; };
+      l.el.addEventListener('pointerdown', e => {
+        e.preventDefault(); l.el.setPointerCapture(e.pointerId);
+        const [px, py] = at(e); l.held = true; ox = px - l.x; oy = py - l.y; l.vx = l.vy = 0; l.va *= .3; lt = e.timeStamp;
+      });
+      l.el.addEventListener('pointermove', e => {
+        if (!l.held) return;
+        const [px, py] = at(e), nx = clamp(px - ox, l.r, W - l.r), ny = clamp(py - oy, l.r - 40, floorY(l));
+        const f = Math.max(1, (e.timeStamp - lt) / 16.667);
+        l.vx = l.vx * .4 + (nx - l.x) / f * .6; l.vy = l.vy * .4 + (ny - l.y) / f * .6;
+        l.x = nx; l.y = ny; lt = e.timeStamp;
+      });
+      const up = e => {
+        if (!l.held) return;
+        l.held = false; played = true;
+        if (e.timeStamp - lt > 90) l.vx = l.vy = 0;   /* held still before letting go: just drop it */
+        l.vx = clamp(l.vx, -30, 30); l.vy = clamp(l.vy, -30, 30); l.va = clamp(l.vx / l.r * .5, -.4, .4); l.tilt = (Math.random() - .5) * .26;
+      };
+      l.el.addEventListener('pointerup', up); l.el.addEventListener('pointercancel', up);
+    });
+    loop(art, (t, dt) => { if (!W) return; step(dt); render(); });
+    const drop = () => {
+      played = true;
+      const xs = rowX();
+      L.forEach((l, i) => {
+        l.held = false; l.x = xs[i] + (Math.random() - .5) * 6; l.y = -l.r - 20 - i * 34;
+        l.vx = (Math.random() - .5) * 1; l.vy = Math.random() * 2; l.a = (Math.random() - .5) * .5; l.va = (Math.random() - .5) * .03; l.tilt = (Math.random() - .5) * .26;
+      });
+    };
+    DD.play(id, () => {
+      hb.getAnimations().forEach(a => a.cancel());
+      hb.animate([{ opacity: 0, transform: 'translateY(12px)' }, { opacity: 1, transform: 'none' }], { duration: 500, easing: 'ease' });
+      drop();
+    });
+  }
+
+  /* 09 split-flap headline: two flaps per tile, flipped with the Web Animations API */
+  {
+    const id = 'd-1c-09', WORDS = ['KITE POINT', 'PALM RIDGE', 'TWIN STEPS'], CH = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789', D = 70;
+    const nb = c => (c === ' ' ? ' ' : c);
+    const title = w => w.toLowerCase().replace(/\b\w/g, c => c.toUpperCase());
+    const tile = c => `<span class="tl"><span class="h top"><span>${nb(c)}</span></span><span class="h bot"><span>${nb(c)}</span></span><span class="h ft"><span></span></span><span class="h fb"><span></span></span></span>`;
+    const st = {};
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<div class="sf"><p class="kick">Next mission</p><p class="board"><span class="vh">${title(WORDS[0])}</span><span class="tiles" aria-hidden="true">${[...WORDS[0]].map(tile).join('')}</span></p><p class="sub">Now boarding · 3 crew · tide 18:40</p></div>`;
+      st[after ? 'a' : 'b'] = stage;
+    });
+    const tilesOf = s => [...s.querySelectorAll('.tl')];
+    const setTile = (t, c) => {
+      const [top, bot, ft, fb] = t.children;
+      ft.getAnimations().forEach(a => a.cancel()); fb.getAnimations().forEach(a => a.cancel());
+      top.firstChild.textContent = bot.firstChild.textContent = nb(c);
+    };
+    const flip = (t, from, to) => {
+      const [top, bot, ft, fb] = t.children;
+      ft.getAnimations().forEach(a => a.cancel()); fb.getAnimations().forEach(a => a.cancel());
+      top.firstChild.textContent = nb(to); bot.firstChild.textContent = nb(from); ft.firstChild.textContent = nb(from); fb.firstChild.textContent = nb(to);
+      ft.animate([{ transform: 'rotateX(0deg)' }, { transform: 'rotateX(-90deg)' }], { duration: D / 2, easing: 'ease-in', fill: 'forwards' });
+      fb.animate([{ transform: 'rotateX(90deg)' }, { transform: 'rotateX(0deg)' }], { duration: D / 2, delay: D / 2, easing: 'ease-out', fill: 'both' });
+    };
+    let gen = 0, timers = [], wi = 0;
+    DD.play(id, () => {
+      timers.forEach(clearTimeout); timers = [];
+      const my = ++gen, word = WORDS[wi++ % WORDS.length];
+      [st.a, st.b].forEach(s => { s.querySelector('.vh').textContent = title(word); });
+      /* before: the word simply appears */
+      const tb = st.b.querySelector('.tiles');
+      tilesOf(st.b).forEach((t, i) => setTile(t, word[i]));
+      tb.getAnimations().forEach(a => a.cancel());
+      tb.animate([{ opacity: 0 }, { opacity: 1 }], { duration: 250, easing: 'ease' });
+      /* after: blank board, then every tile flips through random letters to its own */
+      tilesOf(st.a).forEach((t, i) => {
+        setTile(t, ' ');
+        const seq = [], n = 5 + Math.round(i * .7) + (Math.random() * 4 | 0);
+        for (let k = 0; k < n; k++) seq.push(CH[Math.random() * CH.length | 0]);
+        seq.push(word[i]);
+        let cur = ' ', k = 0;
+        const next = () => { if (my !== gen) return; const to = seq[k++]; flip(t, cur, to); cur = to; if (k < seq.length) timers.push(setTimeout(next, D)); };
+        timers.push(setTimeout(next, 150 + i * 60));
+      });
+    });
+  }
+}
+</script>

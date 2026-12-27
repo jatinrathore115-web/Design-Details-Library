@@ -1,0 +1,671 @@
+<style>
+/* 01 Toggle squash */
+#d-1g-01 .set{width:100%;max-width:280px;padding:14px 16px 4px;border-radius:16px;background:rgb(255 255 255/.05);border:1px solid rgb(255 255 255/.1)}
+#d-1g-01 .set-h{margin:0 0 4px;font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffbf47}
+#d-1g-01 .row{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:58px;font-weight:600;font-size:16px}
+#d-1g-01 .row+.row{border-top:1px solid rgb(255 255 255/.08)}
+#d-1g-01 .sw{position:relative;flex:none;width:64px;height:36px;padding:0;border:0;border-radius:99px;background:#1d4b5f;box-shadow:inset 0 0 0 1px rgb(255 255 255/.08);transition:background-color .25s}
+#d-1g-01 .sw[aria-checked=true]{background:#72e1cf}
+#d-1g-01 .sw::after{content:"";position:absolute;inset:-6px -4px}
+#d-1g-01 .knob{position:absolute;top:4px;bottom:4px;left:4px;right:32px;border-radius:99px;background:#f7fbf7;box-shadow:0 2px 6px rgb(0 0 0/.3)}
+#d-1g-01 .sw[aria-checked=true] .knob{left:32px;right:4px}
+#d-1g-01 .before .knob{transition:left .25s ease,right .25s ease}
+#d-1g-01 .after .knob{transition:left .4s cubic-bezier(.22,1,.36,1),right .4s cubic-bezier(.22,1,.36,1) .1s}
+#d-1g-01 .after .sw[aria-checked=true] .knob{transition:right .4s cubic-bezier(.22,1,.36,1),left .4s cubic-bezier(.22,1,.36,1) .1s}
+
+/* 02 Hold to confirm */
+#d-1g-02 .pause{width:100%;max-width:290px;text-align:center}
+#d-1g-02 .h{margin:0;font:800 30px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase}
+#d-1g-02 .sub{margin:6px 0 20px;font-size:14px;color:rgb(247 251 247/.7)}
+#d-1g-02 .hold{position:relative;overflow:hidden;width:100%;height:52px;padding:0 12px;border-radius:14px;border:1.5px solid rgb(255 117 94/.6);background:rgb(255 117 94/.1);color:#ffc9bd;font:700 16px "DM Sans",sans-serif;touch-action:none;user-select:none;-webkit-user-select:none;-webkit-touch-callout:none;transition:background-color .2s,color .2s,border-color .2s}
+#d-1g-02 .fill{position:absolute;inset:0;background:rgb(255 117 94/.5);transform:scaleX(0);transform-origin:left}
+#d-1g-02 .lbl{position:relative}
+#d-1g-02 .hold.done{background:#ff755e;border-color:#ff755e;color:#09283a}
+#d-1g-02 .hold.done .fill{opacity:0}
+
+/* 03 Magnetic button */
+#d-1g-03 .zone{position:absolute;inset:0;display:grid;place-items:center;padding-top:36px;touch-action:none}
+#d-1g-03 .col{display:grid;justify-items:center;gap:18px}
+#d-1g-03 .title{margin:0;font-weight:900;font-size:24px;letter-spacing:-.01em}
+#d-1g-03 .play{display:grid;place-items:center;width:88px;height:88px;padding:0;border-radius:50%;border:2px solid #76DDFF;background:linear-gradient(#fff,#d4f7ff);box-shadow:0 6px 0 #287ACA,0 14px 24px rgb(9 40 73/.18);color:#092849}
+#d-1g-03 .in{display:grid}
+#d-1g-03 .play svg{display:block;width:38px;height:38px;margin-left:5px;fill:currentColor}
+#d-1g-03 .after .play,#d-1g-03 .after .in{transition:transform .6s cubic-bezier(.34,1.56,.64,1)}
+#d-1g-03 .after .play.pull,#d-1g-03 .after .pull .in{transition:transform .2s cubic-bezier(.22,1,.36,1)}
+
+/* 04 Tap pill glide */
+#d-1g-04 .lv{width:100%;max-width:330px;text-align:center}
+#d-1g-04 .q{margin:0 0 14px;font-weight:900;font-size:20px}
+#d-1g-04 .seg{position:relative;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));padding:5px;border-radius:99px;background:rgb(9 40 73/.08);box-shadow:inset 0 1px 2px rgb(9 40 73/.12)}
+#d-1g-04 .pill{position:absolute;top:5px;left:0;width:0;height:44px;border-radius:99px;background:#fff;box-shadow:0 2px 6px rgb(9 40 73/.16),0 0 0 1.5px #BFF8FF}
+#d-1g-04 .seg button{position:relative;z-index:1;height:44px;padding:0 4px;border:0;border-radius:99px;background:none;font:850 16px Nunito,sans-serif;color:rgb(9 40 73/.55);transition:color .2s}
+#d-1g-04 .seg button[aria-checked=true]{color:#092849}
+#d-1g-04 .after .pill{transition:transform .4s cubic-bezier(.22,1,.36,1),width .4s cubic-bezier(.22,1,.36,1)}
+#d-1g-04 .cap{margin:16px 0 0;font-weight:800;font-size:17px}
+
+/* 05 Skeleton handoff */
+#d-1g-05 .stage{height:300px}
+#d-1g-05 .card{display:grid;width:100%;max-width:300px;padding:10px;border-radius:16px;background:#0f3b52;border:1px solid rgb(255 255 255/.1);box-shadow:0 10px 24px rgb(0 0 0/.25)}
+#d-1g-05 .card>*{grid-area:1/1}
+#d-1g-05 .img{height:96px;border-radius:10px;overflow:hidden;background:linear-gradient(160deg,#ffbf47,#ff755e 75%)}
+#d-1g-05 .img svg{display:block;width:100%;height:100%}
+#d-1g-05 .row{display:flex;align-items:center;gap:10px;height:34px;margin-top:10px}
+#d-1g-05 .av{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:#72e1cf;color:#09283a;font:800 12px "DM Sans",sans-serif}
+#d-1g-05 .who{display:grid;line-height:1.2}
+#d-1g-05 .who b{font:800 19px/1 "Barlow Condensed",sans-serif;letter-spacing:.02em}
+#d-1g-05 .who small{margin-top:2px;font-size:12px;color:rgb(247 251 247/.65)}
+#d-1g-05 .txt{margin:8px 0 0;font-size:13px;line-height:1.4;color:rgb(247 251 247/.85)}
+#d-1g-05 .skel i{display:block;border-radius:6px;background:linear-gradient(90deg,rgb(255 255 255/.07) 30%,rgb(255 255 255/.17) 50%,rgb(255 255 255/.07) 70%) 0 0/300% 100%}
+#d-1g-05 .skel .s-img{height:96px;border-radius:10px}
+#d-1g-05 .skel .s-row{display:flex;align-items:center;gap:10px;height:34px;margin-top:10px}
+#d-1g-05 .skel .s-av{flex:none;width:34px;height:34px;border-radius:50%}
+#d-1g-05 .skel .s-lines{flex:1;display:grid;gap:6px}
+#d-1g-05 .skel .s-lines i{width:55%;height:12px}
+#d-1g-05 .skel .s-lines i+i{width:38%;height:9px}
+#d-1g-05 .skel .s-t{width:92%;height:10px;margin-top:12px}
+#d-1g-05 .skel .s-t2{width:64%;margin-top:8px}
+#d-1g-05 .loading .skel i{animation:k1g-shim 1.2s linear infinite}
+#d-1g-05 .spin{display:none;width:28px;height:28px;margin:24px auto;border-radius:50%;border:3px solid rgb(255 255 255/.18);border-top-color:#ffbf47;animation:k1g-spin .8s linear infinite}
+#d-1g-05 .before .skel{display:none}
+#d-1g-05 .before .loading .real{display:none}
+#d-1g-05 .before .loading .spin{display:block}
+#d-1g-05 .after .skel{opacity:0}
+#d-1g-05 .after .loading .skel{opacity:1}
+#d-1g-05 .after .loading .real{opacity:0}
+#d-1g-05 .after .ready .real{transition:opacity .45s ease .05s}
+#d-1g-05 .after .ready .skel{transition:opacity .3s ease}
+@keyframes k1g-shim{from{background-position:100% 0}to{background-position:0 0}}
+@keyframes k1g-spin{to{transform:rotate(1turn)}}
+
+/* 06 Button to progress */
+#d-1g-06 .plan{width:100%;max-width:300px;text-align:center}
+#d-1g-06 .h{margin:0 0 18px;font-size:15px;color:rgb(247 251 247/.75)}
+#d-1g-06 .h b{display:block;margin-top:4px;font:800 40px/1 "Barlow Condensed",sans-serif;color:#f7fbf7}
+#d-1g-06 .slot{position:relative;display:grid;place-items:center;height:52px}
+#d-1g-06 .mb{position:relative;overflow:hidden;width:170px;height:48px;padding:0;border:0;border-radius:24px;background:#ffbf47;color:#09283a;font:700 16px "DM Sans",sans-serif}
+#d-1g-06 .fill{position:absolute;inset:0;background:#ffbf47;transform:scaleX(0);transform-origin:left;opacity:0}
+#d-1g-06 .lbl{position:relative;white-space:nowrap}
+#d-1g-06 .spin{display:none;width:28px;height:28px;border-radius:50%;border:3px solid rgb(255 255 255/.18);border-top-color:#ffbf47;animation:k1g-spin .8s linear infinite}
+#d-1g-06 .pct{height:18px;margin:8px 0 0;text-align:right;font:600 13px "DM Sans",sans-serif;font-variant-numeric:tabular-nums;color:rgb(247 251 247/.7)}
+#d-1g-06 [data-state=done] .mb{background:#72e1cf}
+#d-1g-06 .before [data-state=loading] .mb{display:none}
+#d-1g-06 .before [data-state=loading] .spin{display:block}
+#d-1g-06 .after .mb{transition:width .5s cubic-bezier(.22,1,.36,1),height .5s cubic-bezier(.22,1,.36,1),border-radius .5s cubic-bezier(.22,1,.36,1),background-color .3s}
+#d-1g-06 .after .lbl{transition:opacity .2s}
+#d-1g-06 .after .fill{transition:opacity .3s}
+#d-1g-06 .after [data-state=loading] .mb{width:100%;height:8px;border-radius:4px;background:rgb(255 255 255/.16)}
+#d-1g-06 .after [data-state=loading] .lbl{opacity:0}
+#d-1g-06 .after [data-state=loading] .fill{opacity:1}
+
+/* 07 Origin-aware menu */
+#d-1g-07 .stage{height:320px;place-items:start stretch}
+#d-1g-07 .list{display:grid;gap:8px;width:100%}
+#d-1g-07 .row{display:flex;align-items:center;gap:12px;height:60px;padding:0 6px 0 12px;border-radius:14px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px rgb(0 0 0/.05)}
+#d-1g-07 .av{flex:none;display:grid;place-items:center;width:36px;height:36px;border-radius:50%;color:#09283a;font:800 13px "DM Sans",sans-serif}
+#d-1g-07 .av.a{background:#ffbf47}
+#d-1g-07 .av.b{background:#72e1cf}
+#d-1g-07 .meta{flex:1;display:grid;line-height:1.25}
+#d-1g-07 .meta b{font-size:15px}
+#d-1g-07 .meta small{font-size:13px;color:#6b6b70}
+#d-1g-07 .st{color:#e0a100;letter-spacing:1px}
+#d-1g-07 .more{flex:none;display:grid;place-items:center;width:44px;height:44px;padding:0;border:0;border-radius:12px;background:transparent;color:#3a3a40}
+#d-1g-07 .more:hover,#d-1g-07 .more[aria-expanded=true]{background:#efefec}
+#d-1g-07 .more svg{width:20px;height:20px;fill:currentColor}
+#d-1g-07 .menu{position:absolute;z-index:5;display:grid;width:168px;padding:5px;border-radius:14px;background:#fff;box-shadow:0 12px 32px rgb(0 0 0/.16),0 0 0 1px rgb(0 0 0/.06)}
+#d-1g-07 .menu[hidden]{display:none}
+#d-1g-07 .menu button{height:40px;padding:0 12px;border:0;border-radius:9px;background:none;text-align:left;font:600 14px "DM Sans",sans-serif;color:#16161a}
+#d-1g-07 .menu button:hover,#d-1g-07 .menu button:focus-visible{background:#f2f2ef}
+#d-1g-07 .menu .bad{color:#d23c22}
+#d-1g-07 .note{position:absolute;left:16px;right:16px;bottom:12px;margin:0;font-size:13px;color:#6b6b70;text-align:center}
+
+/* 08 Search expand */
+#d-1g-08 .find{display:grid;justify-items:center;gap:12px;width:100%;max-width:340px}
+#d-1g-08 .search{display:flex;align-items:center;gap:8px;width:48px;height:48px;padding:0 14px;overflow:hidden;border-radius:99px;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.06),0 0 0 1px rgb(0 0 0/.1);cursor:text}
+#d-1g-08 .search.open{width:100%}
+#d-1g-08 .search:focus-within{box-shadow:0 0 0 2px #16161a}
+#d-1g-08 .after .search{transition:width .45s cubic-bezier(.22,1,.36,1),box-shadow .2s}
+#d-1g-08 .search svg{flex:none;width:20px;height:20px;fill:none;stroke:#3a3a40;stroke-width:2.2;stroke-linecap:round}
+#d-1g-08 .search input{flex:1;min-width:0;height:100%;padding:0;border:0;outline:none;background:none;font:16px "DM Sans",sans-serif;color:#16161a;appearance:none;-webkit-appearance:none}
+#d-1g-08 .chips{display:flex;flex-wrap:wrap;justify-content:center;gap:6px;min-height:30px}
+#d-1g-08 .chip{display:inline-flex;align-items:center;height:30px;padding:0 12px;border-radius:99px;background:#16161a;color:#fff;font:600 13px "DM Sans",sans-serif;animation:k1g-chip .4s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes k1g-chip{from{opacity:0;transform:translateY(6px) scale(.6)}}
+
+/* 09 Velocity tilt */
+#d-1g-09 .vol{width:100%;max-width:320px}
+#d-1g-09 .h{margin:0 0 56px;font:800 22px/1 "Barlow Condensed",sans-serif;letter-spacing:.04em;text-transform:uppercase;color:#ffbf47}
+#d-1g-09 .sl{position:relative;height:44px;border-radius:8px;touch-action:none;cursor:grab}
+#d-1g-09 .track{position:absolute;left:14px;right:14px;top:19px;height:6px;border-radius:3px;background:rgb(255 255 255/.16)}
+#d-1g-09 .fillt{width:0;height:100%;border-radius:3px;background:#ffbf47}
+#d-1g-09 .thumb{position:absolute;left:0;top:10px;width:24px;height:24px;margin-left:-12px;border-radius:50%;background:#f7fbf7;box-shadow:0 2px 8px rgb(0 0 0/.35)}
+#d-1g-09 .tip{position:absolute;left:50%;bottom:calc(100% + 12px);translate:-50% 0;transform-origin:50% calc(100% + 6px);min-width:40px;padding:4px 8px;border-radius:8px;background:#f7fbf7;color:#09283a;text-align:center;font:800 18px/1.1 "Barlow Condensed",sans-serif;font-variant-numeric:tabular-nums;pointer-events:none}
+#d-1g-09 .tip::after{content:"";position:absolute;left:50%;top:100%;margin-left:-6px;border:6px solid transparent;border-top-color:#f7fbf7}
+
+/* 10 Liquid heart (as an Ice Cave crystal) */
+#d-1g-10 .lk{display:grid;justify-items:center;gap:6px}
+#d-1g-10 .gem{position:relative;width:132px;height:132px;padding:0;border:0;border-radius:24px;background:none}
+#d-1g-10 .gem svg{display:block;width:100%;height:100%;overflow:visible;filter:drop-shadow(0 8px 10px rgb(9 40 73/.18))}
+#d-1g-10 .base{fill:rgb(255 255 255/.65)}
+#d-1g-10 .w1{fill:#76DDFF}
+#d-1g-10 .w2{fill:#3aa6e0}
+#d-1g-10 .facet{fill:none;stroke:rgb(40 122 202/.45);stroke-width:1.6;stroke-linejoin:round}
+#d-1g-10 .edge{fill:none;stroke:#287ACA;stroke-width:4.5;stroke-linejoin:round}
+#d-1g-10 .burst{position:absolute;left:50%;top:46%;width:0;height:0;pointer-events:none}
+#d-1g-10 .burst i{position:absolute;left:-4px;top:-4px;width:8px;height:8px;border-radius:50%;opacity:0}
+#d-1g-10 .cap{margin:0;font-weight:850;font-size:17px}
+</style>
+
+<article class="d" id="d-1g-01" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">1</span>
+    <h3>Toggle squash</h3>
+    <p class="d-what">The knob stretches into a pill as it travels and settles round, so the switch feels soft and physical.</p>
+    <p class="d-fit"><b>Yes</b> The Sound and Music switches in the Last Light pause and settings dialog.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Flip Sound and Music on both sides.</p>
+    </div>
+    <pre class="d-code"><code>/* the leading edge moves first, the trailing edge catches up */
+.knob { transition: left .4s var(--ease-out), right .4s var(--ease-out) .1s; }
+.on .knob { transition: right .4s var(--ease-out), left .4s var(--ease-out) .1s; }
+knob.animate([{ scale: '1 1' }, { scale: '1 .84', offset: .3 }, { scale: '1 1' }], 420);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-02" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">2</span>
+    <h3>Hold to confirm</h3>
+    <p class="d-what">A risky button fills while held and drains if you let go early, so a stray tap never restarts anything.</p>
+    <p class="d-fit"><b>Yes</b> Restart mission and Quit to map in the Last Light pause dialog, where one stray tap would wipe a child's run.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Click Restart on the left. On the right, hold it (or hold Space), and once let go early.</p>
+    </div>
+    <pre class="d-code"><code>p += holding ? dt / 1200 : -dt / 400;   // fills while held, drains on release
+fill.style.transform = `scaleX(${p})`;
+if (p &gt;= 1) confirm();</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-03" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">3</span>
+    <h3>Magnetic button</h3>
+    <p class="d-what">The button leans toward your pointer as it comes close and springs back when it leaves, inviting the click.</p>
+    <p class="d-fit"><b>With care</b> Only the round play button on the Ice Cave title screen, for laptops; never answer buttons, which must stay put under a finger.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Move your pointer, or drag a finger, around both Play buttons.</p>
+    </div>
+    <pre class="d-code"><code>const dx = e.clientX - cx, dy = e.clientY - cy;
+btn.style.transform = Math.hypot(dx, dy) &lt; 110 ? `translate(${dx * .25}px, ${dy * .25}px)` : '';
+.btn { transition: transform .6s cubic-bezier(.34, 1.56, .64, 1); }  /* springs back */</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-04" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">4</span>
+    <h3>Tap pill glide</h3>
+    <p class="d-what">The white highlight glides from the old option to the one you tapped, so your eye follows the change.</p>
+    <p class="d-fit"><b>With care</b> Neither game has a segmented switch yet; if we add a level picker or recap tabs, give the pill this glide.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap Easy, Medium and Hard on both sides.</p>
+    </div>
+    <pre class="d-code"><code>.pill { transition: transform .4s cubic-bezier(.22, 1, .36, 1), width .4s cubic-bezier(.22, 1, .36, 1); }
+pill.style.width = tab.offsetWidth + 'px';
+pill.style.transform = `translateX(${tab.offsetLeft}px)`;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-05" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">5</span>
+    <h3>Skeleton handoff</h3>
+    <p class="d-what">A skeleton the exact shape of the card shimmers, then the real content fades in on top, so nothing jumps.</p>
+    <p class="d-fit"><b>With care</b> Only where data really loads, like the Last Light map fetching saved stars; game screens are local and should simply appear.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press Play both and watch each card load.</p>
+      <button type="button" class="d-play">Play both</button>
+    </div>
+    <pre class="d-code"><code>.card &gt; * { grid-area: 1 / 1; }       /* skeleton and content share one cell */
+.content { opacity: 0; transition: opacity .45s ease; }
+.ready .content { opacity: 1; }  .ready .skeleton { opacity: 0; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-06" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">6</span>
+    <h3>Button to progress</h3>
+    <p class="d-what">The button you pressed stretches into the progress bar itself, fills, then turns back into a button saying it's done.</p>
+    <p class="d-fit"><b>Yes</b> Last Light's Load rope button on the plan screen, which can become the bar that winds the rope in before Fire.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Click Load rope on both sides.</p>
+    </div>
+    <pre class="d-code"><code>.btn { transition: width .5s var(--ease-out), height .5s var(--ease-out), border-radius .5s var(--ease-out); }
+.btn.loading { width: 100%; height: 8px; border-radius: 4px; }
+.btn.loading .fill { transform: scaleX(var(--p)); }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-07" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">7</span>
+    <h3>Origin-aware menu</h3>
+    <p class="d-what">The menu grows out of the ⋯ button that opened it, so it's clearly attached to that button.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light pause and settings menu, grown from the pause button in the HUD corner, and the Ice Cave picker from its socket.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Open the ⋯ menu on each row, on both sides.</p>
+    </div>
+    <pre class="d-code"><code>menu.style.left = x + 'px'; menu.style.top = y + 'px';
+menu.style.transformOrigin = `${triggerX - x}px ${triggerY - y}px`;  // trigger centre, in menu coords
+menu.animate({ opacity: [0, 1], transform: ['scale(.8)', 'none'] }, { duration: 220, easing: 'cubic-bezier(.22, 1, .36, 1)' });</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-08" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">8</span>
+    <h3>Search expand</h3>
+    <p class="d-what">A small search button widens into a field when tapped, and turns what you type into clear filter chips.</p>
+    <p class="d-fit"><b>Skip</b> Children never search inside a mission; keep it for a teacher dashboard that finds missions or pupils.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Click each search and type: missions with 3 stars.</p>
+    </div>
+    <pre class="d-code"><code>.search { width: 48px; transition: width .45s cubic-bezier(.22, 1, .36, 1); }
+.search.open { width: 100%; }     /* added on focus, removed on blur when empty */
+const stars = q.match(/(\d+)\s*stars?/i);   // → chip "★ 3 stars"</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-09" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">9</span>
+    <h3>Velocity tilt</h3>
+    <p class="d-what">While you drag, the value bubble leans back by how fast you move, then swings upright when you stop.</p>
+    <p class="d-fit"><b>Yes</b> The number labels a child drags in Ice Cave, which can lean with the drag and settle when dropped, and any volume slider.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Drag both sliders fast, then stop (arrow keys work too).</p>
+    </div>
+    <pre class="d-code"><code>const v = x - lastX; lastX = x;                     // px moved this frame
+const target = Math.max(-30, Math.min(30, -v * 2.4));
+spin = (spin + (target - angle) * .2) * .72; angle += spin;
+tip.style.rotate = angle + 'deg';                    // transform-origin: bottom</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1g-10" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">10</span>
+    <h3>Liquid heart</h3>
+    <p class="d-what">Tapping fills the crystal with sloshing liquid and a small sparkle burst, so collecting it feels like a reward.</p>
+    <p class="d-fit"><b>Yes</b> The Ice Cave success crystal, which can fill up before it flies to the tray, and the Last Light success stars.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap the crystal on both sides, then tap again to empty it.</p>
+    </div>
+    <pre class="d-code"><code>&lt;clipPath id="gem"&gt;&lt;path d="M28 14H72L90 36L50 92L10 36Z"/&gt;&lt;/clipPath&gt;
+&lt;path clip-path="url(#gem)" d="…"/&gt;   &lt;!-- the liquid, redrawn every frame --&gt;
+y = level + tilt * (x - 50) + amp * Math.sin(x / 16 + t / 140);   // rises, sloshes, settles</code></pre>
+  </div>
+</article>
+
+<script>
+{
+  const $ = (root, s) => root.querySelector(s);
+  const $$ = (root, s) => [...root.querySelectorAll(s)];
+  const clamp = (v, a, b) => Math.max(a, Math.min(b, v));
+  const init = (n, fn) => { const id = 'd-1g-' + n; try { fn(id); } catch (err) { console.error(id, err); } };
+
+  /* 01 Toggle squash */
+  init('01', id => DD.both(id, (stage, after) => {
+    const row = (name, on) => `<div class="row"><span>${name}</span><button type="button" class="sw" role="switch" aria-checked="${on}" aria-label="${name}"><span class="knob"></span></button></div>`;
+    stage.innerHTML = `<div class="set"><p class="set-h">Settings</p>${row('Sound', true)}${row('Music', false)}</div>`;
+    $$(stage, '.sw').forEach(sw => sw.addEventListener('click', () => {
+      sw.setAttribute('aria-checked', sw.getAttribute('aria-checked') !== 'true');
+      if (after) $(sw, '.knob').animate([{ scale: '1 1' }, { scale: '1 .84', offset: .3 }, { scale: '1 1' }], { duration: 420, easing: 'ease-out' });
+    }));
+  }));
+
+  /* 02 Hold to confirm */
+  init('02', id => DD.both(id, (stage, after) => {
+    const idle = after ? 'Hold to restart mission' : 'Restart mission';
+    stage.innerHTML = `<div class="pause"><p class="h">Paused</p><p class="sub">Kite Point · 2 of 4 posts done</p><button type="button" class="hold"><span class="fill"></span><span class="lbl">${idle}</span></button></div>`;
+    const btn = $(stage, '.hold'), fill = $(stage, '.fill'), lbl = $(stage, '.lbl');
+    let p = 0, holding = false, done = false, raf = 0, last = 0, timer = 0;
+    const finish = () => {
+      done = true; holding = false; p = 1;
+      fill.style.transform = 'scaleX(1)';
+      btn.classList.add('done'); lbl.textContent = 'Restarting mission…';
+      clearTimeout(timer);
+      timer = setTimeout(() => { done = false; p = 0; fill.style.transform = 'scaleX(0)'; btn.classList.remove('done'); lbl.textContent = idle; }, 1600);
+    };
+    if (!after) { btn.addEventListener('click', () => { if (!done) finish(); }); return; }
+    const tick = now => {
+      const dt = Math.min(48, now - last); last = now;
+      p = clamp(p + (holding ? dt / 1200 : -dt / 400), 0, 1);
+      fill.style.transform = `scaleX(${p})`;
+      if (p >= 1) { raf = 0; finish(); return; }
+      raf = (holding || p > 0) ? requestAnimationFrame(tick) : 0;
+    };
+    const start = () => { if (done) return; holding = true; if (!raf) { last = performance.now(); raf = requestAnimationFrame(tick); } };
+    const stop = () => { holding = false; };
+    btn.addEventListener('pointerdown', e => { if (e.button === 0) start(); });
+    ['pointerup', 'pointerleave', 'pointercancel', 'blur'].forEach(t => btn.addEventListener(t, stop));
+    btn.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); if (!e.repeat) start(); } });
+    btn.addEventListener('keyup', e => { if (e.key === ' ' || e.key === 'Enter') stop(); });
+    btn.addEventListener('contextmenu', e => e.preventDefault());
+  }));
+
+  /* 03 Magnetic button */
+  init('03', id => DD.both(id, (stage, after) => {
+    stage.innerHTML = `<div class="zone"><div class="col"><p class="title">Ice Cave Maths</p><button type="button" class="play" aria-label="Play"><span class="in"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 5.2v13.6L18.8 12z"/></svg></span></button></div></div>`;
+    if (!after) return;
+    const zone = $(stage, '.zone'), btn = $(stage, '.play'), inner = $(stage, '.in');
+    const release = () => { btn.classList.remove('pull'); btn.style.transform = ''; inner.style.transform = ''; };
+    const move = e => {
+      const z = zone.getBoundingClientRect();
+      const cx = z.left + btn.offsetLeft + btn.offsetWidth / 2, cy = z.top + btn.offsetTop + btn.offsetHeight / 2;
+      const dx = e.clientX - cx, dy = e.clientY - cy;
+      if (Math.hypot(dx, dy) > 110) return release();
+      btn.classList.add('pull');
+      btn.style.transform = `translate(${dx * .25}px, ${dy * .25}px)`;
+      inner.style.transform = `translate(${dx * .1}px, ${dy * .1}px)`;
+    };
+    zone.addEventListener('pointermove', move);
+    zone.addEventListener('pointerdown', move);
+    zone.addEventListener('pointerleave', release);
+    zone.addEventListener('pointercancel', release);
+    zone.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') release(); });
+  }));
+
+  /* 04 Tap pill glide */
+  init('04', id => DD.both(id, stage => {
+    const lv = [['Easy', 12], ['Medium', 24], ['Hard', 48]];
+    stage.innerHTML = `<div class="lv"><p class="q">Pick a level</p><div class="seg" role="radiogroup" aria-label="Level"><span class="pill" aria-hidden="true"></span>${lv.map(([n], i) => `<button type="button" role="radio" aria-checked="${i === 0}">${n}</button>`).join('')}</div><p class="cap">Factors of <b>12</b></p></div>`;
+    const seg = $(stage, '.seg'), pill = $(stage, '.pill'), tabs = $$(stage, '.seg button'), num = $(stage, '.cap b');
+    let cur = 0;
+    const place = () => { const t = tabs[cur]; pill.style.width = t.offsetWidth + 'px'; pill.style.transform = `translateX(${t.offsetLeft}px)`; };
+    const pick = i => { cur = i; tabs.forEach((t, j) => t.setAttribute('aria-checked', j === i)); num.textContent = lv[i][1]; place(); };
+    tabs.forEach((t, i) => {
+      t.addEventListener('click', () => pick(i));
+      t.addEventListener('keydown', e => {
+        const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+        if (!d) return;
+        e.preventDefault(); const n = (cur + d + tabs.length) % tabs.length; pick(n); tabs[n].focus();
+      });
+    });
+    const snap = () => { pill.style.transition = 'none'; place(); void pill.offsetWidth; pill.style.transition = ''; };
+    new ResizeObserver(function pillResize() { snap(); }).observe(seg);
+    snap();
+  }));
+
+  /* 05 Skeleton handoff */
+  init('05', id => {
+    const cards = [];
+    const scene = `<svg viewBox="0 0 280 96" preserveAspectRatio="xMidYMid slice" aria-hidden="true"><circle cx="196" cy="62" r="24" fill="#fff3c4" opacity=".85"/><path d="M0 70h280v26H0z" fill="#0e3550" opacity=".55"/><path d="M60 72l5-38h10l5 38z" fill="#f7fbf7"/><path d="M62.4 54h15.2l1.1 8H61.3z" fill="#ff755e"/><path d="M65 26h10v8H65z" fill="#ffbf47"/><path d="M63 26l7-7 7 7z" fill="#09283a"/></svg>`;
+    DD.both(id, stage => {
+      stage.innerHTML = `<div class="card ready"><div class="skel" aria-hidden="true"><i class="s-img"></i><div class="s-row"><i class="s-av"></i><div class="s-lines"><i></i><i></i></div></div><i class="s-t"></i><i class="s-t s-t2"></i></div><div class="real"><div class="img">${scene}</div><div class="row"><span class="av">KP</span><div class="who"><b>Kite Point</b><small>Mission 2 · 4 posts</small></div></div><p class="txt">Fire the rope post to post, then slide home before the tide comes in.</p></div><span class="spin" aria-hidden="true"></span></div>`;
+      cards.push($(stage, '.card'));
+    });
+    let timer = 0;
+    DD.play(id, () => {
+      clearTimeout(timer);
+      cards.forEach(c => { c.classList.remove('ready'); c.classList.add('loading'); });
+      timer = setTimeout(() => cards.forEach(c => { c.classList.remove('loading'); c.classList.add('ready'); }), 1700);
+    });
+  });
+
+  /* 06 Button to progress */
+  init('06', id => DD.both(id, (stage, after) => {
+    stage.innerHTML = `<div class="plan" data-state="idle"><p class="h">Perimeter<b>24 m</b></p><div class="slot"><button type="button" class="mb"><span class="fill"></span><span class="lbl">Load rope</span></button><span class="spin" aria-hidden="true"></span></div><p class="pct"></p></div>`;
+    const plan = $(stage, '.plan'), btn = $(stage, '.mb'), fill = $(stage, '.fill'), lbl = $(stage, '.lbl'), pct = $(stage, '.pct');
+    const steps = [[0, 0], [300, .14], [650, .4], [1000, .47], [1450, .82], [1800, 1]];
+    const at = t => {
+      for (let i = 1; i < steps.length; i++) if (t <= steps[i][0]) { const [t0, p0] = steps[i - 1], [t1, p1] = steps[i]; return p0 + (p1 - p0) * (t - t0) / (t1 - t0); }
+      return 1;
+    };
+    const set = s => { plan.dataset.state = s; };
+    btn.addEventListener('click', () => {
+      if (plan.dataset.state !== 'idle') return;
+      set('loading'); btn.setAttribute('aria-disabled', 'true');
+      const t0 = performance.now() + 300; /* the morph settles before the bar starts filling */
+      const tick = now => {
+        const p = clamp(at(now - t0), 0, 1);
+        fill.style.transform = `scaleX(${p})`;
+        if (after) pct.textContent = Math.round(p * 100) + '%';
+        if (p < 1) return requestAnimationFrame(tick);
+        setTimeout(() => {
+          set('done'); lbl.textContent = 'Rope loaded ✓'; pct.textContent = ''; btn.removeAttribute('aria-disabled');
+          setTimeout(() => { set('idle'); lbl.textContent = 'Load rope'; fill.style.transform = 'scaleX(0)'; }, 2000);
+        }, 250);
+      };
+      requestAnimationFrame(tick);
+    });
+  }));
+
+  /* 07 Origin-aware menu */
+  init('07', id => DD.both(id, (stage, after) => {
+    const rows = [['KP', 'Kite Point', '★★☆', 'today', 'a'], ['PR', 'Palm Ridge', '★★★', 'Monday', 'b']];
+    const dots = '<svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="5" cy="12" r="2"/><circle cx="12" cy="12" r="2"/><circle cx="19" cy="12" r="2"/></svg>';
+    stage.innerHTML = `<div class="list">${rows.map(([ini, name, stars, when, c]) => `<div class="row"><span class="av ${c}">${ini}</span><div class="meta"><b>${name}</b><small><span class="st">${stars}</span> · ${when}</small></div><button type="button" class="more" data-name="${name}" aria-haspopup="menu" aria-expanded="false" aria-label="More for ${name}">${dots}</button></div>`).join('')}</div><div class="menu" role="menu" aria-label="Mission actions" hidden><button type="button" role="menuitem">Play again</button><button type="button" role="menuitem">Show hint</button><button type="button" role="menuitem" class="bad">Reset stars</button></div><p class="note" aria-live="polite"></p>`;
+    const menu = $(stage, '.menu'), items = $$(menu, 'button'), note = $(stage, '.note');
+    let owner = null, anim = null;
+    const close = focus => {
+      if (!owner) return;
+      const t = owner; owner = null; t.setAttribute('aria-expanded', 'false');
+      if (anim) anim.cancel();
+      anim = menu.animate({ opacity: [1, 0], transform: ['none', 'scale(.8)'] }, { duration: 140, easing: 'cubic-bezier(.4,0,1,1)' });
+      anim.onfinish = () => { menu.hidden = true; };
+      if (focus) t.focus();
+    };
+    const open = t => {
+      if (owner) owner.setAttribute('aria-expanded', 'false');
+      owner = t; t.setAttribute('aria-expanded', 'true');
+      if (anim) anim.cancel();
+      menu.hidden = false;
+      const s = stage.getBoundingClientRect(), r = t.getBoundingClientRect();
+      const w = menu.offsetWidth, h = menu.offsetHeight;
+      const x = clamp(r.right - s.left - w, 8, s.width - w - 8);
+      let y = r.bottom - s.top + 6;
+      if (y + h > s.height - 8) y = r.top - s.top - 6 - h; /* no room below: open upward */
+      menu.style.left = x + 'px'; menu.style.top = y + 'px';
+      menu.style.transformOrigin = after ? `${r.left + r.width / 2 - s.left - x}px ${r.top + r.height / 2 - s.top - y}px` : '50% 50%';
+      anim = menu.animate({ opacity: [0, 1], transform: ['scale(.8)', 'none'] }, { duration: 220, easing: 'cubic-bezier(.22,1,.36,1)' });
+      items[0].focus({ preventScroll: true });
+    };
+    $$(stage, '.more').forEach(t => t.addEventListener('click', () => (owner === t ? close(true) : open(t))));
+    items.forEach(it => it.addEventListener('click', () => { note.textContent = `${it.textContent}: ${owner ? owner.dataset.name : ''}`; close(true); }));
+    menu.addEventListener('keydown', e => {
+      const i = items.indexOf(document.activeElement);
+      if (e.key === 'Escape') { e.preventDefault(); close(true); }
+      else if (e.key === 'ArrowDown' || e.key === 'ArrowUp') { e.preventDefault(); items[(i + (e.key === 'ArrowDown' ? 1 : -1) + items.length) % items.length].focus(); }
+      else if (e.key === 'Tab') close(false);
+    });
+    document.addEventListener('pointerdown', e => { if (owner && !menu.contains(e.target) && !owner.contains(e.target)) close(false); });
+    new ResizeObserver(function menuResize() { if (owner) close(false); }).observe(stage);
+  }));
+
+  /* 08 Search expand */
+  init('08', id => DD.both(id, (stage, after) => {
+    stage.innerHTML = `<div class="find"><label class="search${after ? '' : ' open'}"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></svg><input type="search" placeholder="Search missions" aria-label="Search missions" autocomplete="off" spellcheck="false"></label><div class="chips" aria-live="polite"></div></div>`;
+    if (!after) return;
+    const box = $(stage, '.search'), input = $(stage, 'input'), chips = $(stage, '.chips');
+    input.addEventListener('focus', () => box.classList.add('open'));
+    input.addEventListener('blur', () => { if (!input.value.trim()) box.classList.remove('open'); });
+    const names = { palm: 'Palm Ridge', kite: 'Kite Point', twin: 'Twin Steps' };
+    const parse = q => {
+      const out = [];
+      if (/\bmissions?\b/i.test(q)) out.push('Missions');
+      const m = q.match(/\b(palm|kite|twin)/i); if (m) out.push(names[m[1].toLowerCase()]);
+      const s = q.match(/(\d+)\s*(?:stars?\b|★)/i); if (s) out.push(`★ ${s[1]} star${s[1] === '1' ? '' : 's'}`);
+      if (/\b(new|unplayed|not played)\b/i.test(q)) out.push('Not played');
+      return out;
+    };
+    input.addEventListener('input', () => {
+      const want = parse(input.value);
+      $$(chips, '.chip').forEach(c => { if (!want.includes(c.dataset.k)) c.remove(); });
+      want.forEach(k => {
+        if ($$(chips, '.chip').some(c => c.dataset.k === k)) return;
+        const c = document.createElement('span'); c.className = 'chip'; c.dataset.k = k; c.textContent = k; chips.append(c);
+      });
+    });
+  }));
+
+  /* 09 Velocity tilt */
+  init('09', id => {
+    const stops = [];
+    let visible = true;
+    DD.inView(document.getElementById(id), v => { visible = v; if (!v) stops.forEach(f => f()); });
+    DD.both(id, (stage, after) => {
+      stage.innerHTML = `<div class="vol"><p class="h">Music volume</p><div class="sl" role="slider" tabindex="0" aria-label="Music volume" aria-valuemin="0" aria-valuemax="100" aria-valuenow="40"><div class="track"><div class="fillt"></div></div><div class="thumb"><span class="tip">40</span></div></div></div>`;
+      const sl = $(stage, '.sl'), fillt = $(stage, '.fillt'), thumb = $(stage, '.thumb'), tip = $(stage, '.tip');
+      const PAD = 14;
+      let val = 40, x = 0, lastX = null, vel = 0, angle = 0, spin = 0, raf = 0, drag = false;
+      const draw = () => {
+        const w = sl.clientWidth - PAD * 2;
+        x = PAD + w * val / 100;
+        thumb.style.transform = `translateX(${x}px)`;
+        fillt.style.width = (w * val / 100) + 'px';
+        tip.textContent = Math.round(val);
+        sl.setAttribute('aria-valuenow', Math.round(val));
+      };
+      const stop = () => { cancelAnimationFrame(raf); raf = 0; angle = spin = vel = 0; lastX = null; tip.style.rotate = '0deg'; };
+      stops.push(stop);
+      const tick = () => {
+        if (lastX === null) lastX = x;
+        vel = vel * .55 + (x - lastX) * .45; lastX = x;
+        const target = clamp(-vel * 2.4, -30, 30);
+        spin = (spin + (target - angle) * .2) * .72; angle += spin;
+        tip.style.rotate = angle.toFixed(2) + 'deg';
+        if (!drag && Math.abs(angle) < .05 && Math.abs(spin) < .05 && Math.abs(vel) < .05) return stop();
+        raf = requestAnimationFrame(tick);
+      };
+      const kick = () => { if (after && visible && !raf) raf = requestAnimationFrame(tick); };
+      const fromX = cx => { const r = sl.getBoundingClientRect(); val = clamp((cx - r.left - PAD) / (r.width - PAD * 2) * 100, 0, 100); draw(); kick(); };
+      sl.addEventListener('pointerdown', e => { if (e.button !== 0) return; drag = true; sl.setPointerCapture(e.pointerId); fromX(e.clientX); });
+      sl.addEventListener('pointermove', e => { if (drag) fromX(e.clientX); });
+      ['pointerup', 'pointercancel', 'lostpointercapture'].forEach(t => sl.addEventListener(t, () => { drag = false; }));
+      sl.addEventListener('keydown', e => {
+        const step = e.shiftKey ? 10 : 2;
+        const k = { ArrowRight: step, ArrowUp: step, ArrowLeft: -step, ArrowDown: -step, Home: -100, End: 100 }[e.key];
+        if (k === undefined) return;
+        e.preventDefault(); val = clamp(val + k, 0, 100); draw(); kick();
+      });
+      new ResizeObserver(function sliderResize() { draw(); lastX = null; }).observe(sl);
+      draw();
+    });
+  });
+
+  /* 10 Liquid heart, as an Ice Cave crystal */
+  init('10', id => {
+    const GEM = 'M28 14H72L90 36L50 92L10 36Z', EMPTY = 100, FULL = -14;
+    let n = 0;
+    DD.both(id, (stage, after) => {
+      const cid = 'k1g-gem-' + (n++);
+      stage.innerHTML = `<div class="lk"><button type="button" class="gem" aria-pressed="false" aria-label="Collect crystal"><svg viewBox="0 0 100 100" aria-hidden="true"><defs><clipPath id="${cid}"><path d="${GEM}"/></clipPath></defs><path class="base" d="${GEM}"/><g clip-path="url(#${cid})"><path class="w2"/><path class="w1"/></g><path class="facet" d="M10 36H90M28 14L38 36L50 14L62 36L72 14M38 36L50 92L62 36"/><path class="edge" d="${GEM}"/></svg><span class="burst"></span></button><p class="cap">Tap to collect</p></div>`;
+      const btn = $(stage, '.gem'), w1 = $(stage, '.w1'), w2 = $(stage, '.w2'), burst = $(stage, '.burst'), cap = $(stage, '.cap');
+      const wave = (lvl, amp, ph, tilt) => {
+        let d = '';
+        for (let x = -10; x <= 110; x += 5) d += (x === -10 ? 'M' : 'L') + x + ' ' + (lvl + tilt * (x - 50) + amp * Math.sin(x / 16 + ph)).toFixed(1);
+        return d + 'L110 112L-10 112Z';
+      };
+      const draw = (lvl, amp, ph, tilt) => { w1.setAttribute('d', wave(lvl, amp, ph, tilt)); w2.setAttribute('d', wave(lvl - 3, amp * .8, 2 - ph, -tilt * .6)); };
+      const pop = () => {
+        burst.replaceChildren();
+        const cols = ['#FFDA69', '#ffffff', '#76DDFF', '#FFDA69'];
+        for (let i = 0; i < 8; i++) {
+          const s = document.createElement('i'); s.style.background = cols[i % 4]; burst.append(s);
+          const a = i / 8 * Math.PI * 2 - Math.PI / 2, r = 64 + (i % 2) * 10, cx = Math.cos(a), cy = Math.sin(a);
+          s.animate([
+            { transform: 'translate(0,0) scale(.4)', opacity: 1 },
+            { transform: `translate(${cx * r}px,${cy * r}px) scale(1)`, opacity: 1, offset: .6 },
+            { transform: `translate(${cx * r * 1.15}px,${cy * r * 1.15}px) scale(0)`, opacity: 0 }
+          ], { duration: 650, easing: 'cubic-bezier(.22,1,.36,1)', fill: 'forwards' });
+        }
+      };
+      let on = false, lvl = EMPTY, raf = 0;
+      const run = (to, dur, filling) => {
+        cancelAnimationFrame(raf);
+        const from = lvl, t0 = performance.now();
+        let popped = !filling;
+        const step = now => {
+          const t = Math.min(1, (now - t0) / dur), fade = 1 - t;
+          lvl = from + (to - from) * (filling ? 1 - fade * fade : t * t);
+          draw(lvl, filling ? 2.5 + 5 * fade : 2, now / 140, filling ? .3 * Math.sin(t * Math.PI * 3) * fade : 0);
+          if (!popped && t > .7) { popped = true; pop(); }
+          if (t < 1) { raf = requestAnimationFrame(step); return; }
+          raf = 0;
+          if (filling) { lvl = FULL; draw(FULL, 0, 0, 0); } else draw(EMPTY, 0, 0, 0);
+        };
+        raf = requestAnimationFrame(step);
+      };
+      draw(EMPTY, 0, 0, 0);
+      btn.addEventListener('click', () => {
+        on = !on;
+        btn.setAttribute('aria-pressed', on);
+        cap.textContent = on ? 'Crystal collected!' : 'Tap to collect';
+        if (!after) { lvl = on ? FULL : EMPTY; draw(lvl, 0, 0, 0); return; }
+        if (on) run(6, 1400, true); else run(EMPTY, 450, false);
+      });
+    });
+  });
+}
+</script>

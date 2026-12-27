@@ -1,0 +1,468 @@
+<style>
+/* 01 tabular numbers */
+#d-1a-01 .hud{width:min(100%,210px);padding:12px 18px 12px;border-radius:18px;background:rgb(247 251 247/.07);border:1px solid rgb(247 251 247/.12);text-align:center}
+#d-1a-01 .lbl{display:block;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffbf47}
+#d-1a-01 .big{display:block;margin-top:6px;font:800 48px/1 "Barlow Condensed",sans-serif;color:#f7fbf7}
+#d-1a-01 .rows{list-style:none;margin:10px 0 0;padding:8px 0 0;border-top:1px solid rgb(247 251 247/.14);display:grid;gap:2px;font-size:15px;text-align:left}
+#d-1a-01 .rows li{display:flex;justify-content:space-between;gap:12px}
+#d-1a-01 .rows span{color:rgb(247 251 247/.7)}
+#d-1a-01 .rows b{font:800 19px/1.2 "Barlow Condensed",sans-serif}
+#d-1a-01 .before :is(.big,.rows b){font-variant-numeric:proportional-nums}
+#d-1a-01 .after :is(.big,.rows b){font-variant-numeric:tabular-nums}
+
+/* 02 optical centering */
+#d-1a-02 .title{display:grid;justify-items:center;gap:20px}
+#d-1a-02 .name{margin:0;font:900 22px/1 Nunito,sans-serif;color:#092849}
+#d-1a-02 .pw{position:relative;display:grid;place-items:center;width:104px;height:104px}
+#d-1a-02 .play{display:grid;place-items:center;width:104px;height:104px;padding:0;border:0;border-radius:50%;background:#092849;box-shadow:0 8px 20px rgb(9 40 73/.25)}
+#d-1a-02 .play-icon{display:block;width:36px;height:40.8px}
+#d-1a-02 .after .play-icon{transform:translateX(15%)}
+#d-1a-02 .guide{position:absolute;z-index:2;background:#FF987B;pointer-events:none;transition:opacity .2s ease}
+#d-1a-02 .guide.h{left:-26px;right:-26px;top:calc(50% - .5px);height:1px}
+#d-1a-02 .guide.v{top:-14px;bottom:-14px;left:calc(50% - .5px);width:1px}
+#d-1a-02.k1a-off .guide{opacity:0}
+
+/* 03 concentric radius */
+@property --k1a-pad{syntax:'<length>';inherits:true;initial-value:16px}
+#d-1a-03 .wrap{display:grid;justify-items:center;gap:16px}
+#d-1a-03 .cube{--outer-r:30px;--pad:var(--k1a-pad);position:relative;display:block;width:172px;height:124px;padding:var(--pad);border:0;border-radius:var(--outer-r);background:linear-gradient(#3b8fdc,#287ACA);box-shadow:0 6px 0 #1b5d9e;transition:--k1a-pad .6s cubic-bezier(.22,1,.36,1)}
+#d-1a-03 .face{position:absolute;inset:var(--pad);display:grid;place-items:center;background:linear-gradient(#fff,#d4f7ff);color:#092849;font:900 40px/1 Nunito,sans-serif}
+#d-1a-03 .before .face{border-radius:var(--outer-r)}
+#d-1a-03 .after .face{border-radius:calc(var(--outer-r) - var(--pad))}
+#d-1a-03 .cap{margin:0;font:800 14px/1 Nunito,sans-serif;color:rgb(9 40 73/.7);font-variant-numeric:tabular-nums}
+
+/* 04 alpha borders */
+#d-1a-04 .stage{background-color:var(--k1a-bg,#ff755e);transition:background-color .6s ease}
+#d-1a-04 .card{width:min(100%,220px);padding:14px;border-radius:16px;border:2px solid;color:#09283a;text-align:left}
+#d-1a-04 .top{display:flex;gap:10px;align-items:center;padding-bottom:12px;margin-bottom:12px;border-bottom:2px solid}
+#d-1a-04 .av{flex:none;width:36px;height:36px;border-radius:50%;background:rgb(0 0 0/.1)}
+#d-1a-04 .card b{display:block;font-size:16px;font-weight:700;line-height:1.2}
+#d-1a-04 .card small{display:block;font-size:13px;color:rgb(9 40 58/.75)}
+#d-1a-04 .go{display:block;padding:8px;border-radius:10px;border:2px solid;text-align:center;font-weight:700;font-size:14px}
+#d-1a-04 .before .card,#d-1a-04 .before .top,#d-1a-04 .before .go{border-color:#e5e7eb}
+#d-1a-04 .after .card,#d-1a-04 .after .top,#d-1a-04 .after .go{border-color:rgb(0 0 0/.12)}
+#d-1a-04 .swatch{position:absolute;top:4px;right:6px;width:40px;height:40px;padding:0;border:0;border-radius:50%;background:var(--k1a-next,#ffbf47);box-shadow:0 0 0 3px #fff,0 2px 8px rgb(0 0 0/.25)}
+
+/* 05 layered shadows */
+#d-1a-05 .stage{background:#eceef1}
+#d-1a-05 .card{width:176px;padding:18px 16px;border-radius:18px;background:#fff;color:#092849;font-family:Nunito,sans-serif;display:grid;justify-items:center;gap:4px}
+#d-1a-05 .gem{width:30px;height:34px;margin-bottom:4px;clip-path:polygon(50% 0,100% 38%,50% 100%,0 38%);background:linear-gradient(160deg,#BFF8FF,#76DDFF 45%,#287ACA)}
+#d-1a-05 .card b{font-weight:900;font-size:20px;line-height:1.1}
+#d-1a-05 .card small{font-weight:700;font-size:13px;color:#3f5f7d}
+#d-1a-05 .before .card{box-shadow:0 4px 12px rgb(0 0 0/.2)}
+#d-1a-05 .after .card{box-shadow:0 1px 1px #0001,0 4px 8px #0001,0 16px 32px #0001}
+
+/* 06 balanced headlines */
+#d-1a-06 .q{display:grid;justify-items:start;gap:14px}
+#d-1a-06 .lbl{font:800 13px/1 Nunito,sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#287ACA}
+#d-1a-06 .hl{margin:0;font:900 24px/1.22 Nunito,sans-serif;color:#092849;outline:1px dashed rgb(9 40 73/.4);outline-offset:6px}
+#d-1a-06 .before .hl{text-wrap:wrap}
+#d-1a-06 .after .hl{text-wrap:balance}
+
+/* 07 origin-aware popovers */
+#d-1a-07 .eq{align-self:start;margin-top:6px;display:flex;align-items:center;gap:12px;font:900 28px/1 Nunito,sans-serif;color:#092849;white-space:nowrap}
+#d-1a-07 .sw{position:relative}
+#d-1a-07 .sock{display:grid;place-items:center;width:58px;height:58px;padding:0;border-radius:14px;border:2px dashed #287ACA;background:rgb(255 255 255/.55);color:#287ACA;font:900 28px/1 Nunito,sans-serif}
+#d-1a-07 .sock.filled{border:2px solid #76DDFF;background:linear-gradient(#fff,#d4f7ff);color:#092849;box-shadow:0 5px 0 #287ACA}
+#d-1a-07 .sock.ok{background:#56E6A4;border-color:#2bb57a;box-shadow:0 5px 0 #1f9a63}
+#d-1a-07 .sock.no{background:#FF987B;border-color:#e56a4a;box-shadow:0 5px 0 #c4502f}
+#d-1a-07 .menu{position:absolute;top:calc(100% + 14px);left:-6px;z-index:3;display:flex;gap:8px;padding:8px 8px 12px;border-radius:18px;background:#fff;box-shadow:0 1px 1px #0001,0 4px 8px #0001,0 16px 32px #0002;opacity:0;visibility:hidden;transform:scale(.4);transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .12s linear,visibility 0s linear .35s}
+#d-1a-07 .menu.open{opacity:1;visibility:visible;transform:none;transition:transform .35s cubic-bezier(.2,.8,.3,1),opacity .12s linear,visibility 0s}
+#d-1a-07 .menu::before{content:"";position:absolute;top:-6px;left:28px;width:14px;height:14px;border-radius:3px;background:#fff;transform:rotate(45deg)}
+#d-1a-07 .after .menu{transform-origin:top left}
+#d-1a-07 .opt{position:relative;width:44px;height:44px;padding:0;border-radius:12px;border:2px solid #76DDFF;background:linear-gradient(#fff,#d4f7ff);box-shadow:0 4px 0 #287ACA;color:#092849;font:900 22px/1 Nunito,sans-serif}
+
+/* 08 strong ease-out */
+#d-1a-08 .slide{width:100%;height:100%;display:grid;align-content:center;gap:10px;padding:0;border:0;background:none;color:inherit;font:inherit;text-align:left;-webkit-tap-highlight-color:transparent}
+#d-1a-08 .ends{display:flex;justify-content:space-between;padding:0 6px;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.06em;text-transform:uppercase;color:rgb(247 251 247/.7)}
+#d-1a-08 .track{position:relative;display:block;height:48px;border-radius:99px;background:rgb(247 251 247/.1)}
+#d-1a-08 .track::before{content:"";position:absolute;left:24px;right:24px;top:calc(50% - 1px);height:2px;background:repeating-linear-gradient(90deg,#ffbf47 0 6px,transparent 6px 10px);opacity:.55}
+#d-1a-08 .runner{position:absolute;top:6px;bottom:6px;left:6px;right:6px;transition:transform .4s ease}
+#d-1a-08 .after .runner{transition:transform .4s cubic-bezier(.22,1,.36,1)}
+#d-1a-08 .slide.on .runner{transform:translateX(calc(100% - 36px))}
+#d-1a-08 .knob{display:block;width:36px;height:36px;border-radius:50%;background:#ffbf47;box-shadow:0 0 0 4px rgb(255 191 71/.25),0 4px 10px rgb(0 0 0/.35)}
+
+/* 09 masked scroll edges */
+#d-1a-09 .pick{width:100%;display:grid;gap:10px}
+#d-1a-09 .lbl{margin:0;text-align:center;font:800 15px/1 "Barlow Condensed",sans-serif;letter-spacing:.08em;text-transform:uppercase;color:#ffbf47}
+#d-1a-09 .row{display:flex;gap:8px;overflow-x:auto;padding:6px 2px;scrollbar-width:none;overscroll-behavior-x:contain;cursor:grab}
+#d-1a-09 .row::-webkit-scrollbar{display:none}
+#d-1a-09 .row.drag{cursor:grabbing}
+#d-1a-09 .chip{flex:none;min-height:42px;padding:0 16px;border-radius:99px;border:1px solid rgb(247 251 247/.22);background:rgb(247 251 247/.07);color:#f7fbf7;font:600 15px/1 "DM Sans",sans-serif;white-space:nowrap}
+#d-1a-09 .chip[aria-pressed=true]{background:#ffbf47;border-color:#ffbf47;color:#09283a}
+#d-1a-09 .after .row{-webkit-mask-image:linear-gradient(90deg,#0000,#000 15% 85%,#0000);mask-image:linear-gradient(90deg,#0000,#000 15% 85%,#0000)}
+
+/* 10 tactile buttons */
+#d-1a-10 .plan{display:grid;justify-items:center;gap:16px}
+#d-1a-10 .read{margin:0;font-size:15px;color:rgb(247 251 247/.75)}
+#d-1a-10 .read b{color:#f7fbf7;font-variant-numeric:tabular-nums}
+#d-1a-10 .btn{min-width:190px;min-height:58px;padding:0 28px;border:0;border-radius:16px;background:#ffbf47;color:#09283a;font:800 24px/1 "Barlow Condensed",sans-serif;letter-spacing:.05em;text-transform:uppercase;box-shadow:0 5px 0 #c7860f;-webkit-tap-highlight-color:transparent;touch-action:manipulation;transition:background-color .15s ease}
+#d-1a-10 .btn:hover{background:#ffc861}
+#d-1a-10 .after .btn{transition:transform .4s cubic-bezier(.22,1,.36,1),background-color .15s ease}
+#d-1a-10 .after .btn:active{transform:scale(.96);transition-duration:.1s}
+</style>
+
+<article class="d" id="d-1a-01" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">1</span>
+    <h3>Tabular numbers</h3>
+    <p class="d-what">Every digit gets the same width, so a ticking number stays still instead of wobbling sideways.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light tide countdown and rope readouts, plus the Ice Cave crystal counter and recap totals.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"><div class="hud"><span class="lbl">Tide in</span><span class="big">0:59.99</span><ul class="rows"><li><span>Mia</span><b>12.48 m</b></li><li><span>Arjun</span><b>19.07 m</b></li><li><span>Leo</span><b>27.15 m</b></li></ul></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"><div class="hud"><span class="lbl">Tide in</span><span class="big">0:59.99</span><ul class="rows"><li><span>Mia</span><b>12.48 m</b></li><li><span>Arjun</span><b>19.07 m</b></li><li><span>Leo</span><b>27.15 m</b></li></ul></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Watch the timer and the rope lengths tick on both sides.</p>
+    </div>
+    <pre class="d-code"><code>font-variant-numeric: tabular-nums;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-02" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">2</span>
+    <h3>Optical centering</h3>
+    <p class="d-what">A play triangle's weight sits on its flat side, so nudging it right makes it look centred.</p>
+    <p class="d-fit"><b>Yes</b> The round play button on the Ice Cave title screen, and any play or arrow icon inside a round Resume or Next button.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"><div class="title"><p class="name">Ice Cave Maths</p><div class="pw"><i class="guide h"></i><i class="guide v"></i><button type="button" class="play" aria-label="Play (toggles the guides)"><svg class="play-icon" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 3 27 17 3 31Z" fill="#FFDA69" stroke="#FFDA69" stroke-width="6" stroke-linejoin="round"/></svg></button></div></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"><div class="title"><p class="name">Ice Cave Maths</p><div class="pw"><i class="guide h"></i><i class="guide v"></i><button type="button" class="play" aria-label="Play (toggles the guides)"><svg class="play-icon" viewBox="0 0 30 34" aria-hidden="true"><path d="M3 3 27 17 3 31Z" fill="#FFDA69" stroke="#FFDA69" stroke-width="6" stroke-linejoin="round"/></svg></button></div></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Compare each triangle with the crosshair, then tap a play button to hide the guides.</p>
+    </div>
+    <pre class="d-code"><code>.play-icon { transform: translateX(15%); }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-03" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">3</span>
+    <h3>Concentric radius</h3>
+    <p class="d-what">The inner corner radius is the outer radius minus the padding, so the rim around a nested shape stays even.</p>
+    <p class="d-fit"><b>Yes</b> Ice-cube faces inside their rims, the options inside the number picker, and the map inset on the Last Light mission brief card.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"><div class="wrap"><button type="button" class="cube" aria-label="Change the padding"><span class="face">24</span></button><p class="cap">padding <span class="padv">16</span>px</p></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"><div class="wrap"><button type="button" class="cube" aria-label="Change the padding"><span class="face">24</span></button><p class="cap">padding <span class="padv">16</span>px</p></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Watch the inner corners as the padding changes, or tap a cube to change it.</p>
+    </div>
+    <pre class="d-code"><code>border-radius: calc(var(--outer-r) - var(--pad));</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-04" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">4</span>
+    <h3>Alpha borders</h3>
+    <p class="d-what">A see-through dark border tints whatever colour is underneath, where solid grey looks chalky on anything but white.</p>
+    <p class="d-fit"><b>Yes</b> Last Light cards, chips and dialogs over sunset and sea colours, and Ice Cave panels on the frost gradient.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><button type="button" class="swatch" aria-label="Change the background colour"></button><div class="card"><div class="top"><span class="av"></span><div><b>Kite Point</b><small>4 posts · 36 m of rope</small></div></div><span class="go">Start mission</span></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><button type="button" class="swatch" aria-label="Change the background colour"></button><div class="card"><div class="top"><span class="av"></span><div><b>Kite Point</b><small>4 posts · 36 m of rope</small></div></div><span class="go">Start mission</span></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap the colour dot on either side to change the colour underneath.</p>
+    </div>
+    <pre class="d-code"><code>border-color: rgb(0 0 0 / 0.12);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-05" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">5</span>
+    <h3>Layered shadows</h3>
+    <p class="d-what">Three faint shadows stacked at growing distances look like real light; one dark blur looks pasted on.</p>
+    <p class="d-fit"><b>With care</b> Use it on floating panels like the picker popover, summary card and pause dialog, but keep the hard bevel under ice cubes, which is part of their 3D look.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="card"><span class="gem"></span><b>12 crystals</b><small>Factors of 24</small></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="card"><span class="gem"></span><b>12 crystals</b><small>Factors of 24</small></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Compare the edges and the soft fall-off under each card.</p>
+    </div>
+    <pre class="d-code"><code>box-shadow: 0 1px 1px #0001, 0 4px 8px #0001, 0 16px 32px #0001;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-06" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">6</span>
+    <h3>Balanced headlines</h3>
+    <p class="d-what">The browser evens out the line lengths of a headline, so no single word is left alone on the last line.</p>
+    <p class="d-fit"><b>Yes</b> Question prompts, mission brief titles and recap headings; for the bird's word-by-word captions, lay out the whole sentence first so lines never jump.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"><div class="q"><span class="lbl">Question 4</span><p class="hl">Tap every ice cube that is a factor of 24</p></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"><div class="q"><span class="lbl">Question 4</span><p class="hl">Tap every ice cube that is a factor of 24</p></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Compare the last line of each question.</p>
+    </div>
+    <pre class="d-code"><code>h1 { text-wrap: balance; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-07" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">7</span>
+    <h3>Origin-aware popovers</h3>
+    <p class="d-what">A popover grows out of the corner attached to its trigger, so it is obvious where it came from.</p>
+    <p class="d-fit"><b>Yes</b> The Ice Cave number picker should grow out of the ice-cube socket that was tapped, and Last Light hint cards out of the hint button.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"><div class="eq"><div class="sw"><button type="button" class="sock" aria-haspopup="true" aria-expanded="false" aria-label="Choose a number">?</button><div class="menu" role="group" aria-label="Number options"><button type="button" class="opt">6</button><button type="button" class="opt" data-ok>8</button><button type="button" class="opt">9</button></div></div><span>× 3 = 24</span></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"><div class="eq"><div class="sw"><button type="button" class="sock" aria-haspopup="true" aria-expanded="false" aria-label="Choose a number">?</button><div class="menu" role="group" aria-label="Number options"><button type="button" class="opt">6</button><button type="button" class="opt" data-ok>8</button><button type="button" class="opt">9</button></div></div><span>× 3 = 24</span></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap the empty ice cube on either side and watch where each picker grows from.</p>
+    </div>
+    <pre class="d-code"><code>.menu { transform-origin: top left; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-08" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">8</span>
+    <h3>Strong ease-out</h3>
+    <p class="d-what">Motion starts fast and settles gently, so the response feels instant even at the same duration.</p>
+    <p class="d-fit"><b>Yes</b> Every Ice Cave fade and slide that uses linear or default easing today, the crystal flying to the tray, and Last Light cards and slides.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"><button type="button" class="slide" aria-pressed="false" aria-label="Slide the crew along the rope"><span class="ends"><span>Post</span><span>Lighthouse</span></span><span class="track"><span class="runner"><span class="knob"></span></span></span></button></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"><button type="button" class="slide" aria-pressed="false" aria-label="Slide the crew along the rope"><span class="ends"><span>Post</span><span>Lighthouse</span></span><span class="track"><span class="runner"><span class="knob"></span></span></span></button></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap either screen to send both crew along the rope.</p>
+    </div>
+    <pre class="d-code"><code>transition: transform .4s cubic-bezier(.22, 1, .36, 1);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-09" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">9</span>
+    <h3>Masked scroll edges</h3>
+    <p class="d-what">The ends of a scrolling row fade out instead of slicing items in half, which also hints there is more.</p>
+    <p class="d-fit"><b>With care</b> Only where a row really scrolls, like a Last Light mission or recap card strip; most game screens should not scroll at all.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"><div class="pick"><p class="lbl">Choose a mission</p><div class="row"><button type="button" class="chip" aria-pressed="false">Palm Ridge</button><button type="button" class="chip" aria-pressed="true">Kite Point</button><button type="button" class="chip" aria-pressed="false">Twin Steps</button><button type="button" class="chip" aria-pressed="false">Coral Bay</button><button type="button" class="chip" aria-pressed="false">Gull Rock</button><button type="button" class="chip" aria-pressed="false">Shell Cove</button><button type="button" class="chip" aria-pressed="false">Lantern Isle</button><button type="button" class="chip" aria-pressed="false">Reef Gate</button></div></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"><div class="pick"><p class="lbl">Choose a mission</p><div class="row"><button type="button" class="chip" aria-pressed="false">Palm Ridge</button><button type="button" class="chip" aria-pressed="true">Kite Point</button><button type="button" class="chip" aria-pressed="false">Twin Steps</button><button type="button" class="chip" aria-pressed="false">Coral Bay</button><button type="button" class="chip" aria-pressed="false">Gull Rock</button><button type="button" class="chip" aria-pressed="false">Shell Cove</button><button type="button" class="chip" aria-pressed="false">Lantern Isle</button><button type="button" class="chip" aria-pressed="false">Reef Gate</button></div></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Drag or swipe the mission row on either side.</p>
+    </div>
+    <pre class="d-code"><code>mask-image: linear-gradient(90deg, #0000, #000 15% 85%, #0000);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1a-10" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">10</span>
+    <h3>Tactile buttons</h3>
+    <p class="d-what">Buttons shrink a little while pressed and spring back on release, so every tap feels physical.</p>
+    <p class="d-fit"><b>Yes</b> Every option in the Ice Cave number picker, its tap-cubes and icon buttons, and Last Light's Load rope, Fire and icon buttons.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"><div class="plan"><p class="read">Sides loaded <b>0</b>/4</p><button type="button" class="btn">Load rope</button></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"><div class="plan"><p class="read">Sides loaded <b>0</b>/4</p><button type="button" class="btn">Load rope</button></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press and hold Load rope on both sides, then let go.</p>
+    </div>
+    <pre class="d-code"><code>.btn { transition: transform .4s cubic-bezier(.22, 1, .36, 1); }
+.btn:active { transform: scale(.96); transition-duration: .1s; }</code></pre>
+  </div>
+</article>
+
+<script>
+{
+  /* 01 tabular numbers: one shared value per tick, written into both panes */
+  {
+    const a = document.getElementById('d-1a-01');
+    const bigs = a.querySelectorAll('.big');
+    const lists = [...a.querySelectorAll('.rows')].map(r => [...r.querySelectorAll('b')]);
+    const rope = [12.48, 19.07, 27.15];
+    const two = n => String(n).padStart(2, '0');
+    let t0 = 0, timer = null;
+    const tick = () => {
+      const c = 5999 - Math.floor((performance.now() - t0) / 10) % 6000;
+      const txt = `0:${two(Math.floor(c / 100))}.${two(c % 100)}`;
+      bigs.forEach(b => { b.textContent = txt; });
+      rope.forEach((r, i) => { r += .37 + Math.random() * .61; rope[i] = r >= 40 ? r - 28 : r; });
+      lists.forEach(list => list.forEach((b, i) => { b.textContent = rope[i].toFixed(2) + ' m'; }));
+    };
+    DD.inView(a, v => {
+      clearInterval(timer); timer = null;
+      if (v) { if (!t0) t0 = performance.now(); timer = setInterval(tick, 120); }
+    });
+  }
+
+  /* 02 optical centering: tapping a play button toggles the guides on both sides */
+  {
+    const a = document.getElementById('d-1a-02');
+    a.querySelectorAll('.play').forEach(b => b.addEventListener('click', () => a.classList.toggle('k1a-off')));
+  }
+
+  /* 03 concentric radius: step the padding (transitioned @property) on both cubes */
+  {
+    const a = document.getElementById('d-1a-03');
+    const pads = [8, 16, 24, 16];
+    let i = 1, timer = null;
+    const set = n => {
+      i = n % pads.length;
+      a.querySelectorAll('.cube').forEach(c => c.style.setProperty('--k1a-pad', pads[i] + 'px'));
+      a.querySelectorAll('.padv').forEach(s => { s.textContent = pads[i]; });
+    };
+    const auto = () => { clearInterval(timer); timer = setInterval(() => set(i + 1), 1600); };
+    a.querySelectorAll('.cube').forEach(c => c.addEventListener('click', () => { set(i + 1); if (timer) auto(); }));
+    if (!DD.reduced) DD.inView(a, v => { clearInterval(timer); timer = null; if (v) auto(); });
+  }
+
+  /* 04 alpha borders: cycle the colour underneath both cards */
+  {
+    const a = document.getElementById('d-1a-04');
+    const cols = ['#ff755e', '#ffbf47', '#72e1cf', '#fafaf9', '#e9dcc6'];
+    let i = 0, timer = null;
+    const set = n => {
+      i = n % cols.length;
+      a.style.setProperty('--k1a-bg', cols[i]);
+      a.style.setProperty('--k1a-next', cols[(i + 1) % cols.length]);
+    };
+    const auto = () => { clearInterval(timer); timer = setInterval(() => set(i + 1), 2400); };
+    set(0);
+    a.querySelectorAll('.swatch').forEach(s => s.addEventListener('click', () => { set(i + 1); if (timer) auto(); }));
+    if (!DD.reduced) DD.inView(a, v => { clearInterval(timer); timer = null; if (v) auto(); });
+  }
+
+  /* 06 balanced headlines: pick a shared width at which the greedy (before) layout leaves one word alone */
+  {
+    const a = document.getElementById('d-1a-06');
+    const hls = [...a.querySelectorAll('.hl')];
+    hls.forEach(h => {
+      const words = h.textContent.trim().split(/\s+/);
+      h.textContent = '';
+      words.forEach((w, k) => { const s = document.createElement('span'); s.textContent = w; h.append(s); if (k < words.length - 1) h.append(' '); });
+    });
+    const b = a.querySelector('.before .hl');
+    const st = b.closest('.stage');
+    const fit = () => {
+      const cw = st.clientWidth - 32;
+      if (cw <= 0) return;
+      const max = Math.min(cw - 14, 300);
+      const sp = b.children, n = sp.length;
+      let pick = { w: max, fs: 24 };
+      search: for (const fs of [24, 22, 26, 20]) {
+        b.style.fontSize = fs + 'px';
+        for (let w = max; w >= 120; w -= 2) {
+          b.style.width = w + 'px';
+          if (sp[n - 1].offsetTop > sp[n - 2].offsetTop + 4) { pick = { w, fs }; break search; }
+        }
+      }
+      hls.forEach(h => { h.style.width = pick.w + 'px'; h.style.fontSize = pick.fs + 'px'; });
+    };
+    const ro6 = new ResizeObserver(fit);
+    ro6.observe(st);
+    document.fonts.load('900 24px Nunito').then(fit, fit);
+    document.fonts.ready.then(fit);
+  }
+
+  /* 07 origin-aware popovers: both pickers open and close together */
+  {
+    const a = document.getElementById('d-1a-07');
+    const socks = [...a.querySelectorAll('.sock')];
+    const menus = [...a.querySelectorAll('.menu')];
+    const setOpen = open => {
+      menus.forEach(m => m.classList.toggle('open', open));
+      socks.forEach(s => s.setAttribute('aria-expanded', open));
+    };
+    socks.forEach(s => s.addEventListener('click', e => {
+      const open = !menus[0].classList.contains('open');
+      setOpen(open);
+      if (open && e.detail === 0) s.parentNode.querySelector('.opt').focus();
+    }));
+    a.querySelectorAll('.opt').forEach(o => o.addEventListener('click', e => {
+      const ok = o.hasAttribute('data-ok');
+      socks.forEach(s => {
+        s.textContent = o.textContent;
+        s.classList.add('filled');
+        s.classList.toggle('ok', ok);
+        s.classList.toggle('no', !ok);
+        s.setAttribute('aria-label', `Answer ${o.textContent}, choose again`);
+      });
+      setOpen(false);
+      if (e.detail === 0) o.closest('.sw').querySelector('.sock').focus();
+    }));
+    DD.both('d-1a-07', stage => stage.addEventListener('pointerdown', e => { if (!e.target.closest('.sw')) setOpen(false); }));
+    a.addEventListener('keydown', e => { if (e.key === 'Escape') setOpen(false); });
+  }
+
+  /* 08 strong ease-out: one tap moves both knobs */
+  {
+    const a = document.getElementById('d-1a-08');
+    const sl = [...a.querySelectorAll('.slide')];
+    sl.forEach(b => b.addEventListener('click', () => {
+      const on = !sl[0].classList.contains('on');
+      sl.forEach(x => { x.classList.toggle('on', on); x.setAttribute('aria-pressed', on); });
+    }));
+  }
+
+  /* 09 masked scroll edges: start mid-row, keep both rows in sync, drag with a mouse */
+  {
+    const a = document.getElementById('d-1a-09');
+    const rows = [...a.querySelectorAll('.row')];
+    rows.forEach(r => { r.scrollLeft = 64; });
+    rows.forEach(r => {
+      r.addEventListener('scroll', () => rows.forEach(o => { if (o !== r && Math.abs(o.scrollLeft - r.scrollLeft) > 1) o.scrollLeft = r.scrollLeft; }), { passive: true });
+      let x0 = 0, s0 = 0, down = false, moved = false;
+      r.addEventListener('pointerdown', e => {
+        if (e.pointerType !== 'mouse' || e.button !== 0) return;
+        down = true; moved = false; x0 = e.clientX; s0 = r.scrollLeft;
+      });
+      r.addEventListener('pointermove', e => {
+        if (!down) return;
+        const dx = e.clientX - x0;
+        if (!moved && Math.abs(dx) > 4) { moved = true; r.setPointerCapture(e.pointerId); r.classList.add('drag'); }
+        if (moved) r.scrollLeft = s0 - dx;
+      });
+      const end = () => { down = false; r.classList.remove('drag'); setTimeout(() => { moved = false; }, 0); };
+      r.addEventListener('pointerup', end);
+      r.addEventListener('pointercancel', end);
+      r.addEventListener('click', e => { if (moved) { e.preventDefault(); e.stopPropagation(); } }, true);
+    });
+    a.querySelectorAll('.chip').forEach(c => c.addEventListener('click', () => {
+      const n = [...c.parentNode.children].indexOf(c);
+      rows.forEach(r => [...r.children].forEach((x, j) => x.setAttribute('aria-pressed', j === n)));
+    }));
+  }
+
+  /* 10 tactile buttons: a no-op touchstart lets :active fire on iOS; each press loads one side */
+  {
+    const a = document.getElementById('d-1a-10');
+    a.querySelectorAll('.btn').forEach(b => {
+      b.addEventListener('touchstart', () => {}, { passive: true });
+      const out = b.closest('.plan').querySelector('.read b');
+      let n = 0;
+      b.addEventListener('click', () => { n = n % 4 + 1; out.textContent = n; });
+    });
+  }
+}
+</script>

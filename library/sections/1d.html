@@ -1,0 +1,766 @@
+<style>
+#d-1d-01 .stage,#d-1d-02 .stage,#d-1d-03 .stage,#d-1d-04 .stage,#d-1d-05 .stage,#d-1d-06 .stage,#d-1d-07 .stage,#d-1d-08 .stage,#d-1d-09 .stage,#d-1d-10 .stage{display:block;place-items:normal}
+#d-1d-04 .stage,#d-1d-05 .stage,#d-1d-10 .stage{color-scheme:dark}
+#d-1d-03 .stage,#d-1d-07 .stage,#d-1d-08 .stage,#d-1d-09 .stage{color-scheme:light}
+
+/* 01 sticky action bar */
+#d-1d-01 .stage{height:280px}
+#d-1d-01 .scr{height:100%;overflow-y:auto;overscroll-behavior:contain;border-radius:12px;background:#0c3047;border:1px solid rgb(255 255 255/.1);scrollbar-width:thin;scrollbar-color:rgb(255 255 255/.3) transparent}
+#d-1d-01 .art{position:relative;height:64px;background:linear-gradient(#ff8a5c,#ffbf47 60%,#1d4b5f 60%);overflow:hidden}
+#d-1d-01 .sun{position:absolute;left:18%;top:12px;width:24px;height:24px;border-radius:50%;background:#fff3c4}
+#d-1d-01 .isle{position:absolute;right:10%;bottom:14px;width:120px;height:22px;border-radius:60px 60px 0 0;background:#09283a}
+#d-1d-01 .lh{position:absolute;right:calc(10% + 84px);bottom:34px;width:8px;height:22px;border-radius:3px 3px 0 0;background:linear-gradient(#f7fbf7 0 35%,#ff755e 35% 60%,#f7fbf7 60%)}
+#d-1d-01 .pad{padding:12px 14px 16px}
+#d-1d-01 .t{margin:0;font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#d-1d-01 .m{margin:3px 0 10px;font-size:13px;color:#72e1cf}
+#d-1d-01 .p{margin:10px 0;font-size:14px;line-height:1.45;color:rgb(247 251 247/.85)}
+#d-1d-01 dl{margin:0}
+#d-1d-01 dl div{display:flex;justify-content:space-between;gap:10px;padding:8px 0;border-top:1px solid rgb(255 255 255/.1);font-size:14px}
+#d-1d-01 dt{color:rgb(247 251 247/.7)}
+#d-1d-01 dd{margin:0;font-weight:700;text-align:right}
+#d-1d-01 .go{min-height:40px;min-width:124px;padding:0 16px;border:0;border-radius:12px;background:#ffbf47;color:#09283a;font-weight:700;font-size:15px}
+#d-1d-01 .pad>.go{width:100%}
+#d-1d-01 .action-bar{position:sticky;bottom:0;z-index:10;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:10px 12px;background:rgb(9 40 58/.95);border-top:1px solid rgb(255 255 255/.14);box-shadow:0 -8px 16px rgb(0 0 0/.25)}
+#d-1d-01 .action-bar span{font-size:13px;font-weight:700;line-height:1.2}
+#d-1d-01 .action-bar small{display:block;font-weight:400;font-size:12px;color:rgb(247 251 247/.7)}
+
+/* 02 one primary button */
+#d-1d-02 .stage{height:300px}
+#d-1d-02 .w{height:100%;display:grid;place-items:center}
+#d-1d-02 .card{width:100%;max-width:320px;padding:14px;border-radius:16px;background:#1d4b5f;box-shadow:0 10px 24px rgb(0 0 0/.25)}
+#d-1d-02 .t{margin:0;font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#d-1d-02 .s{margin:4px 0 12px;font-size:14px;line-height:1.4;color:rgb(247 251 247/.85)}
+#d-1d-02 .acts{display:grid;gap:7px}
+#d-1d-02 .btn{min-height:40px;border:2px solid transparent;border-radius:12px;font-weight:700;font-size:15px}
+#d-1d-02 .btn-primary{background:#ffbf47;color:#09283a}
+#d-1d-02 .before .btn-secondary{background:#72e1cf;color:#09283a}
+#d-1d-02 .before .btn-link{background:#ff755e;color:#09283a}
+#d-1d-02 .after .btn-secondary{background:none;border-color:rgb(255 255 255/.35);color:#f7fbf7}
+#d-1d-02 .after .btn-link{background:none;color:#f7fbf7;font-weight:600;text-decoration:underline;text-underline-offset:3px}
+
+/* 03 total price upfront */
+#d-1d-03 .stage{height:300px}
+#d-1d-03 .w{height:100%;display:flex;flex-direction:column;padding:14px;border-radius:14px;background:#fff;border:1px solid #e7e5e4;box-shadow:0 1px 2px rgb(0 0 0/.05)}
+#d-1d-03 .t{margin:0 0 6px;font-weight:700;font-size:17px}
+#d-1d-03 .r{display:flex;justify-content:space-between;gap:10px;font-size:14px;line-height:22px;color:#57534e;font-variant-numeric:tabular-nums}
+#d-1d-03 .r.b{color:#16161a;font-weight:700}
+#d-1d-03 .r.new{color:#c2410c;font-weight:600}
+#d-1d-03 hr{margin:4px 0;border:0;border-top:1px solid #e7e5e4}
+#d-1d-03 .go{margin-top:auto;min-height:42px;border:0;border-radius:10px;background:#16161a;color:#fff;font-weight:700;font-size:15px}
+#d-1d-03 .done{margin:auto;text-align:center}
+#d-1d-03 .done p{margin:0;color:#57534e;font-size:14px}
+#d-1d-03 .done .t{color:#15803d;font-size:19px}
+#d-1d-03 .done .go{margin-top:14px;padding:0 18px;background:#f5f5f4;color:#16161a;border:1px solid #e7e5e4}
+
+/* 04 live preview */
+#d-1d-04 .w{height:100%;display:flex;align-items:center;gap:8px}
+#d-1d-04 .pv{flex:none;width:76px;text-align:center}
+#d-1d-04 .badge{width:72px;height:72px;margin:0 auto;display:grid;place-items:center;border-radius:50%;background:var(--c);border:4px solid #f7fbf7;box-shadow:0 6px 16px rgb(0 0 0/.3)}
+#d-1d-04 .ini{font:800 36px/1 "Barlow Condensed",sans-serif;color:#09283a}
+#d-1d-04 .nm{margin:8px 0 0;padding:2px 8px;border-radius:99px;background:rgb(255 255 255/.12);font-weight:700;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#d-1d-04 .ctl{flex:1}
+#d-1d-04 .lb{display:block;margin:0 0 10px;font-size:12px;font-weight:600;color:rgb(247 251 247/.7)}
+#d-1d-04 .ctl p.lb{margin-bottom:4px}
+#d-1d-04 .in{display:block;width:100%;height:40px;margin-top:4px;padding:0 10px;border-radius:10px;border:1px solid rgb(255 255 255/.25);background:rgb(255 255 255/.08);color:#f7fbf7;font:600 16px "DM Sans",sans-serif}
+#d-1d-04 .in:focus-visible{outline:none;border-color:#72e1cf;box-shadow:0 0 0 3px rgb(114 225 207/.3)}
+#d-1d-04 .sw{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:12px}
+#d-1d-04 .sw button{width:30px;height:30px;padding:0;border-radius:50%;border:2px solid transparent;background:var(--c);box-shadow:inset 0 0 0 2px #0e3550}
+#d-1d-04 .sw button[aria-checked=true]{border-color:#f7fbf7}
+#d-1d-04 .save{width:100%;min-height:40px;border:0;border-radius:10px;background:#ffbf47;color:#09283a;font-weight:700;font-size:14px}
+
+/* 05 forgiving search */
+#d-1d-05 .w{height:100%;display:flex;flex-direction:column;gap:8px}
+#d-1d-05 .box{position:relative}
+#d-1d-05 .mag{position:absolute;left:11px;top:11px;width:18px;height:18px;fill:none;stroke:rgb(247 251 247/.6);stroke-width:2;stroke-linecap:round}
+#d-1d-05 .in{width:100%;height:40px;padding:0 10px 0 36px;border-radius:10px;border:1px solid rgb(255 255 255/.3);background:rgb(255 255 255/.08);color:#f7fbf7;font:500 16px "DM Sans",sans-serif}
+#d-1d-05 .in:focus-visible{outline:none;border-color:#72e1cf;box-shadow:0 0 0 3px rgb(114 225 207/.3)}
+#d-1d-05 .res{flex:1;padding:4px;border-radius:12px;background:#0c3047;border:1px solid rgb(255 255 255/.1);overflow:hidden}
+#d-1d-05 ul{margin:0;padding:0;list-style:none}
+#d-1d-05 li{display:flex;align-items:center;gap:10px;height:38px;padding:0 10px;border-radius:8px}
+#d-1d-05 li:first-child{background:rgb(255 255 255/.07)}
+#d-1d-05 li i{flex:none;width:12px;height:12px;border-radius:4px;background:var(--c)}
+#d-1d-05 li b{flex:1;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#d-1d-05 li small{font-size:12px;color:rgb(247 251 247/.6)}
+#d-1d-05 .none{height:100%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;padding:8px;text-align:center;font-size:13px;color:rgb(247 251 247/.7)}
+#d-1d-05 .none svg{width:26px;height:26px;fill:none;stroke:rgb(247 251 247/.5);stroke-width:2;stroke-linecap:round}
+#d-1d-05 .none p{margin:0}
+#d-1d-05 .none b{display:block;margin-bottom:2px;color:#f7fbf7;font-size:14px;overflow-wrap:anywhere}
+
+/* 06 icons need labels */
+#d-1d-06 .w{--a:#ffbf47;height:100%;display:flex;flex-direction:column;overflow:hidden;border-radius:14px;background:#0c3047;border:1px solid rgb(255 255 255/.1)}
+#d-1d-06 .top{flex:1;padding:12px 12px 0}
+#d-1d-06 .t{margin:0;font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#d-1d-06 .s{margin:3px 0 10px;font-size:13px;color:rgb(247 251 247/.7)}
+#d-1d-06 .tiles{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#d-1d-06 .tiles i{height:46px;border-radius:10px;background:color-mix(in srgb,var(--a) 28%,transparent)}
+#d-1d-06 .bar{display:flex;background:#09283a;border-top:1px solid rgb(255 255 255/.12)}
+#d-1d-06 .tab{flex:1 1 0;height:54px;padding:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;border:0;background:none;color:rgb(247 251 247/.6)}
+#d-1d-06 .tab svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+#d-1d-06 .tab span{font-size:10.5px;font-weight:600;line-height:1;white-space:nowrap}
+#d-1d-06 .tab[aria-current=page]{color:#ffbf47}
+
+/* 07 inline validation */
+#d-1d-07 .stage{height:340px}
+#d-1d-07 .w{margin:0;display:flex;flex-direction:column}
+#d-1d-07 .box{position:relative}
+#d-1d-07 .in{width:100%;height:40px;padding:0 36px 0 12px;border-radius:12px;border:2px solid #9fd9ee;background:#fff;color:#092849;font:700 16px Nunito,sans-serif}
+#d-1d-07 .in::placeholder{color:#6b8aa5;font-weight:600}
+#d-1d-07 .in:focus-visible{outline:none;border-color:#287ACA;box-shadow:0 0 0 3px rgb(40 122 202/.22)}
+#d-1d-07 .ok{position:absolute;right:10px;top:10px;width:20px;height:20px;color:#1f9a63;opacity:0;transform:scale(.6);transition:opacity .2s,transform .35s cubic-bezier(.22,1,.36,1)}
+#d-1d-07 .is-valid .in{border-color:#2bb57a}
+#d-1d-07 .is-valid .ok{opacity:1;transform:none}
+#d-1d-07 .is-invalid .in{border-color:#e56a4a;background:#fff7f4}
+#d-1d-07 .msg{margin:0;min-height:20px;padding:1px 4px 0;font-size:12.5px;font-weight:800;line-height:18px;color:#c4502f}
+#d-1d-07 .go{margin-top:4px;min-height:42px;border:0;border-radius:14px;background:#287ACA;color:#fff;font:900 16px Nunito,sans-serif;box-shadow:0 4px 0 #1a5a9a}
+#d-1d-07 .st{margin:10px 0 0;min-height:36px;font-size:13px;font-weight:800;line-height:18px}
+#d-1d-07 .st.bad{color:#c4502f}
+#d-1d-07 .st.good{color:#1f9a63}
+
+/* 08 address autocomplete */
+#d-1d-08 .stage{height:300px}
+#d-1d-08 .t{margin:0 0 10px;font-weight:700;font-size:17px}
+#d-1d-08 .f1{position:relative;z-index:2}
+#d-1d-08 .lb{display:block;font-size:12.5px;font-weight:600;color:#57534e}
+#d-1d-08 .box{position:relative;display:block;margin-top:4px}
+#d-1d-08 .in{width:100%;height:40px;padding:0 30px 0 10px;border-radius:10px;border:1px solid #d6d3d1;background:#fff;color:#16161a;font:500 16px "DM Sans",sans-serif}
+#d-1d-08 .in:focus-visible{outline:none;border-color:#16161a;box-shadow:0 0 0 3px rgb(22 22 26/.12)}
+#d-1d-08 .row{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:10px;margin-top:12px}
+#d-1d-08 .ok{position:absolute;right:9px;top:11px;width:18px;height:18px;color:#15803d;opacity:0}
+#d-1d-08 .filled .in{border-color:#16a34a;animation:k1d-fill 1s ease-out}
+#d-1d-08 .filled .ok{opacity:1}
+#d-1d-08 .list{position:absolute;left:0;right:0;top:100%;margin-top:4px;padding:4px;border-radius:12px;background:#fff;border:1px solid #e7e5e4;box-shadow:0 12px 28px rgb(0 0 0/.14)}
+#d-1d-08 .list[hidden]{display:none}
+#d-1d-08 .opt{width:100%;min-height:42px;padding:2px 10px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;border:0;border-radius:8px;background:none;text-align:left}
+#d-1d-08 .opt:hover,#d-1d-08 .opt:focus-visible{outline:none;background:#f5f5f4}
+#d-1d-08 .opt b{font-size:14px;font-weight:600}
+#d-1d-08 .opt small{font-size:12px;color:#78716c}
+@keyframes k1d-fill{from{background:#dcfce7}to{background:#fff}}
+
+/* 09 smart defaults */
+#d-1d-09 .stage{height:310px}
+#d-1d-09 .w{display:flex;flex-direction:column;gap:8px}
+#d-1d-09 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;min-height:40px}
+#d-1d-09 .lb{font-weight:900;font-size:15px}
+#d-1d-09 .sel{position:relative;flex:0 1 150px}
+#d-1d-09 .sel::after{content:"";position:absolute;right:14px;top:13px;width:7px;height:7px;border:solid #092849;border-width:0 2.5px 2.5px 0;transform:rotate(45deg);pointer-events:none}
+#d-1d-09 select{width:100%;height:40px;padding:0 32px 0 12px;-webkit-appearance:none;appearance:none;border:2px solid #9fd9ee;border-radius:12px;background:#fff;color:#092849;font:800 16px Nunito,sans-serif}
+#d-1d-09 select:has(option[value=""]:checked){color:#6b8aa5}
+#d-1d-09 select:focus-visible{outline:none;border-color:#287ACA;box-shadow:0 0 0 3px rgb(40 122 202/.22)}
+#d-1d-09 .step{display:flex;align-items:center;gap:4px}
+#d-1d-09 .step button{width:40px;height:40px;padding:0;border-radius:50%;border:2px solid #9fd9ee;background:#fff;color:#092849;font:900 20px/1 Nunito,sans-serif}
+#d-1d-09 output{min-width:34px;text-align:center;font:900 18px Nunito,sans-serif;font-variant-numeric:tabular-nums}
+#d-1d-09 .chips{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#d-1d-09 .chip{min-height:50px;padding:6px 8px;display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:1px;border:2px solid #9fd9ee;border-radius:12px;background:rgb(255 255 255/.6);color:#092849;font-family:Nunito,sans-serif;text-align:left}
+#d-1d-09 .chip b{font-size:15px;font-weight:900}
+#d-1d-09 .chip small{font-size:12px;font-weight:700;opacity:.75}
+#d-1d-09 .chip[aria-checked=true]{border-color:#287ACA;background:#fff;box-shadow:inset 0 0 0 1px #287ACA}
+#d-1d-09 .go{margin-top:4px;min-height:42px;border:0;border-radius:14px;background:#287ACA;color:#fff;font:900 16px Nunito,sans-serif;box-shadow:0 4px 0 #1a5a9a}
+#d-1d-09 .go:disabled{opacity:.75;cursor:default}
+#d-1d-09 .st{margin:2px 0 0;min-height:18px;font-size:13px;font-weight:800}
+#d-1d-09 .st.bad{color:#c4502f}
+#d-1d-09 .st.good{color:#1f9a63}
+
+/* 10 recently viewed */
+#d-1d-10 .stage{height:320px}
+#d-1d-10 .w{position:relative;height:100%}
+#d-1d-10 .lb{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;color:rgb(247 251 247/.65)}
+#d-1d-10 .recent{display:flex;gap:6px;margin-bottom:12px;overflow-x:auto;scrollbar-width:none}
+#d-1d-10 .chip{flex:none;height:40px;padding:0 12px 0 5px;display:flex;align-items:center;gap:8px;border:0;border-radius:10px;background:rgb(255 255 255/.1);font-size:13px;font-weight:700;white-space:nowrap}
+#d-1d-10 .chip i{width:30px;height:30px;border-radius:7px;background:var(--g)}
+#d-1d-10 .chip.new{animation:k1d-in .45s cubic-bezier(.22,1,.36,1)}
+#d-1d-10 .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+#d-1d-10 .tile{height:58px;padding:6px 7px;display:flex;align-items:flex-end;border:0;border-radius:10px;background:var(--g);color:#fff;font-size:12px;font-weight:700;line-height:1.15;text-align:left;text-shadow:0 1px 3px rgb(0 0 0/.45)}
+#d-1d-10 .sheet{position:absolute;inset:0;z-index:3;display:flex;flex-direction:column;padding:12px;border-radius:14px;background:#0e3550;border:1px solid rgb(255 255 255/.14);box-shadow:0 14px 30px rgb(0 0 0/.35);animation:k1d-up .28s cubic-bezier(.22,1,.36,1)}
+#d-1d-10 .sheet[hidden]{display:none}
+#d-1d-10 .hero{height:84px;border-radius:10px;background:var(--g)}
+#d-1d-10 .sheet .t{margin:10px 0 0;font:800 24px/1 "Barlow Condensed",sans-serif;text-transform:uppercase;letter-spacing:.02em}
+#d-1d-10 .sheet .m{margin:4px 0 0;font-size:13px;color:rgb(247 251 247/.75)}
+#d-1d-10 .acts{margin-top:auto;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:8px}
+#d-1d-10 .acts button{min-height:40px;border-radius:10px;border:2px solid rgb(255 255 255/.35);background:none;font-weight:700;font-size:14px}
+#d-1d-10 .acts .play{background:#ffbf47;border-color:#ffbf47;color:#09283a}
+@keyframes k1d-in{from{opacity:0;transform:translateX(-10px) scale(.92)}}
+@keyframes k1d-up{from{opacity:0;transform:translateY(10px)}}
+</style>
+
+<article class="d" id="d-1d-01" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">1</span>
+    <h3>Sticky action bar</h3>
+    <p class="d-what">The main button stays pinned to the bottom while the content scrolls, so the next step is always one tap away.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light mission brief and recap cards on short landscape phones, so Start mission or Next never scrolls out of reach.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Scroll inside both screens. Where did Start mission go?</p>
+    </div>
+    <pre class="d-code"><code>/* the main button follows you down the brief */
+.action-bar { position: sticky; bottom: 0; z-index: 10; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-02" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">2</span>
+    <h3>One primary button</h3>
+    <p class="d-what">Only one button is filled; the others step back, so the next step is obvious at a glance.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light fail card and the Ice Cave explanation screen, where Try again or Next should be the only filled button.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Glance at each card for one second: which button is the next step?</p>
+    </div>
+    <pre class="d-code"><code>.btn-primary   { background: #ffbf47; color: #09283a; }  /* just one */
+.btn-secondary { background: none; border: 2px solid rgb(255 255 255 / .35); }
+.btn-link      { background: none; text-decoration: underline; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-03" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">3</span>
+    <h3>Total price upfront</h3>
+    <p class="d-what">Shipping and tax appear in the cart, not at the last step, so the final price never comes as a surprise.</p>
+    <p class="d-fit"><b>Skip</b> Our games sell nothing and crystals are only ever earned, so there is no total to show; it belongs on a parent or school shop page.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press Checkout on both sides, then compare the totals.</p>
+    </div>
+    <pre class="d-code"><code>// on the cart page, not the last step
+const total = subtotal + shipping(country) + tax(region);
+cartTotal.textContent = formatMoney(total);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-04" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">4</span>
+    <h3>Live preview</h3>
+    <p class="d-what">The preview updates on every keystroke and tap, so you see the result while choosing instead of after saving.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light settings dialog, where caption size and sound should change the moment a switch moves, and any crew name-and-colour picker.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Type a new crew name and tap a colour on both sides.</p>
+    </div>
+    <pre class="d-code"><code>nameInput.addEventListener('input', (e) =&gt; {
+  badgeName.textContent = e.target.value; // update on every keystroke
+});</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-05" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">5</span>
+    <h3>Forgiving search</h3>
+    <p class="d-what">Search tolerates small spelling mistakes, so a typo still finds the right thing instead of a dead end.</p>
+    <p class="d-fit"><b>With care</b> The games have no search box today; add it to a teacher's "Find a student" or a long mission list, because children misspell constantly.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Fix the typo, or try "palm rige" or "twin stepps" on both sides.</p>
+    </div>
+    <pre class="d-code"><code>// fuzzy matching: "kyte point" still finds Kite Point
+const fuse = new Fuse(missions, { keys: ['name'], threshold: 0.4 });
+const results = fuse.search(query);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-06" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">6</span>
+    <h3>Icons need labels</h3>
+    <p class="d-what">A short word under each icon tells you where a tab goes, so nobody has to guess.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light pause, settings and map icon buttons and the Ice Cave hint and pause buttons, because an 8-year-old does not know what a gear or a bookmark means.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Find your badges on both sides without guessing.</p>
+    </div>
+    <pre class="d-code"><code>&lt;a href="/badges" class="nav-item"&gt;
+  &lt;svg aria-hidden="true"&gt;…&lt;/svg&gt;
+  &lt;span&gt;Badges&lt;/span&gt;
+&lt;/a&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-07" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">7</span>
+    <h3>Inline validation</h3>
+    <p class="d-what">Each field is checked the moment you leave it, with a tick or a clear fix, not a list at the end.</p>
+    <p class="d-fit"><b>With care</b> On the Last Light plan screen, flag an empty side length as the child moves on, but never mark the maths right or wrong before Load rope.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap the class code, then tap Nickname, on both sides. Then fill the form in.</p>
+    </div>
+    <pre class="d-code"><code>// check each field as soon as they leave it
+input.addEventListener('blur', () =&gt; {
+  field.classList.toggle('is-valid', input.checkValidity());
+});</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-08" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">8</span>
+    <h3>Address autocomplete</h3>
+    <p class="d-what">Picking one suggestion fills every related field at once, so there is less to type and fewer mistakes.</p>
+    <p class="d-fit"><b>Skip</b> Children never type an address in our games; keep this "Find your school" version for a teacher sign-up page.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Fill in a school on both sides: pick a suggestion on the right.</p>
+    </div>
+    <pre class="d-code"><code>// one pick fills every field
+option.addEventListener('click', () =&gt; {
+  school.value = s.name; city.value = s.city; code.value = s.code;
+});</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-09" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">9</span>
+    <h3>Smart defaults</h3>
+    <p class="d-what">Fields start on the most likely answer, so most people can just press the button.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light settings dialog and any round set-up: start with sound and captions on and the usual 10 questions, so one tap on Play is enough.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Get a round started on both sides and count the taps.</p>
+    </div>
+    <pre class="d-code"><code>&lt;select name="class"&gt;&lt;option value="4" selected&gt;Grade 4&lt;/option&gt;&lt;/select&gt;
+&lt;input type="number" name="questions" value="10" min="0" step="5"&gt;
+&lt;input type="radio" name="hints" value="on" checked&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1d-10" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">10</span>
+    <h3>Recently viewed</h3>
+    <p class="d-what">A row of what you opened last lets you jump straight back instead of hunting for it again.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light map and mission select, where a "Recently played" row takes a child straight back to the mission they left yesterday.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Open a mission on both sides, then go back.</p>
+    </div>
+    <pre class="d-code"><code>const seen = JSON.parse(localStorage.recent || '[]');
+const next = [id, ...seen.filter((x) =&gt; x !== id)].slice(0, 8);
+localStorage.recent = JSON.stringify(next);</code></pre>
+  </div>
+</article>
+
+<script>
+{
+  const H = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' })[c]);
+  const tick = '<svg class="ok" viewBox="0 0 20 20" aria-hidden="true"><path d="M4.5 10.5l3.5 3.5 7.5-8" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+  const flash = (b, text, ms = 1400) => {
+    clearTimeout(b._k1d);
+    if (!b.dataset.label) b.dataset.label = b.textContent;
+    b.textContent = text;
+    b._k1d = setTimeout(() => { b.textContent = b.dataset.label; }, ms);
+  };
+
+  /* 01 sticky action bar: After moves the main button into a sticky bar at the end of the scroller */
+  {
+    const id = 'd-1d-01';
+    const rows = [['Sides', '6 m, 4 m, 6 m, 4 m'], ['Rope on board', '18 m'], ['Posts', '4'], ['Tide comes in', 'after 3 rounds'], ['Crew', 'Kai and Mo'], ['Stars', '3 to earn']];
+    DD.both(id, (st, after) => {
+      const btn = '<button type="button" class="go">Start mission</button>';
+      st.innerHTML = `<div class="scr" tabindex="0" role="region" aria-label="Mission brief, scrolls">
+        <div class="art" aria-hidden="true"><i class="sun"></i><i class="isle"></i><i class="lh"></i></div>
+        <div class="pad">
+          <p class="t">Palm Ridge</p>
+          <p class="m">Mission 3 · Perimeter</p>
+          ${after ? '' : btn}
+          <p class="p">Fire the rope from post to post around the ridge, then slide home to the lighthouse.</p>
+          <dl>${rows.map(([k, v]) => `<div><dt>${k}</dt><dd>${v}</dd></div>`).join('')}</dl>
+          <p class="p">Hint: add all four sides before you load the rope.</p>
+        </div>
+        ${after ? `<div class="action-bar"><span><small>To earn</small>3 ★</span>${btn}</div>` : ''}
+      </div>`;
+      st.querySelector('.go').addEventListener('click', e => flash(e.currentTarget, '✓ Launching'));
+    });
+    /* a one-time nudge so the difference shows without a hunt: both briefs scroll down a little */
+    const art = document.getElementById(id);
+    DD.onceInView(art, () => setTimeout(() => art.querySelectorAll('.scr').forEach(s => s.scrollTo({ top: 190, behavior: 'smooth' })), 400));
+  }
+
+  /* 02 one primary button: same three buttons, only the styling hierarchy differs */
+  DD.both('d-1d-02', st => {
+    st.innerHTML = `<div class="w"><div class="card">
+      <p class="t">Rope too short</p>
+      <p class="s">You loaded 16 m, but the way round is 20 m.</p>
+      <div class="acts">
+        <button type="button" class="btn btn-primary">Try again</button>
+        <button type="button" class="btn btn-secondary">Show a hint</button>
+        <button type="button" class="btn btn-link">Back to map</button>
+      </div></div></div>`;
+  });
+
+  /* 03 total price upfront: two-step checkout; Before reveals shipping and tax on the pay step */
+  {
+    const money = n => '$' + n.toFixed(2);
+    const sub = 54.99, ship = 12, tax = 8.71, total = sub + ship + tax;
+    const row = (k, v, cls = '') => `<div class="r ${cls}"><span>${k}</span><span>${v}</span></div>`;
+    DD.both('d-1d-03', (st, after) => {
+      let step = 0;
+      st.innerHTML = '<div class="w"></div>';
+      const w = st.querySelector('.w');
+      const draw = () => {
+        if (step === 0) {
+          w.innerHTML = '<p class="t">Your cart</p>' + row('Workbook set ×1', money(sub)) + '<hr>' +
+            (after ? row('Subtotal', money(sub)) + row('Shipping', money(ship)) + row('Tax', money(tax)) + row('Total', money(total), 'b')
+                   : row('Subtotal', money(sub), 'b')) +
+            `<button type="button" class="go">${after ? 'Checkout · ' + money(total) : 'Checkout'}</button>`;
+        } else if (step === 1) {
+          w.innerHTML = '<p class="t">Payment</p>' + row('Subtotal', money(sub)) +
+            row('Shipping', (after ? '' : '+ ') + money(ship), after ? '' : 'new') +
+            row('Tax', (after ? '' : '+ ') + money(tax), after ? '' : 'new') +
+            row('Total', money(total), 'b') +
+            `<button type="button" class="go">Pay ${money(total)}</button>`;
+        } else {
+          w.innerHTML = `<div class="done"><p class="t">✓ Order placed</p><p>${money(total)} paid</p><button type="button" class="go">Start over</button></div>`;
+        }
+      };
+      w.addEventListener('click', e => {
+        if (!e.target.closest('.go')) return;
+        step = (step + 1) % 3;
+        draw();
+        w.querySelector('.go').focus({ preventScroll: true });
+      });
+      draw();
+    });
+  }
+
+  /* 04 live preview: After applies name and colour on every change; Before waits for Save */
+  {
+    const cols = [['Amber', '#ffbf47'], ['Mint', '#72e1cf'], ['Coral', '#ff755e'], ['Sky', '#76DDFF']];
+    DD.both('d-1d-04', (st, after) => {
+      st.innerHTML = `<div class="w">
+        <div class="pv" aria-live="polite"><div class="badge" style="--c:#ff755e"><span class="ini">K</span></div><p class="nm">Kai</p></div>
+        <div class="ctl">
+          <label class="lb">Crew name<input class="in" value="Kai" maxlength="10" autocomplete="off" spellcheck="false"></label>
+          <p class="lb">Colour</p>
+          <div class="sw" role="radiogroup" aria-label="Colour">${cols.map(([n, c], i) => `<button type="button" role="radio" aria-checked="${i === 2}" aria-label="${n}" data-c="${c}" style="--c:${c}"></button>`).join('')}</div>
+          <button type="button" class="save">${after ? 'Save' : 'Save &amp; preview'}</button>
+        </div></div>`;
+      const inp = st.querySelector('.in'), badge = st.querySelector('.badge'), ini = st.querySelector('.ini'), nm = st.querySelector('.nm');
+      let colour = '#ff755e';
+      const apply = () => {
+        const v = inp.value.trim() || 'Crew';
+        badge.style.setProperty('--c', colour);
+        nm.textContent = v;
+        ini.textContent = v[0].toUpperCase();
+      };
+      inp.addEventListener('input', () => { if (after) apply(); });
+      st.querySelectorAll('.sw button').forEach(b => b.addEventListener('click', () => {
+        st.querySelectorAll('.sw button').forEach(x => x.setAttribute('aria-checked', x === b));
+        colour = b.dataset.c;
+        if (after) apply();
+      }));
+      st.querySelector('.save').addEventListener('click', e => { apply(); flash(e.currentTarget, '✓ Saved', 1200); });
+    });
+  }
+
+  /* 05 forgiving search: Before = exact substring, After = per-word edit distance */
+  {
+    const M = ['Palm Ridge', 'Kite Point', 'Twin Steps', 'Coral Bay', 'Shell Beach', 'Lighthouse Rock', 'Pelican Cove', 'Sunset Reef'];
+    const dots = ['#ffbf47', '#72e1cf', '#ff755e', '#ff9f8a', '#f7e3b5', '#76DDFF', '#b9a3ff', '#ffda69'];
+    const lev = (a, b) => {
+      let p = Array.from({ length: b.length + 1 }, (_, j) => j);
+      for (let i = 1; i <= a.length; i++) {
+        const c = [i];
+        for (let j = 1; j <= b.length; j++) c[j] = Math.min(p[j] + 1, c[j - 1] + 1, p[j - 1] + (a[i - 1] === b[j - 1] ? 0 : 1));
+        p = c;
+      }
+      return p[b.length];
+    };
+    const allow = t => t.length < 3 ? 0 : t.length < 6 ? 1 : 2;
+    const fuzzy = (q, name) => {
+      const n = name.toLowerCase(), qs = q.replace(/\s+/g, ''), whole = lev(qs, n.replace(/\s+/g, ''));
+      if (whole <= allow(qs)) return whole;
+      let score = 0;
+      for (const t of q.split(/\s+/)) {
+        let best = 9;
+        for (const w of n.split(' ')) best = Math.min(best, lev(t, w), t.length < w.length ? lev(t, w.slice(0, t.length)) : 9);
+        if (best > allow(t)) return -1;
+        score += best;
+      }
+      return score;
+    };
+    const mag = '<circle cx="8.5" cy="8.5" r="5.5"/><path d="M13 13l4.5 4.5"/>';
+    DD.both('d-1d-05', (st, after) => {
+      st.innerHTML = `<div class="w"><div class="box"><svg class="mag" viewBox="0 0 20 20" aria-hidden="true">${mag}</svg><input type="search" class="in" value="kyte point" placeholder="Find a mission" aria-label="Find a mission" autocomplete="off" spellcheck="false"></div><div class="res" aria-live="polite"></div></div>`;
+      const inp = st.querySelector('.in'), res = st.querySelector('.res');
+      const run = () => {
+        const raw = inp.value.trim(), q = raw.toLowerCase();
+        let hits = M.map((_, i) => i);
+        if (q && after) hits = hits.map(i => [i, fuzzy(q, M[i])]).filter(x => x[1] >= 0).sort((a, b) => a[1] - b[1] || a[0] - b[0]).map(x => x[0]);
+        else if (q) hits = hits.filter(i => M[i].toLowerCase().includes(q));
+        res.innerHTML = hits.length
+          ? '<ul>' + hits.slice(0, 3).map(i => `<li><i style="--c:${dots[i]}"></i><b>${M[i]}</b><small>Mission ${i + 1}</small></li>`).join('') + '</ul>'
+          : `<div class="none"><svg viewBox="0 0 20 20" aria-hidden="true">${mag}</svg><p><b>No missions match “${H(raw)}”</b>Check your spelling and try again.</p></div>`;
+      };
+      inp.addEventListener('input', run);
+      run();
+    });
+  }
+
+  /* 06 icons need labels: same tab bar, After adds a word under each icon */
+  {
+    const T = [
+      ['Home', '<path d="M4 10.5 12 4l8 6.5V20h-5.5v-5h-5v5H4z"/>', 'Next up: Kite Point', '#ffbf47'],
+      ['Map', '<circle cx="12" cy="12" r="8.5"/><path d="m15.2 8.8-1.9 4.5-4.5 1.9 1.9-4.5z"/>', '3 islands, 8 missions', '#72e1cf'],
+      ['Badges', '<path d="M7 3.5h10v17l-5-3.6-5 3.6z"/>', '4 of 12 badges earned', '#ff755e'],
+      ['Crew', '<circle cx="12" cy="8" r="3.6"/><path d="M5 20c.8-4 3.6-6.2 7-6.2s6.2 2.2 7 6.2"/>', 'Kai, Mo and Ana', '#76DDFF'],
+      ['Settings', '<path d="M4 7h9M17 7h3M4 17h3M11 17h9"/><circle cx="15" cy="7" r="2"/><circle cx="9" cy="17" r="2"/>', 'Sound, captions, language', '#f7fbf7']
+    ];
+    DD.both('d-1d-06', (st, after) => {
+      st.innerHTML = `<div class="w"><div class="top"><p class="t">Home</p><p class="s">${T[0][2]}</p><div class="tiles" aria-hidden="true"><i></i><i></i><i></i></div></div>
+        <nav class="bar" aria-label="Tabs">${T.map(([n, svg], i) => `<button type="button" class="tab"${after ? '' : ` aria-label="${n}"`}${i ? '' : ' aria-current="page"'}><svg viewBox="0 0 24 24" aria-hidden="true">${svg}</svg>${after ? `<span>${n}</span>` : ''}</button>`).join('')}</nav></div>`;
+      const w = st.querySelector('.w'), t = st.querySelector('.t'), s = st.querySelector('.s'), tabs = st.querySelectorAll('.tab');
+      tabs.forEach((b, i) => b.addEventListener('click', () => {
+        tabs.forEach(x => x === b ? x.setAttribute('aria-current', 'page') : x.removeAttribute('aria-current'));
+        t.textContent = T[i][0];
+        s.textContent = T[i][2];
+        w.style.setProperty('--a', T[i][3]);
+      }));
+    });
+  }
+
+  /* 07 inline validation: Before checks only on submit; After checks each field on blur */
+  {
+    const F = [
+      { ph: 'Class code', at: 'pattern="[A-Za-z]{3}-?[0-9]{3}" maxlength="7"', val: 'ICE-24', bad: 'Should look like ICE-246', name: 'class code' },
+      { ph: 'Nickname', at: 'pattern="[A-Za-z ]{3,12}" maxlength="12"', val: '', bad: 'Use 3 to 12 letters', name: 'nickname' },
+      { ph: 'Seat number (1–40)', at: 'inputmode="numeric" pattern="[1-9]|[1-3][0-9]|40" maxlength="2"', val: '', bad: 'Pick a seat from 1 to 40', name: 'seat' }
+    ];
+    DD.both('d-1d-07', (st, after) => {
+      st.innerHTML = `<form class="w" novalidate>${F.map(f => `<div class="fld"><div class="box"><input class="in" ${f.at} required value="${f.val}" placeholder="${f.ph}" aria-label="${f.ph}" autocomplete="off" spellcheck="false">${tick}</div><p class="msg" aria-live="polite"></p></div>`).join('')}<button type="submit" class="go">Join class</button><p class="st" aria-live="polite"></p></form>`;
+      const form = st.querySelector('form'), out = st.querySelector('.st'), flds = [...st.querySelectorAll('.fld')];
+      const inp = f => f.querySelector('input');
+      const check = (f, i) => {
+        const ok = inp(f).checkValidity();
+        f.classList.toggle('is-valid', ok);
+        f.classList.toggle('is-invalid', !ok);
+        f.querySelector('.msg').textContent = ok ? '' : F[i].bad;
+        inp(f).setAttribute('aria-invalid', !ok);
+        return ok;
+      };
+      if (after) flds.forEach((f, i) => {
+        const el = inp(f);
+        el.addEventListener('input', () => {
+          f.dataset.touched = 1;
+          if (f.classList.contains('is-invalid')) check(f, i);          /* fixed? the tick shows at once */
+          else if (!el.checkValidity()) f.classList.remove('is-valid');  /* no scolding mid-typing */
+        });
+        el.addEventListener('blur', () => { if (el.value || f.dataset.touched) check(f, i); });
+      });
+      form.addEventListener('submit', e => {
+        e.preventDefault();
+        let bad;
+        if (after) bad = flds.filter((f, i) => !check(f, i));
+        else {
+          bad = flds.filter(f => !inp(f).checkValidity());
+          flds.forEach(f => f.classList.toggle('is-invalid', bad.includes(f)));
+        }
+        out.className = 'st ' + (bad.length ? 'bad' : 'good');
+        out.textContent = !bad.length ? '✓ Welcome to class 4B!'
+          : after ? '' : `Please fix ${bad.length} error${bad.length > 1 ? 's' : ''}: ${bad.map(f => F[flds.indexOf(f)].name).join(', ')}.`;
+      });
+    });
+  }
+
+  /* 08 address autocomplete, as "Find your school": one pick fills school, city and code */
+  {
+    const S = [
+      ['Greenfield Primary', 'Pune', 'GFP-214'],
+      ['Green Valley School', 'Jaipur', 'GVS-087'],
+      ['Greenwood Academy', 'Leeds', 'GWA-330'],
+      ['Hillside Primary', 'Kochi', 'HSP-112'],
+      ['Riverbend School', 'Bhopal', 'RBS-405'],
+      ['Lakeview Primary', 'Nagpur', 'LVP-061']
+    ];
+    DD.both('d-1d-08', (st, after) => {
+      const field = (cls, extra = '') => `<span class="box"><input class="in ${cls}" autocomplete="off" spellcheck="false"${extra}>${tick}</span>`;
+      st.innerHTML = `<div class="w"><p class="t">Find your school</p>
+        <div class="f1"><label class="lb">School${field('sch', ` value="Gre" placeholder="Start typing your school"${after ? ' role="combobox" aria-autocomplete="list" aria-expanded="false"' : ''}`)}</label>${after ? '<div class="list" role="listbox" aria-label="Schools" hidden></div>' : ''}</div>
+        <div class="row"><label class="lb">City${field('city')}</label><label class="lb">School code${field('code')}</label></div></div>`;
+      if (!after) return;
+      const f1 = st.querySelector('.f1'), list = st.querySelector('.list');
+      const [sch, city, code] = ['.sch', '.city', '.code'].map(s => st.querySelector(s));
+      const boxes = [sch, city, code].map(i => i.closest('.box'));
+      const show = on => { list.hidden = !on; sch.setAttribute('aria-expanded', on); };
+      const draw = () => {
+        const q = sch.value.trim().toLowerCase();
+        const hits = q ? S.map((s, i) => i).filter(i => S[i][0].toLowerCase().includes(q)).slice(0, 3) : [];
+        list.innerHTML = hits.map(i => `<button type="button" class="opt" role="option" data-n="${i}"><b>${S[i][0]}</b><small>${S[i][1]} · ${S[i][2]}</small></button>`).join('');
+        show(hits.length > 0);
+      };
+      const pick = n => {
+        [sch.value, city.value, code.value] = S[n];
+        boxes.forEach(b => { b.classList.remove('filled'); void b.offsetWidth; b.classList.add('filled'); });
+        show(false);
+      };
+      sch.addEventListener('input', () => { boxes.forEach(b => b.classList.remove('filled')); draw(); });
+      sch.addEventListener('click', () => { if (!boxes[0].classList.contains('filled')) draw(); });
+      sch.addEventListener('keydown', e => {
+        if (e.key === 'ArrowDown') { e.preventDefault(); draw(); list.querySelector('.opt')?.focus(); }
+        else if (e.key === 'Escape') show(false);
+      });
+      list.addEventListener('click', e => { const o = e.target.closest('.opt'); if (o) { pick(+o.dataset.n); sch.focus({ preventScroll: true }); } });
+      list.addEventListener('keydown', e => {
+        const o = e.target.closest('.opt');
+        if (!o) return;
+        if (e.key === 'ArrowDown' || e.key === 'ArrowUp') {
+          e.preventDefault();
+          const n = e.key === 'ArrowDown' ? o.nextElementSibling : o.previousElementSibling;
+          (n || (e.key === 'ArrowUp' ? sch : o)).focus();
+        } else if (e.key === 'Escape') { show(false); sch.focus(); }
+      });
+      document.addEventListener('pointerdown', e => { if (!f1.contains(e.target)) show(false); });
+      draw();
+    });
+  }
+
+  /* 09 smart defaults: same controls; After starts on Grade 4, 10 questions, hints on */
+  DD.both('d-1d-09', (st, after) => {
+    let taps = 0, q = 0, timer = 0;
+    const draw = () => {
+      clearTimeout(timer);
+      taps = 0;
+      q = after ? 10 : 0;
+      st.innerHTML = `<div class="w">
+        <div class="row"><span class="lb">Class</span><span class="sel"><select aria-label="Class"><option value="">Choose…</option>${[3, 4, 5, 6].map(g => `<option value="${g}"${after && g === 4 ? ' selected' : ''}>Grade ${g}</option>`).join('')}</select></span></div>
+        <div class="row"><span class="lb">Questions</span><span class="step"><button type="button" class="mn" aria-label="Fewer questions">−</button><output aria-live="polite">${q}</output><button type="button" class="pl" aria-label="More questions">+</button></span></div>
+        <div class="chips" role="radiogroup" aria-label="Hints">
+          <button type="button" role="radio" class="chip" aria-checked="${after}"><b>Hints on</b><small>Recommended</small></button>
+          <button type="button" role="radio" class="chip" aria-checked="false"><b>Hints off</b><small>Harder</small></button>
+        </div>
+        <button type="button" class="go">Start round</button>
+        <p class="st" aria-live="polite"></p></div>`;
+    };
+    st.addEventListener('change', e => { if (e.target.matches('select')) taps++; });
+    st.addEventListener('click', e => {
+      const b = e.target.closest('button');
+      if (!b || b.disabled) return;
+      taps++;
+      if (b.matches('.mn, .pl')) {
+        q = Math.max(0, Math.min(30, q + (b.matches('.pl') ? 5 : -5)));
+        st.querySelector('output').textContent = q;
+      } else if (b.matches('.chip')) {
+        st.querySelectorAll('.chip').forEach(c => c.setAttribute('aria-checked', c === b));
+      } else if (b.matches('.go')) {
+        const miss = [];
+        if (!st.querySelector('select').value) miss.push('class');
+        if (!q) miss.push('questions');
+        if (!st.querySelector('.chip[aria-checked=true]')) miss.push('hints');
+        const s = st.querySelector('.st');
+        if (miss.length) { s.className = 'st bad'; s.textContent = 'Still to choose: ' + miss.join(', '); }
+        else {
+          s.className = 'st good';
+          s.textContent = `✓ Round ready after ${taps} tap${taps > 1 ? 's' : ''}`;
+          b.disabled = true;
+          timer = setTimeout(draw, 2800);
+        }
+      }
+    });
+    draw();
+  });
+
+  /* 10 recently viewed: After keeps an in-memory list and shows it as a row */
+  {
+    const M = [
+      ['Palm Ridge', 'linear-gradient(140deg,#ffbf47,#ff755e)', '★★★'],
+      ['Kite Point', 'linear-gradient(140deg,#72e1cf,#287aca)', '★★☆'],
+      ['Twin Steps', 'linear-gradient(140deg,#ff755e,#8c3b5e)', '★☆☆'],
+      ['Coral Bay', 'linear-gradient(140deg,#ff9f8a,#ffbf47)', '☆☆☆'],
+      ['Shell Beach', 'linear-gradient(140deg,#e9cf98,#3fb8a6)', '☆☆☆'],
+      ['Pelican Cove', 'linear-gradient(140deg,#76ddff,#1d4b5f)', '☆☆☆']
+    ];
+    DD.both('d-1d-10', (st, after) => {
+      let recent = after ? [2, 0] : [], fresh = false, opener = null, last = 0, t = 0;
+      st.innerHTML = `<div class="w">${after ? '<p class="lb">Recently played</p><div class="recent"></div>' : ''}<p class="lb">All missions</p>
+        <div class="grid">${M.map((m, i) => `<button type="button" class="tile" data-i="${i}" style="--g:${m[1]}"><span>${m[0]}</span></button>`).join('')}</div>
+        <div class="sheet" role="dialog" aria-label="Mission" hidden></div></div>`;
+      const rec = st.querySelector('.recent'), sheet = st.querySelector('.sheet');
+      const drawRec = () => {
+        if (!rec) return;
+        rec.innerHTML = recent.map((i, k) => `<button type="button" class="chip${fresh && !k ? ' new' : ''}" data-i="${i}"><i style="--g:${M[i][1]}"></i>${M[i][0]}</button>`).join('');
+        rec.scrollLeft = 0;
+        fresh = false;
+      };
+      const open = (i, from) => {
+        opener = from; last = i;
+        sheet.innerHTML = `<div class="hero" style="--g:${M[i][1]}"></div><p class="t">${M[i][0]}</p><p class="m">Mission ${i + 1} · ${M[i][2]}</p><div class="acts"><button type="button" class="play">Play</button><button type="button" class="back">Back</button></div>`;
+        sheet.hidden = false;
+        if (after) {
+          fresh = recent[0] !== i;
+          recent = [i, ...recent.filter(x => x !== i)].slice(0, 8);
+        }
+        sheet.querySelector('.back').focus({ preventScroll: true });
+      };
+      const close = () => {
+        clearTimeout(t);
+        sheet.hidden = true;
+        if (after) drawRec();
+        (opener && opener.isConnected ? opener : st.querySelector(`.tile[data-i="${last}"]`)).focus({ preventScroll: true });
+      };
+      st.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.matches('.tile, .chip')) open(+b.dataset.i, b);
+        else if (b.matches('.back')) close();
+        else if (b.matches('.play')) { b.textContent = 'Loading…'; clearTimeout(t); t = setTimeout(close, 900); }
+      });
+      sheet.addEventListener('keydown', e => { if (e.key === 'Escape') close(); });
+      drawRec();
+    });
+  }
+}
+</script>

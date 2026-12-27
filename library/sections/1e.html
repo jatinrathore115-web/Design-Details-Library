@@ -1,0 +1,618 @@
+<style>
+/* 01 Filter reflow */
+#d-1e-01 .stage{height:330px}
+#d-1e-01 .box{width:100%;align-self:start}
+#d-1e-01 .chips{display:flex;flex-wrap:wrap;gap:5px;margin-bottom:14px}
+#d-1e-01 .chip{min-height:40px;padding:0 10px;border-radius:99px;border:2px solid #9fe6f7;background:#fff;color:#092849;font:800 13px/1 Nunito,sans-serif;white-space:nowrap;transition:background-color .2s,color .2s,border-color .2s}
+#d-1e-01 .chip[aria-pressed=true]{background:#092849;border-color:#092849;color:#fff}
+#d-1e-01 .grid{position:relative;display:grid;grid-template-columns:repeat(auto-fill,minmax(44px,1fr));gap:8px}
+#d-1e-01 .cube{aspect-ratio:1;display:grid;place-items:center;border-radius:12px;border:2px solid #76DDFF;background:linear-gradient(#fff,#d4f7ff);box-shadow:0 4px 0 #287ACA;color:#092849;font:900 20px/1 Nunito,sans-serif}
+#d-1e-01 .cube[hidden]{display:none}
+
+/* 02 Spotlight border */
+@property --k1e-r{syntax:'<length>';inherits:true;initial-value:0px}
+#d-1e-02 .card{width:min(100%,260px);padding:16px 18px 16px;border-radius:18px;border:3px solid transparent;background:linear-gradient(#0b2131 0 0) padding-box,linear-gradient(#2a5468 0 0) border-box;color:#f7fbf7;user-select:none;-webkit-user-select:none}
+#d-1e-02 .after .card{--x:50%;--y:50%;touch-action:none;background:radial-gradient(var(--k1e-r,0px) at var(--x) var(--y),rgb(255 191 71/.14),transparent) padding-box,linear-gradient(#0b2131 0 0) padding-box,radial-gradient(var(--k1e-r,0px) at var(--x) var(--y),#ffbf47,#2a5468) border-box;transition:--k1e-r .4s cubic-bezier(.22,1,.36,1)}
+#d-1e-02 .after .card.lit{--k1e-r:150px}
+#d-1e-02 .kick{margin:0;font:700 12px/1 "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffbf47}
+#d-1e-02 .ttl{margin:6px 0 12px;font:800 30px/1 "Barlow Condensed",sans-serif}
+#d-1e-02 ul{margin:0;padding:0;list-style:none;display:grid;gap:7px;font-size:14px}
+#d-1e-02 li{display:flex;align-items:center;gap:9px}
+#d-1e-02 li::before{content:"";flex:none;width:7px;height:7px;border-radius:50%;background:#72e1cf}
+
+/* 03 Bottom sheet spring */
+#d-1e-03 .stage{height:320px}
+#d-1e-03 .mc{width:min(100%,280px);text-align:center}
+#d-1e-03 .kick{margin:0;font:700 12px/1 "DM Sans",sans-serif;letter-spacing:.1em;text-transform:uppercase;color:#ffbf47}
+#d-1e-03 .ttl{margin:6px 0 8px;font:800 32px/1 "Barlow Condensed",sans-serif}
+#d-1e-03 .sub{margin:0 0 16px;font-size:14px;color:rgb(247 251 247/.75)}
+#d-1e-03 .open{min-height:44px;padding:0 22px;border-radius:99px;border:0;background:#ffbf47;color:#09283a;font:700 15px/1 "DM Sans",sans-serif}
+#d-1e-03 .scrim{position:absolute;inset:0;z-index:1;background:rgb(3 16 26/.55);opacity:0;pointer-events:none;transition:opacity .3s ease}
+#d-1e-03 .scrim.on{opacity:1;pointer-events:auto}
+#d-1e-03 .sheet{position:absolute;left:8px;right:8px;bottom:-28px;z-index:2;padding:10px 18px 44px;border-radius:20px 20px 0 0;background:#f7fbf7;color:#09283a;translate:0 100%;box-shadow:0 -8px 30px rgb(0 0 0/.3)}
+#d-1e-03 .sheet.shut{visibility:hidden}
+#d-1e-03 .grab{display:block;width:40px;height:4px;margin:0 auto 12px;border-radius:2px;background:#c3d2cf}
+#d-1e-03 .sh{margin:0 0 6px;font:800 24px/1 "Barlow Condensed",sans-serif}
+#d-1e-03 .tx{margin:0 0 14px;font-size:14px;color:#1d4b5f}
+#d-1e-03 .got{width:100%;min-height:44px;border:0;border-radius:12px;background:#09283a;color:#f7fbf7;font:700 15px/1 "DM Sans",sans-serif}
+
+/* 04 Floating label */
+#d-1e-04 .frm{width:min(100%,300px);padding:18px 16px 16px;border-radius:18px;background:#fff;box-shadow:0 6px 0 #BFF8FF,0 12px 24px rgb(9 40 73/.08)}
+#d-1e-04 .ttl{margin:0 0 18px;font-weight:900;font-size:19px;line-height:1.1}
+#d-1e-04 .fld{position:relative}
+#d-1e-04 input{display:block;width:100%;height:54px;margin:0;padding:0 14px;border:2px solid #9fe6f7;border-radius:12px;background:#fff;color:#092849;font:800 17px/1 Nunito,sans-serif;transition:border-color .2s}
+#d-1e-04 input:focus{outline:0;border-color:#287ACA}
+#d-1e-04 input::placeholder{color:#6b87a0;opacity:1}
+#d-1e-04 label{position:absolute;left:12px;top:16px;padding:0 4px;border-radius:4px;background:#fff;color:#6b87a0;font:800 17px/22px Nunito,sans-serif;white-space:nowrap;transform-origin:0 0;pointer-events:none;transition:transform .3s cubic-bezier(.2,.8,.2,1),color .3s}
+#d-1e-04 input:not(:placeholder-shown) + label{transform:translateY(-22px) scale(.62);color:#287ACA}
+#d-1e-04 .help{margin:10px 2px 0;font-size:13px;font-weight:700;color:#4a6a86}
+
+/* 05 Sticky header shrink */
+#d-1e-05 .stage{height:300px;display:block;place-items:normal;padding:42px 8px 8px}
+#d-1e-05 .sc{height:100%;overflow-y:auto;border-radius:12px;background:#0b2131;scrollbar-width:thin}
+#d-1e-05 .hd{position:sticky;top:0;z-index:2;height:72px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0 14px;background:rgb(14 53 80/.94);-webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);border-bottom:1px solid rgb(255 255 255/.1);font-size:28px}
+#d-1e-05 .ttl{font:800 1em/1 "Barlow Condensed",sans-serif}
+#d-1e-05 .cnt{font:700 14px/1 "DM Sans",sans-serif;color:#ffbf47;white-space:nowrap}
+#d-1e-05 .lst{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;padding:12px}
+#d-1e-05 .isl{height:74px;padding:10px;border-radius:12px;display:flex;flex-direction:column;justify-content:space-between;color:#fff;font-weight:700;font-size:14px;line-height:1.2;text-shadow:0 1px 2px rgb(0 0 0/.35)}
+#d-1e-05 .isl small{font-size:13px;letter-spacing:2px}
+@keyframes k1e-shrink{to{height:46px;font-size:19px}}
+@supports (animation-timeline:scroll()){#d-1e-05 .after .hd{animation:k1e-shrink linear both;animation-timeline:scroll();animation-range:0 120px}}
+
+/* 06 Accordion glide */
+#d-1e-06 .stage{height:300px}
+#d-1e-06 .acc{width:min(100%,380px);align-self:start;padding:4px 14px;border-radius:16px;background:#fff;box-shadow:0 5px 0 #BFF8FF}
+#d-1e-06 .it + .it{border-top:2px solid #e3f7fc}
+#d-1e-06 .q{width:100%;min-height:44px;display:flex;align-items:center;justify-content:space-between;gap:10px;padding:0;border:0;background:none;color:#092849;text-align:left;font:800 15px/1.25 Nunito,sans-serif}
+#d-1e-06 .q svg{flex:none;width:16px;height:16px;color:#287ACA}
+#d-1e-06 .it.open .q svg{rotate:180deg}
+#d-1e-06 .a{display:grid;grid-template-rows:0fr}
+#d-1e-06 .a > div{overflow:hidden}
+#d-1e-06 .it.open .a{grid-template-rows:1fr}
+#d-1e-06 .a p{margin:0 0 12px;color:#3c5a75;font:700 14px/1.4 Nunito,sans-serif}
+#d-1e-06 .after .a{transition:grid-template-rows .45s cubic-bezier(.2,.8,.2,1)}
+#d-1e-06 .after .q svg{transition:rotate .45s cubic-bezier(.2,.8,.2,1)}
+
+/* 07 Badge pop */
+#d-1e-07 .bp{display:grid;justify-items:center;gap:24px}
+#d-1e-07 .row3{display:flex;gap:16px}
+#d-1e-07 .tl{display:grid;justify-items:center;gap:7px;padding:0;border:0;background:none;color:#3c5a75;font:800 13px/1 Nunito,sans-serif}
+#d-1e-07 .ic{position:relative;width:60px;height:60px;display:grid;place-items:center;border-radius:18px;background:#fff;box-shadow:0 4px 0 #BFF8FF;color:#287ACA}
+#d-1e-07 .ic svg{width:28px;height:28px}
+#d-1e-07 .bdg{position:absolute;top:-9px;right:-9px;min-width:26px;height:26px;padding:0 6px;border-radius:13px;border:2px solid #fff;background:#FFDA69;color:#092849;font:900 14px/22px Nunito,sans-serif;text-align:center}
+#d-1e-07 .bdg[hidden]{display:none}
+#d-1e-07 .after .bdg.pop{animation:k1e-pop .5s cubic-bezier(.34,1.56,.64,1) both}
+@keyframes k1e-pop{from{transform:scale(0)}}
+#d-1e-07 .earn{min-height:44px;padding:0 22px;border-radius:14px;border:2px solid #e8b93a;background:#FFDA69;color:#092849;font:900 16px/1 Nunito,sans-serif;box-shadow:0 4px 0 #d9a92f}
+
+/* 08 Scroll reveal stagger */
+#d-1e-08 .stage{height:300px}
+#d-1e-08 .rp{width:min(100%,340px);align-self:start}
+#d-1e-08 .h{margin:0 0 10px;font-weight:700;font-size:16px}
+#d-1e-08 ul{margin:0;padding:0;list-style:none;display:grid;gap:6px}
+#d-1e-08 .row{display:flex;align-items:center;gap:10px;height:44px;padding:0 12px 0 8px;border-radius:12px;border:1px solid #ebeae4;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.04)}
+#d-1e-08 .ic{flex:none;width:28px;height:28px;display:grid;place-items:center;border-radius:8px;color:#fff;font:700 13px/1 "DM Sans",sans-serif}
+#d-1e-08 .nm{flex:1;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#d-1e-08 .mt{font-size:12px;color:#6b6b6b;white-space:nowrap}
+
+/* 09 OTP auto-advance */
+#d-1e-09 .otp{width:100%;text-align:center}
+#d-1e-09 .h{margin:0;font-weight:700;font-size:18px}
+#d-1e-09 .s{margin:4px 0 14px;font-size:13px;color:#5e5e5e}
+#d-1e-09 .s b{color:#16161a;font:600 13px "JetBrains Mono",monospace;letter-spacing:.06em}
+#d-1e-09 .bxs{display:grid;grid-template-columns:repeat(6,minmax(0,46px));gap:6px;justify-content:center}
+#d-1e-09 .bx{width:100%;height:50px;margin:0;padding:0;border:2px solid #dcdbd5;border-radius:10px;background:#fff;color:#16161a;text-align:center;font:700 22px/1 "DM Sans",sans-serif;caret-color:#ff755e;transition:border-color .15s,background-color .25s,color .25s}
+#d-1e-09 .bx:focus{outline:0;border-color:#ff755e;box-shadow:0 0 0 3px rgb(255 117 94/.2)}
+#d-1e-09 .done .bx{border-color:#56E6A4;background:#eafbf3;color:#11643f}
+#d-1e-09 .msg{min-height:20px;margin:12px 0 0;font-size:14px;font-weight:600}
+#d-1e-09 .done .msg{color:#1f8a5b}
+#d-1e-09 .bad .msg{color:#c4502f}
+
+/* 10 Underline sweep */
+#d-1e-10 .tw{width:min(100%,360px);align-self:start}
+#d-1e-10 .tabs{position:relative;display:flex;border-bottom:1px solid rgb(255 255 255/.14)}
+#d-1e-10 .tab{flex:1;min-height:44px;padding:0 4px;border:0;background:none;color:rgb(247 251 247/.6);font:600 15px/1 "DM Sans",sans-serif;transition:color .2s}
+#d-1e-10 .tab span{display:inline-block}
+#d-1e-10 .tab[aria-selected=true]{color:#f7fbf7}
+#d-1e-10 .ink{position:absolute;bottom:-1px;left:0;right:100%;height:3px;border-radius:3px;background:#ffbf47}
+#d-1e-10 .after .ink{transition:left .45s .06s,right .45s;transition-timing-function:cubic-bezier(.3,.9,.3,1)}
+#d-1e-10 .pnl{padding:24px 4px 0}
+#d-1e-10 .big{margin:0;font:800 48px/1 "Barlow Condensed",sans-serif}
+#d-1e-10 .lbl{margin:6px 0 0;font-size:14px;color:#72e1cf}
+</style>
+
+<article class="d" id="d-1e-01" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">1</span>
+    <h3>Filter reflow</h3>
+    <p class="d-what">When a filter changes, the remaining cards glide to their new places instead of jumping, so the eye can follow them.</p>
+    <p class="d-fit"><b>Yes</b> The Ice Cave explanation step, where wrong cubes drop out and the factor cubes slide together, and any recap filter such as All or Missed.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap Even, then Factors of 24, on both sides.</p>
+    </div>
+    <pre class="d-code"><code>const first = cube.getBoundingClientRect();   // F: before the filter
+applyFilter(); const last = cube.getBoundingClientRect();   // L: after it
+cube.animate([{ transform: `translate(${first.left - last.left}px, ${first.top - last.top}px)` },
+  { transform: 'none' }], { duration: 500, easing: 'cubic-bezier(.2, .9, .3, 1)' });   // glide, don't snap</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-02" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">2</span>
+    <h3>Spotlight border</h3>
+    <p class="d-what">The card's border lights up where your pointer or finger is, so the card feels like it responds to you.</p>
+    <p class="d-fit"><b>Skip</b> It needs a pointer moving over the card and reads as a pricing-page flourish; on kids' tablets it would only pull eyes off the mission brief.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Move your pointer, or drag a finger, over both cards.</p>
+    </div>
+    <pre class="d-code"><code>card.onpointermove = (e) =&gt; { const r = card.getBoundingClientRect();
+  card.style.setProperty('--x', e.clientX - r.left + 'px'); card.style.setProperty('--y', e.clientY - r.top + 'px'); };
+.card { border: 3px solid transparent; touch-action: none; background: linear-gradient(#0b2131 0 0) padding-box,
+  radial-gradient(150px at var(--x) var(--y), #ffbf47, #2a5468) border-box; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-03" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">3</span>
+    <h3>Bottom sheet spring</h3>
+    <p class="d-what">The sheet overshoots slightly and settles, as if it has weight, instead of sliding to a dead stop.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light retry hint card and the Ice Cave explanation panel after Check, both of which can rise from the bottom and settle.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap Need a hint? on both sides, then Got it.</p>
+    </div>
+    <pre class="d-code"><code>sheet.animate([{ translate: '0 100%' }, { translate: '0 0' }], {
+  duration: 600,
+  easing: 'linear(0, .55 15%, 1.05 40%, .99 65%, 1)',   // overshoot, then settle
+});</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-04" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">4</span>
+    <h3>Floating label</h3>
+    <p class="d-what">The placeholder becomes a small label above the field once you type, so you never lose what the field was for.</p>
+    <p class="d-fit"><b>With care</b> Children don't type on our game screens, so keep it for a nickname field or the teacher's class setup form, never mid-mission.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Type a name into both fields, then clear them.</p>
+    </div>
+    <pre class="d-code"><code>&lt;input placeholder=" "&gt; &lt;label&gt;Explorer name&lt;/label&gt;   &lt;!-- floats once there's text --&gt;
+label { transition: transform .3s cubic-bezier(.2, .8, .2, 1); }
+input:not(:placeholder-shown) + label { transform: translateY(-22px) scale(.62); }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-05" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">5</span>
+    <h3>Sticky header shrink</h3>
+    <p class="d-what">The header shrinks smoothly as you scroll, giving the content more room while the title stays in view.</p>
+    <p class="d-fit"><b>Skip</b> Our game screens are fixed, full-screen scenes with nothing to scroll; keep it for a teacher dashboard or the website.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Scroll both mission lists.</p>
+    </div>
+    <pre class="d-code"><code>header { position: sticky; top: 0; height: 72px;
+  animation: shrink linear both; animation-timeline: scroll(); animation-range: 0 120px; }
+@keyframes shrink { to { height: 46px; font-size: 19px; } }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-06" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">6</span>
+    <h3>Accordion glide</h3>
+    <p class="d-what">Answers open with a smooth height glide instead of jumping, so the questions below slide down rather than teleport.</p>
+    <p class="d-fit"><b>With care</b> The Ice Cave recap screen, where a child taps a question to see its working; don't stack hints like this during a question.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Open each question on both sides.</p>
+    </div>
+    <pre class="d-code"><code>.answer { display: grid; grid-template-rows: 0fr;
+  transition: grid-template-rows .45s cubic-bezier(.2, .8, .2, 1); }
+.answer &gt; div { overflow: hidden; }
+.open .answer { grid-template-rows: 1fr; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-07" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">7</span>
+    <h3>Badge pop</h3>
+    <p class="d-what">A new badge pops in with a little overshoot, so a fresh reward catches the eye instead of quietly appearing.</p>
+    <p class="d-fit"><b>Yes</b> The Ice Cave crystal tray count when a crystal lands, and the Last Light star count on the success card.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap Earn a crystal a few times on both sides; tap Crystals to clear.</p>
+    </div>
+    <pre class="d-code"><code>.badge { animation: pop .5s cubic-bezier(.34, 1.56, .64, 1) both; }   /* 1.56 = overshoot */
+@keyframes pop { from { transform: scale(0); } }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-08" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">8</span>
+    <h3>Scroll reveal stagger</h3>
+    <p class="d-what">List items enter one after another with a short stagger, so the list reads as a sequence rather than a block.</p>
+    <p class="d-fit"><b>Yes</b> Last Light recap cards and the Ice Cave summary rows entering one after another, with the whole cascade under a second.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press Play both and watch the rows arrive.</p>
+      <button type="button" class="d-play">Play both</button>
+    </div>
+    <pre class="d-code"><code>.row { animation: reveal .5s ease-out both; animation-delay: calc(var(--i) * 80ms); }
+@keyframes reveal { from { opacity: 0; translate: 0 32px; } }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-09" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">9</span>
+    <h3>OTP auto-advance</h3>
+    <p class="d-what">Each digit hops focus to the next box; Backspace steps back and paste fills all six, so a code flows in.</p>
+    <p class="d-fit"><b>With care</b> Only a join-your-class code screen, if we add one; never auto-advance the Last Light keypad, because side lengths can have two digits.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Type 482917 into both, then try Backspace or pasting the code on the right.</p>
+    </div>
+    <pre class="d-code"><code>boxes.forEach((box, i) =&gt; {
+  box.addEventListener('input', () =&gt; { if (box.value) boxes[i + 1]?.focus(); });   // hop to the next box
+  box.addEventListener('keydown', (e) =&gt; { if (e.key === 'Backspace' &amp;&amp; !box.value) boxes[i - 1]?.focus(); });
+});</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1e-10" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">10</span>
+    <h3>Underline sweep</h3>
+    <p class="d-what">The tab underline slides to the new tab, its trailing edge lagging slightly, so you see where you came from.</p>
+    <p class="d-fit"><b>With care</b> Only screens that already have tabs, such as a Last Light recap or settings dialog; most of our game screens have none.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Tap Map, then Stars, on both sides.</p>
+    </div>
+    <pre class="d-code"><code>.bar { transition: left .45s .06s, right .45s;   /* trailing edge lags */
+  transition-timing-function: cubic-bezier(.3, .9, .3, 1); }
+bar.style.left = x + 'px'; bar.style.right = nav.offsetWidth - x - w + 'px';
+bar.style.transitionDelay = movingRight ? '.06s, 0s' : '0s, .06s';   // lag whichever edge trails</code></pre>
+  </div>
+</article>
+
+<script>
+{
+  const $ = (r, s) => r.querySelector(s);
+  const $$ = (r, s) => [...r.querySelectorAll(s)];
+
+  /* 01 Filter reflow: FLIP with the Web Animations API */
+  {
+    const EASE = 'cubic-bezier(.2, .9, .3, 1)';
+    const keep = { all: () => true, even: n => n % 2 === 0, f24: n => 24 % n === 0 };
+    DD.both('d-1e-01', (stage, after) => {
+      stage.innerHTML = `<div class="box">
+        <div class="chips" role="group" aria-label="Show cubes">
+          <button type="button" class="chip" data-k="all" aria-pressed="true">All</button>
+          <button type="button" class="chip" data-k="even" aria-pressed="false">Even</button>
+          <button type="button" class="chip" data-k="f24" aria-pressed="false">Factors of 24</button>
+        </div>
+        <div class="grid">${Array.from({ length: 12 }, (_, i) => `<span class="cube" data-n="${i + 1}">${i + 1}</span>`).join('')}</div>
+      </div>`;
+      const grid = $(stage, '.grid'), cubes = $$(stage, '.cube'), chips = $$(stage, '.chip');
+      chips.forEach(ch => ch.addEventListener('click', () => {
+        chips.forEach(c => c.setAttribute('aria-pressed', c === ch));
+        const fits = keep[ch.dataset.k];
+        if (!after) { cubes.forEach(c => { c.hidden = !fits(+c.dataset.n); }); return; }
+        /* First: where every visible cube is now (mid-animation positions included) */
+        const g = grid.getBoundingClientRect(), first = new Map();
+        cubes.forEach(c => { if (!c.hidden) first.set(c, [c.getBoundingClientRect(), +getComputedStyle(c).opacity]); });
+        /* Apply the filter, then Last + Invert + Play */
+        cubes.forEach(c => { c.getAnimations().forEach(a => a.cancel()); c.style.cssText = ''; c.hidden = !fits(+c.dataset.n); });
+        const w = cubes.find(c => !c.hidden).offsetWidth;
+        cubes.forEach(c => {
+          const [f, o] = first.get(c) || [];
+          if (!c.hidden) {
+            const l = c.getBoundingClientRect();
+            const from = f ? `translate(${f.left + f.width / 2 - l.left - l.width / 2}px, ${f.top + f.height / 2 - l.top - l.height / 2}px) scale(${f.width / l.width})` : 'scale(.4)';
+            c.animate([{ transform: from, opacity: f ? o : 0 }, { transform: 'none', opacity: 1 }], { duration: 500, easing: EASE });
+          } else if (f) {
+            /* leaving cube: keep it where it was, out of the flow, and fade it away */
+            c.hidden = false;
+            Object.assign(c.style, { position: 'absolute', left: `${f.left + f.width / 2 - g.left - w / 2}px`, top: `${f.top + f.height / 2 - g.top - w / 2}px`, width: `${w}px`, height: `${w}px` });
+            c.animate([{ transform: `scale(${f.width / w})`, opacity: o }, { transform: 'scale(.4)', opacity: 0 }], { duration: 260, easing: 'ease-in', fill: 'forwards' })
+              .onfinish = () => { c.hidden = true; c.style.cssText = ''; c.getAnimations().forEach(a => a.cancel()); };
+          }
+        });
+      }));
+    });
+  }
+
+  /* 02 Spotlight border */
+  DD.both('d-1e-02', (stage, after) => {
+    stage.innerHTML = `<div class="card"><p class="kick">Mission 3</p><p class="ttl">Kite Point</p>
+      <ul><li>3 crew to rescue</li><li>4 posts, 24 m of rope</li><li>Slide home before the tide</li></ul></div>`;
+    if (!after) return;
+    const card = $(stage, '.card');
+    const move = e => {
+      const r = card.getBoundingClientRect();
+      card.style.setProperty('--x', `${e.clientX - r.left}px`);
+      card.style.setProperty('--y', `${e.clientY - r.top}px`);
+      card.classList.add('lit');
+    };
+    const off = () => card.classList.remove('lit');
+    card.addEventListener('pointerdown', move);
+    card.addEventListener('pointermove', move);
+    card.addEventListener('pointerleave', off);
+    card.addEventListener('pointercancel', off);
+    card.addEventListener('pointerup', e => { if (e.pointerType !== 'mouse') off(); });
+  });
+
+  /* 03 Bottom sheet spring */
+  {
+    const SPRING = CSS.supports('transition-timing-function', 'linear(0, 1)') ? 'linear(0, .55 15%, 1.05 40%, .99 65%, 1)' : 'cubic-bezier(.34, 1.56, .64, 1)';
+    DD.both('d-1e-03', (stage, after) => {
+      stage.innerHTML = `<div class="mc"><p class="kick">Kite Point</p><p class="ttl">Rope too short</p>
+        <p class="sub">You loaded 18 m. The 4 posts need more.</p>
+        <button type="button" class="open">Need a hint?</button></div>
+        <div class="scrim"></div>
+        <div class="sheet shut" role="dialog" aria-label="Hint" inert><span class="grab"></span>
+          <p class="sh">Hint</p><p class="tx">Walk all 4 sides: 6 + 4 + 6 + 4 = 20 m of rope.</p>
+          <button type="button" class="got">Got it</button></div>`;
+      const sheet = $(stage, '.sheet'), scrim = $(stage, '.scrim'), openB = $(stage, '.open'), got = $(stage, '.got');
+      let anim;
+      const set = open => {
+        const from = getComputedStyle(sheet).translate;   // current spot, even mid-animation
+        anim?.cancel();
+        const to = open ? '0 0' : '0 100%';
+        sheet.classList.remove('shut');
+        sheet.inert = !open;
+        sheet.style.translate = to;
+        scrim.classList.toggle('on', open);
+        anim = sheet.animate([{ translate: from === 'none' ? '0 0' : from }, { translate: to }],
+          open ? { duration: 600, easing: after ? SPRING : 'ease' } : { duration: 300, easing: 'ease' });
+        if (!open) anim.onfinish = () => sheet.classList.add('shut');
+        (open ? got : openB).focus({ preventScroll: true });
+      };
+      openB.addEventListener('click', () => set(true));
+      got.addEventListener('click', () => set(false));
+      scrim.addEventListener('click', () => set(false));
+      sheet.addEventListener('keydown', e => { if (e.key === 'Escape') set(false); });
+    });
+  }
+
+  /* 04 Floating label */
+  DD.both('d-1e-04', (stage, after) => {
+    const field = after
+      ? '<input id="k1e-04-name" placeholder=" " autocomplete="off" spellcheck="false" maxlength="18"><label for="k1e-04-name">Explorer name</label>'
+      : '<input placeholder="Explorer name" aria-label="Explorer name" autocomplete="off" spellcheck="false" maxlength="18">';
+    stage.innerHTML = `<div class="frm"><p class="ttl">Name your explorer</p><div class="fld">${field}</div><p class="help">The guide bird will call you this.</p></div>`;
+  });
+
+  /* 05 Sticky header shrink (scroll-driven CSS; JS fallback where unsupported) */
+  {
+    const isl = [['Palm Ridge', '★★★', '#ff755e', '#e0a020'], ['Kite Point', '★★☆', '#3fb8a8', '#1d6f8f'], ['Twin Steps', '★★★', '#e0a020', '#d9612b'],
+      ['Coral Bay', '★☆☆', '#e8657a', '#a8335a'], ['Gull Rock', '★★☆', '#6f93e8', '#3b4fb8'], ['Lantern Isle', '★★★', '#3fb8a8', '#2f5e8f'],
+      ['Shell Beach', '★☆☆', '#e09a4a', '#b3562b'], ['Reef Gate', '☆☆☆', '#5fb87a', '#2f7a5a'], ['Sand Bar', '☆☆☆', '#9a7ae0', '#5a3fb0'], ['Crab Cove', '☆☆☆', '#e8655a', '#9e2f4f']];
+    const css = CSS.supports('animation-timeline: scroll()');
+    DD.both('d-1e-05', (stage, after) => {
+      stage.innerHTML = `<div class="sc" tabindex="0" role="region" aria-label="Missions">
+        <div class="hd"><span class="ttl">Missions</span><span class="cnt">★ 14 stars</span></div>
+        <div class="lst">${isl.map(([n, s, a, b]) => `<div class="isl" style="background:linear-gradient(135deg,${a},${b})"><span>${n}</span><small>${s}</small></div>`).join('')}</div></div>`;
+      if (!after || css) return;
+      const sc = $(stage, '.sc'), hd = $(stage, '.hd');
+      sc.addEventListener('scroll', () => {
+        const p = Math.min(sc.scrollTop / 120, 1);
+        hd.style.height = `${72 - 26 * p}px`;
+        hd.style.fontSize = `${28 - 9 * p}px`;
+      }, { passive: true });
+    });
+  }
+
+  /* 06 Accordion glide */
+  {
+    const qa = [['What is a factor?', 'A number that divides another exactly. 6 is a factor of 24, because 24 ÷ 6 = 4.'],
+      ['How do I find factor pairs?', 'Start at 1 and count up: 1 × 24, 2 × 12, 3 × 8, 4 × 6.'],
+      ['Is 1 a factor of every number?', 'Yes. Every number is 1 times itself, so 1 always fits.']];
+    const chev = '<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 6l4 4 4-4" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    DD.both('d-1e-06', stage => {
+      stage.innerHTML = `<div class="acc">${qa.map(([q, a], i) => `<div class="it${i ? '' : ' open'}"><button type="button" class="q" aria-expanded="${!i}"><span>${q}</span>${chev}</button><div class="a"${i ? ' inert' : ''}><div><p>${a}</p></div></div></div>`).join('')}</div>`;
+      const items = $$(stage, '.it');
+      items.forEach(it => $(it, '.q').addEventListener('click', () => {
+        const open = !it.classList.contains('open');
+        items.forEach(o => {
+          const on = o === it && open;
+          o.classList.toggle('open', on);
+          $(o, '.q').setAttribute('aria-expanded', on);
+          $(o, '.a').inert = !on;
+        });
+      }));
+    });
+  }
+
+  /* 07 Badge pop */
+  {
+    const map = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 6l6-2 6 2 6-2v14l-6 2-6-2-6 2z"/><path d="M9 4v14M15 6v14"/></svg>';
+    const gem = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2l7 7-7 13L5 9z" fill="#76DDFF" stroke="#287ACA" stroke-width="1.6" stroke-linejoin="round"/><path d="M5 9h14M12 2L9 9l3 13 3-13z" fill="none" stroke="#287ACA" stroke-width="1.2" stroke-linejoin="round"/></svg>';
+    const me = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M4 21c1-4.5 4.5-6 8-6s7 1.5 8 6"/></svg>';
+    DD.both('d-1e-07', (stage, after) => {
+      stage.innerHTML = `<div class="bp"><div class="row3">
+        <div class="tl"><span class="ic">${map}</span>Map</div>
+        <button type="button" class="tl tray" aria-label="Crystals"><span class="ic">${gem}<b class="bdg" hidden></b></span>Crystals</button>
+        <div class="tl"><span class="ic">${me}</span>Me</div></div>
+        <button type="button" class="earn">Earn a crystal</button></div>`;
+      const bdg = $(stage, '.bdg'), tray = $(stage, '.tray');
+      let n = 0;
+      const show = () => {
+        bdg.hidden = !n;
+        bdg.textContent = n > 99 ? '99+' : n;
+        tray.setAttribute('aria-label', n ? `Crystals, ${n} new` : 'Crystals');
+      };
+      $(stage, '.earn').addEventListener('click', () => {
+        n++; show();
+        if (after) { bdg.classList.remove('pop'); void bdg.offsetWidth; bdg.classList.add('pop'); }
+      });
+      tray.addEventListener('click', () => { n = 0; show(); });
+    });
+  }
+
+  /* 08 Scroll reveal stagger */
+  {
+    const rows = [['P', '#ff755e', 'Palm Ridge', '3 stars'], ['F', '#287ACA', 'Factor Cave', '12 crystals'], ['K', '#1d8f9e', 'Kite Point', '2 stars'], ['T', '#d9922b', 'Twin Steps', '3 stars']];
+    DD.both('d-1e-08', stage => {
+      stage.innerHTML = `<div class="rp"><p class="h">Recently played</p><ul>${rows.map(([l, c, n, m]) => `<li class="row"><span class="ic" style="background:${c}">${l}</span><span class="nm">${n}</span><span class="mt">${m}</span></li>`).join('')}</ul></div>`;
+    });
+    DD.play('d-1e-08', () => DD.both('d-1e-08', (stage, after) => {
+      $$(stage, '.row').forEach((r, i) => {
+        r.getAnimations().forEach(a => a.cancel());
+        r.animate([{ opacity: 0, translate: '0 32px' }, { opacity: 1, translate: '0 0' }],
+          { duration: 500, easing: 'ease-out', delay: after ? i * 80 : 0, fill: 'backwards' });
+      });
+    }));
+  }
+
+  /* 09 OTP auto-advance */
+  {
+    const CODE = '482917';
+    DD.both('d-1e-09', (stage, after) => {
+      stage.innerHTML = `<div class="otp"><p class="h">Join your class</p><p class="s">Type the code on the board: <b>482 917</b></p>
+        <div class="bxs">${Array.from({ length: 6 }, (_, i) => `<input class="bx" type="text" inputmode="numeric" autocomplete="off" aria-label="Digit ${i + 1} of 6"${after ? '' : ' maxlength="1"'}>`).join('')}</div>
+        <p class="msg" aria-live="polite"></p></div>`;
+      const otp = $(stage, '.otp'), msg = $(stage, '.msg'), bx = $$(stage, '.bx');
+      const check = () => {
+        const v = bx.map(b => b.value).join('');
+        const full = v.length === 6;
+        otp.classList.toggle('done', full && v === CODE);
+        otp.classList.toggle('bad', full && v !== CODE);
+        msg.textContent = !full ? '' : v === CODE ? '✓ Verified: you joined Class 5B' : "That code doesn't match the board.";
+      };
+      const fill = (i, d) => {
+        if (d.length >= 6) i = 0;
+        [...d.slice(0, 6 - i)].forEach((c, k) => { bx[i + k].value = c; });
+        bx[Math.min(i + d.length, 5)].focus();
+      };
+      bx.forEach((b, i) => {
+        if (!after) { b.addEventListener('input', () => { b.value = b.value.replace(/\D/g, ''); check(); }); return; }
+        let prev = '';
+        b.addEventListener('beforeinput', () => { prev = b.value; });
+        b.addEventListener('focus', () => b.select());
+        b.addEventListener('input', () => {
+          let v = b.value.replace(/\D/g, '');
+          if (prev && v.length === 2) v = v.startsWith(prev) ? v[1] : v[0];   // typed over a digit
+          if (v.length > 1) { b.value = ''; fill(i, v); check(); return; }     // several digits at once (autofill)
+          b.value = v;
+          if (v) bx[i + 1]?.focus();
+          check();
+        });
+        b.addEventListener('keydown', e => {
+          if (e.key === 'Backspace' && !b.value && i) { e.preventDefault(); bx[i - 1].value = ''; bx[i - 1].focus(); check(); }
+          else if (e.key === 'ArrowLeft' && i) { e.preventDefault(); bx[i - 1].focus(); }
+          else if (e.key === 'ArrowRight' && i < 5) { e.preventDefault(); bx[i + 1].focus(); }
+        });
+        b.addEventListener('paste', e => {
+          e.preventDefault();
+          const d = (e.clipboardData?.getData('text') || '').replace(/\D/g, '');
+          if (d) { fill(i, d); check(); }
+        });
+      });
+    });
+  }
+
+  /* 10 Underline sweep */
+  {
+    const tabs = [['Stars', '8 / 9', 'stars across 3 missions'], ['Rope', '54 m', 'of rope fired post to post'], ['Crew', '6', 'crew brought home'], ['Map', '3 / 6', 'islands rescued']];
+    DD.both('d-1e-10', (stage, after) => {
+      stage.innerHTML = `<div class="tw"><div class="tabs" role="tablist" aria-label="Mission recap">${tabs.map(([t], i) => `<button type="button" class="tab" role="tab" aria-selected="${!i}" tabindex="${i ? -1 : 0}"><span>${t}</span></button>`).join('')}<span class="ink" aria-hidden="true"></span></div>
+        <div class="pnl" role="tabpanel"><p class="big">${tabs[0][1]}</p><p class="lbl">${tabs[0][2]}</p></div></div>`;
+      const bar = $(stage, '.tabs'), ink = $(stage, '.ink'), btns = $$(stage, '.tab'), big = $(stage, '.big'), lbl = $(stage, '.lbl');
+      let cur = 0, curLeft = 0;
+      const place = instant => {
+        const s = btns[cur].firstElementChild, x = s.offsetLeft, w = s.offsetWidth;
+        if (after) {
+          if (instant) ink.style.transition = 'none';
+          else ink.style.transitionDelay = x > curLeft ? '.06s, 0s' : '0s, .06s';   // the trailing edge lags
+        }
+        ink.style.left = `${x}px`;
+        ink.style.right = `${bar.offsetWidth - x - w}px`;
+        curLeft = x;
+        if (after && instant) { void ink.offsetWidth; ink.style.transition = ''; }
+      };
+      const select = i => {
+        cur = i;
+        btns.forEach((b, k) => { b.setAttribute('aria-selected', k === i); b.tabIndex = k === i ? 0 : -1; });
+        big.textContent = tabs[i][1];
+        lbl.textContent = tabs[i][2];
+        place(false);
+      };
+      btns.forEach((b, i) => {
+        b.addEventListener('click', () => select(i));
+        b.addEventListener('keydown', e => {
+          const d = e.key === 'ArrowRight' ? 1 : e.key === 'ArrowLeft' ? -1 : 0;
+          if (!d) return;
+          e.preventDefault();
+          const n = (cur + d + btns.length) % btns.length;
+          select(n); btns[n].focus();
+        });
+      });
+      const ro = new ResizeObserver(() => place(true));
+      ro.observe(bar);
+      btns.forEach(b => ro.observe(b.firstElementChild));
+    });
+  }
+}
+</script>

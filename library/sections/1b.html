@@ -1,0 +1,589 @@
+<style>
+  /* shared: light form controls inside every stage of this section */
+  #d-1b-01 .stage,#d-1b-02 .stage,#d-1b-03 .stage,#d-1b-04 .stage,#d-1b-05 .stage,#d-1b-07 .stage,#d-1b-08 .stage,#d-1b-09 .stage,#d-1b-10 .stage{color-scheme:light}
+  #d-1b-06 .stage{color-scheme:dark}
+
+  /* 01 text before assets */
+  #d-1b-01 .stage{height:270px;place-items:center stretch}
+  #d-1b-01 .hd{margin:0 0 10px;font-weight:700;font-size:15px}
+  #d-1b-01 .cards{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  #d-1b-01 .card b{display:block;margin-top:6px;font-size:12.5px;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  #d-1b-01 .card span{display:block;color:#8a6100;font-size:12px;letter-spacing:1px}
+  #d-1b-01 .th{position:relative;height:58px;border-radius:8px;background:#ebe9e4;overflow:hidden}
+  #d-1b-01 .th::after{content:"";position:absolute;inset:0;opacity:0;transition:opacity .4s ease-out}
+  #d-1b-01 .th.in::after{opacity:1}
+  #d-1b-01 .rs .th::after{transition:none}
+  #d-1b-01 .t1::after{background:radial-gradient(circle at 72% 32%,#ffe7a3 0 9%,transparent 10%),radial-gradient(55% 26% at 42% 70%,#2f9e6a 0 96%,transparent 100%),linear-gradient(#ffb36b,#ff755e 62%,#1d6f8a 62%,#0e3550)}
+  #d-1b-01 .t2::after{background:linear-gradient(#f7fbf7,#f7fbf7) 66% 28%/5px 36% no-repeat,radial-gradient(42% 22% at 66% 66%,#3a7d5c 0 96%,transparent 100%),linear-gradient(#9b7fd1,#ff8f70 60%,#1d6f8a 60%,#0e3550)}
+  #d-1b-01 .t3::after{background:radial-gradient(28% 18% at 30% 68%,#2f9e6a 0 95%,transparent 100%),radial-gradient(28% 18% at 72% 70%,#3a7d5c 0 95%,transparent 100%),linear-gradient(#ffd27a,#ffbf47 30%,#ff8a5c 60%,#1d6f8a 60%,#0e3550)}
+  #d-1b-01 .cont{width:100%;margin-top:12px;min-height:40px;border:0;border-radius:9px;background:#16161a;color:#fff;font-weight:700;font-size:14px}
+  #d-1b-01 .ld{position:absolute;inset:44px 0 0;display:none;place-content:center;justify-items:center;gap:10px;color:#78716c;font-size:13px}
+  #d-1b-01 .loading .ld{display:grid}
+  #d-1b-01 .loading .cnt{visibility:hidden}
+  #d-1b-01 .spin{width:24px;height:24px;border-radius:50%;border:2.5px solid #e7e5e4;border-top-color:#78716c;animation:k1b-spin .8s linear infinite}
+  @keyframes k1b-spin{to{transform:rotate(360deg)}}
+
+  /* 02 undo, don't confirm */
+  #d-1b-02 .stage{height:280px;place-items:start stretch}
+  #d-1b-02 .hdr{display:flex;align-items:center;justify-content:space-between;min-height:40px}
+  #d-1b-02 .hdr b{font-size:14.5px}
+  #d-1b-02 .reset{min-height:36px;padding:0 4px;border:0;background:none;color:#57534e;font-size:13px;text-decoration:underline}
+  #d-1b-02 ul{list-style:none;margin:0;padding:0}
+  #d-1b-02 li{display:flex;align-items:center;gap:10px;min-height:44px;border-top:1px solid #e7e5e4}
+  #d-1b-02 li i{width:22px;height:22px;border-radius:6px;flex:none}
+  #d-1b-02 li span{flex:1;font-weight:600;font-size:14px}
+  #d-1b-02 li.none{justify-content:center;color:#78716c;font-size:14px;min-height:60px}
+  #d-1b-02 li.back{animation:k1b-in .35s cubic-bezier(.22,1,.36,1)}
+  @keyframes k1b-in{from{opacity:0;transform:translateY(-6px)}}
+  #d-1b-02 .rm{min-height:40px;padding:0 6px;border:0;background:none;color:#b42318;font-size:13px;font-weight:600}
+  #d-1b-02 .ov{position:absolute;inset:0;z-index:5;display:none;place-items:center;padding:44px 14px 14px;background:rgb(22 22 26/.38)}
+  #d-1b-02 .ov.open{display:grid;animation:k1b-fade .15s ease-out}
+  @keyframes k1b-fade{from{opacity:0}}
+  #d-1b-02 .dlg{width:100%;max-width:260px;padding:14px;border-radius:12px;background:#fff;box-shadow:0 10px 30px rgb(0 0 0/.2)}
+  #d-1b-02 .dt{margin:0 0 2px;font-weight:700;font-size:15px}
+  #d-1b-02 .ds{margin:0 0 12px;font-size:13px;color:#57534e}
+  #d-1b-02 .dlg div{display:flex;gap:8px}
+  #d-1b-02 .dlg button{flex:1;min-height:40px;border:1px solid #d6d3d1;border-radius:8px;background:#fff;color:#16161a;font-weight:600;font-size:14px}
+  #d-1b-02 .dlg .ok{border-color:#b42318;background:#b42318;color:#fff}
+  #d-1b-02 .toast{position:absolute;left:14px;right:14px;bottom:14px;z-index:4;display:flex;align-items:center;gap:8px;padding:4px 4px 4px 14px;border-radius:10px;background:#16161a;color:#fff;font-size:13px;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .2s,transform .35s cubic-bezier(.22,1,.36,1),visibility 0s .35s}
+  #d-1b-02 .toast.show{opacity:1;visibility:visible;transform:none;transition-delay:0s}
+  #d-1b-02 .toast span{flex:1}
+  #d-1b-02 .undo{min-height:36px;padding:0 14px;border:0;border-radius:7px;background:#fff;color:#16161a;font-weight:700;font-size:13px}
+
+  /* 03 highlight differences only */
+  #d-1b-03 .stage{height:300px;padding:44px 12px 14px;place-items:start stretch}
+  #d-1b-03 .hdr{display:flex;align-items:center;justify-content:space-between;gap:6px;min-height:40px;margin-bottom:2px}
+  #d-1b-03 .hdr b{font-size:15px}
+  #d-1b-03 .sw{display:flex;align-items:center;gap:6px;min-height:40px;padding:0;border:0;background:none;color:#16161a;font-size:12.5px;font-weight:600;white-space:nowrap}
+  #d-1b-03 .sw i{position:relative;flex:none;width:34px;height:20px;border-radius:99px;background:#d6d3d1;transition:background .2s}
+  #d-1b-03 .sw i::after{content:"";position:absolute;top:2px;left:2px;width:16px;height:16px;border-radius:50%;background:#fff;box-shadow:0 1px 2px rgb(0 0 0/.25);transition:transform .25s cubic-bezier(.22,1,.36,1)}
+  #d-1b-03 .sw[aria-checked=true] i{background:#16161a}
+  #d-1b-03 .sw[aria-checked=true] i::after{transform:translateX(14px)}
+  #d-1b-03 table{width:100%;table-layout:fixed;border-collapse:collapse;font-size:13px}
+  #d-1b-03 th{padding:4px;text-align:left;font-size:12px;font-weight:700;border-bottom:1.5px solid #16161a}
+  #d-1b-03 th:first-child{width:28%}
+  #d-1b-03 td{padding:4px;border-bottom:1px solid #eeece8;transition:background .25s}
+  #d-1b-03 td:first-child{color:#57534e}
+  #d-1b-03 .only tr.sm{display:none}
+  #d-1b-03 .only tr.df td{background:#ffeadb}
+  #d-1b-03 .only tr.df td+td{font-weight:700}
+  #d-1b-03 .note{display:none;margin:10px 0 0;font-size:12.5px;color:#57534e}
+  #d-1b-03 .only .note{display:block}
+
+  /* 04 + 07 light forms */
+  #d-1b-04 .stage,#d-1b-07 .stage{height:290px;place-items:start stretch}
+  #d-1b-07 .stage{height:280px}
+  #d-1b-04 .f,#d-1b-07 .f{display:grid;gap:6px;width:100%;max-width:320px;justify-self:center}
+  #d-1b-04 .cap,#d-1b-07 .cap{margin:0;font-size:12px;font-weight:600;color:#57534e}
+  #d-1b-04 label,#d-1b-07 label{font-weight:700;font-size:13.5px}
+  #d-1b-04 .inp,#d-1b-07 .inp{width:100%;height:42px;padding:0 12px;border:1.5px solid #d6d3d1;border-radius:9px;background:#fff;color:#16161a;font:16px "DM Sans",system-ui,sans-serif}
+  #d-1b-04 .inp:focus,#d-1b-07 .inp:focus{outline:none;border-color:#16161a;box-shadow:0 0 0 3px rgb(22 22 26/.1)}
+  #d-1b-04 .inp.bad,#d-1b-07 .inp.bad{border-color:#d92d20}
+  #d-1b-04 .msg,#d-1b-07 .msg{margin:0;min-height:18px;font-size:13px;color:#b42318}
+  #d-1b-07 .msg.ok{color:#067647}
+  #d-1b-04 .go,#d-1b-07 .go{min-height:42px;border:0;border-radius:9px;background:#16161a;color:#fff;font-weight:700;font-size:14px;transition:background .2s}
+  #d-1b-04 .go.done,#d-1b-07 .go.done{background:#067647}
+  #d-1b-04 .rules{list-style:none;margin:0 0 2px;padding:0;display:grid;gap:3px;font-size:13px;color:#57534e}
+  #d-1b-04 .rules li{display:flex;align-items:center;gap:7px;transition:color .2s}
+  #d-1b-04 .rules li::before{content:"";flex:none;width:15px;height:15px;border-radius:50%;border:1.5px solid #a8a29e;color:#fff;font-size:10px;font-weight:700;line-height:12px;text-align:center;transition:background .2s,border-color .2s}
+  #d-1b-04 .rules li.ok{color:#067647}
+  #d-1b-04 .rules li.ok::before{content:"✓";background:#067647;border-color:#067647}
+  #d-1b-04 .rules li.miss{color:#b42318}
+  #d-1b-04 .rules li.miss::before{border-color:#d92d20}
+  #d-1b-07 .hint{margin:-3px 0 0;font-size:13px;color:#57534e}
+  #d-1b-07 .hint b{font:600 12.5px "JetBrains Mono",ui-monospace,monospace;color:#16161a}
+
+  /* 05 mark optional fields (Ice Cave) */
+  #d-1b-05 .stage{height:330px;place-items:start stretch}
+  #d-1b-05 .f{display:grid;width:100%;max-width:320px;justify-self:center}
+  #d-1b-05 label{margin:0 0 3px;font-weight:800;font-size:14px}
+  #d-1b-05 .inp+label{margin-top:9px}
+  #d-1b-05 .req{color:#d92d20;font-weight:900}
+  #d-1b-05 .opt{font-weight:700;color:#3d5f80}
+  #d-1b-05 .inp{width:100%;height:40px;padding:0 12px;border:2px solid #9fdcef;border-radius:10px;background:#fff;color:#092849;font:700 16px Nunito,"DM Sans",sans-serif}
+  #d-1b-05 .inp:focus{outline:none;border-color:#287ACA}
+  #d-1b-05 .inp.bad{border-color:#d92d20}
+  #d-1b-05 .go{margin-top:14px;min-height:42px;border:0;border-radius:12px;background:#092849;color:#fff;font:900 15px Nunito,"DM Sans",sans-serif;box-shadow:0 4px 0 #287ACA}
+  #d-1b-05 .go.done{background:#1f9a63;box-shadow:0 4px 0 #13774a}
+
+  /* 06 descriptive button text (Last Light) */
+  #d-1b-06 .stage{height:270px}
+  #d-1b-06 .dlg{width:100%;max-width:300px;padding:14px 12px;border-radius:14px;background:#1d4b5f;box-shadow:0 12px 30px rgb(0 0 0/.35)}
+  #d-1b-06 .tt{margin:0 0 4px;font:800 23px/1.1 "Barlow Condensed","DM Sans",sans-serif;letter-spacing:.2px}
+  #d-1b-06 .ds{margin:0 0 14px;font-size:14px;color:#cfe3e6}
+  #d-1b-06 .row{display:flex;gap:8px}
+  #d-1b-06 .row button{flex:1;min-height:42px;padding:0 4px;border-radius:10px;font:700 14px "DM Sans",sans-serif}
+  #d-1b-06 .b2{border:1.5px solid rgb(247 251 247/.4);background:transparent;color:#f7fbf7}
+  #d-1b-06 .b1{border:0;background:#ffbf47;color:#09283a}
+  #d-1b-06 .res{min-height:20px;margin:12px 0 0;text-align:center;font-weight:700;font-size:14px;opacity:0;transition:opacity .2s}
+  #d-1b-06 .res.show{opacity:1}
+  #d-1b-06 .res.keep{color:#72e1cf}
+  #d-1b-06 .res.quit{color:#ff9a87}
+
+  /* 08 visible keyboard focus (Ice Cave) */
+  #d-1b-08 .stage{height:270px}
+  #d-1b-08 .stage:focus{outline:none}
+  #d-1b-08 .q{text-align:center}
+  #d-1b-08 .q .qt{margin:0 0 14px;font-weight:900;font-size:19px}
+  #d-1b-08 .opts{display:flex;gap:12px;justify-content:center}
+  #d-1b-08 .opt{width:56px;height:56px;border-radius:14px;border:2px solid #76DDFF;background:linear-gradient(#fff,#d4f7ff);box-shadow:0 4px 0 #287ACA;font:900 26px/1 Nunito,sans-serif;color:#092849}
+  #d-1b-08 .opt[aria-pressed=true]{background:#FFDA69;border-color:#e0b52f;box-shadow:0 4px 0 #b8901c}
+  #d-1b-08 .chk{margin-top:18px;min-height:42px;padding:0 28px;border:0;border-radius:99px;background:#092849;color:#fff;font:900 16px Nunito,sans-serif}
+  #d-1b-08 .q .fb{min-height:20px;margin:8px 0 0;font-weight:800;font-size:14px}
+  #d-1b-08 .before button:focus{outline:none}
+  #d-1b-08 .after button:focus-visible{outline:3px solid #e2702a;outline-offset:3px}
+
+  /* 09 contrast every state */
+  #d-1b-09 .stage{height:290px;background:#fff;place-items:center stretch}
+  #d-1b-09 .g{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center}
+  #d-1b-09 .inp{width:100%;height:40px;padding:0 10px;border:1.5px solid #d6d3d1;border-radius:9px;background:#fff;color:#16161a;font:16px "DM Sans",system-ui,sans-serif}
+  #d-1b-09 .before .inp::placeholder{color:#bdc1c7;opacity:1}
+  #d-1b-09 .after .inp::placeholder{color:#6b7280;opacity:1}
+  #d-1b-09 .btn{width:100%;min-height:40px;border:0;border-radius:9px;background:#16161a;color:#fff;font-weight:700;font-size:14px;transition:background .15s}
+  #d-1b-09 .before .hb:hover,#d-1b-09 .before .hb.hov{background:#f5b47f}
+  #d-1b-09 .after .hb:hover,#d-1b-09 .after .hb.hov{background:#33373e}
+  #d-1b-09 .btn:disabled{cursor:not-allowed}
+  #d-1b-09 .before .btn:disabled{background:#f3f4f6;color:#d1d5db}
+  #d-1b-09 .after .btn:disabled{background:#e5e7eb;color:#4b5563}
+  #d-1b-09 .err{margin:0;font-size:14px;font-weight:600}
+  #d-1b-09 .before .err{color:#f87171}
+  #d-1b-09 .after .err{color:#b91c1c}
+  #d-1b-09 .bd{display:grid;justify-items:end;gap:2px;font-size:10.5px;line-height:1.15;color:#57534e}
+  #d-1b-09 .bd b{padding:2px 6px;border-radius:5px;color:#fff;font-size:11px;white-space:nowrap}
+  #d-1b-09 .before .bd b{background:#d92d20}
+  #d-1b-09 .after .bd b{background:#067647}
+
+  /* 10 readable mobile tables */
+  #d-1b-10 .stage{height:340px}
+  #d-1b-10 .ph{display:flex;flex-direction:column;width:170px;height:272px;border:5px solid #16161a;border-radius:26px;background:#fff;overflow:hidden}
+  #d-1b-10 .ph-t{flex:none;margin:0;padding:12px 12px 6px;font-weight:700;font-size:13px}
+  #d-1b-10 .ph-t span{display:block;font-weight:400;font-size:11px;color:#57534e}
+  #d-1b-10 .scr{flex:1;overflow:auto;padding:0 10px 10px;overscroll-behavior:contain}
+  #d-1b-10 .scr:focus-visible{outline-offset:-3px}
+  #d-1b-10 table{border-collapse:collapse;font-size:11.5px}
+  #d-1b-10 th{padding:5px 10px 5px 0;text-align:left;font-size:10.5px;color:#57534e;white-space:nowrap;border-bottom:1px solid #16161a}
+  #d-1b-10 td{padding:6px 10px 6px 0;white-space:nowrap;border-bottom:1px solid #eeece8}
+  #d-1b-10 .before table{min-width:270px}
+  #d-1b-10 .after table{width:100%}
+  #d-1b-10 .after thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  #d-1b-10 .after tr,#d-1b-10 .after td{display:block}
+  #d-1b-10 .after tr{padding:7px 0;border-bottom:1px solid #eeece8}
+  #d-1b-10 .after td{display:flex;justify-content:space-between;padding:1px 0;border:0}
+  #d-1b-10 .after td::before{content:attr(data-label) " ";font-weight:700;color:#57534e}
+  #d-1b-10 .after td:first-child{margin-bottom:2px;font-weight:700;font-size:13px}
+  #d-1b-10 .after td:first-child::before{content:none}
+</style>
+
+<article class="d" id="d-1b-01" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">1</span>
+    <h3>Text before assets</h3>
+    <p class="d-what">Show real text at once and let images fill their reserved slots as they arrive, instead of a spinner hiding everything.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light map, mission brief and recap cards: show names, stars and buttons at once while island art and 3D scenes stream in.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="ld" aria-hidden="true"><i class="spin"></i>Loading…</div><div class="cnt"><p class="hd">Recent missions</p><div class="cards"><div class="card"><div class="th t1 in"></div><b>Palm Ridge</b><span>★★★</span></div><div class="card"><div class="th t2 in"></div><b>Kite Point</b><span>★★☆</span></div><div class="card"><div class="th t3 in"></div><b>Twin Steps</b><span>★☆☆</span></div></div><button type="button" class="cont">Continue Kite Point</button></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="ld" aria-hidden="true"><i class="spin"></i>Loading…</div><div class="cnt"><p class="hd">Recent missions</p><div class="cards"><div class="card"><div class="th t1 in"></div><b>Palm Ridge</b><span>★★★</span></div><div class="card"><div class="th t2 in"></div><b>Kite Point</b><span>★★☆</span></div><div class="card"><div class="th t3 in"></div><b>Twin Steps</b><span>★☆☆</span></div></div><button type="button" class="cont">Continue Kite Point</button></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Press Play both, and see which side you can read first.</p>
+      <button type="button" class="d-play">Play both</button>
+    </div>
+    <pre class="d-code"><code>&lt;!-- text renders first; images keep their space --&gt;
+&lt;img src="palm-ridge.jpg" width="400" height="300" loading="lazy" alt=""&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-02" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">2</span>
+    <h3>Undo, don't confirm</h3>
+    <p class="d-what">Do the action straight away and offer Undo in a toast, instead of stopping people with an “Are you sure?” dialog.</p>
+    <p class="d-fit"><b>With care</b> Fits the teacher's homework list and a parent's saved profiles, but children's screens should have no destructive actions, and a five-second toast is too quick for slow readers.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="lst"><div class="hdr"><b>This week's missions</b><button type="button" class="reset" hidden>Reset</button></div><ul></ul></div><div class="ov" role="dialog" aria-modal="true" aria-labelledby="d-1b-02-dt"><div class="dlg"><p class="dt" id="d-1b-02-dt">Remove mission?</p><p class="ds">Are you sure? This can't be undone.</p><div><button type="button" class="cn">Cancel</button><button type="button" class="ok">Remove</button></div></div></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="lst"><div class="hdr"><b>This week's missions</b><button type="button" class="reset" hidden>Reset</button></div><ul></ul></div><div class="toast" role="status"><span></span><button type="button" class="undo">Undo</button></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Remove a mission on both sides, then press Undo on the right.</p>
+    </div>
+    <pre class="d-code"><code>removeItem(id);
+toast('Item removed', { action: 'Undo', onAction: () =&gt; restoreItem(id) });</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-03" data-fit="no">
+  <div class="d-side">
+    <span class="d-num">3</span>
+    <h3>Highlight differences only</h3>
+    <p class="d-what">A Differences only switch hides the rows where every option matches, so the few that differ stand out.</p>
+    <p class="d-fit"><b>Skip</b> Children never compare spec tables; only a teacher choosing between missions would use it.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="cmp"><div class="hdr"><b>Compare</b></div><table><thead><tr><th></th><th>Palm Ridge</th><th>Kite Point</th></tr></thead><tbody></tbody></table></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="cmp"><div class="hdr"><b>Compare</b><button type="button" class="sw" role="switch" aria-checked="false">Differences only<i></i></button></div><table><thead><tr><th></th><th>Palm Ridge</th><th>Kite Point</th></tr></thead><tbody></tbody></table><p class="note">4 matching rows hidden</p></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Turn on Differences only on the right.</p>
+    </div>
+    <pre class="d-code"><code>// hide rows where every product matches
+const diff = rows.filter(r =&gt; new Set(r.values).size &gt; 1);</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-04" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">4</span>
+    <h3>Show password rules upfront</h3>
+    <p class="d-what">List the password rules under the field and tick each one as it's met, instead of revealing them after a failed submit.</p>
+    <p class="d-fit"><b>With care</b> Only on the parent or teacher sign-up page; children should get a picture code with no rules to learn.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="f"><p class="cap">Teacher sign-up</p><label for="d-1b-04-pb">Create password</label><input class="inp" id="d-1b-04-pb" type="password" autocomplete="new-password"><p class="msg" role="alert"></p><button type="button" class="go">Create account</button></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="f"><p class="cap">Teacher sign-up</p><label for="d-1b-04-pa">Create password</label><input class="inp" id="d-1b-04-pa" type="password" autocomplete="new-password" aria-describedby="d-1b-04-rules"><ul class="rules" id="d-1b-04-rules"><li>At least 8 characters</li><li>One number</li><li>One symbol</li></ul><button type="button" class="go">Create account</button></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Type a password on both sides, then press Create account.</p>
+    </div>
+    <pre class="d-code"><code>&lt;input type="password" aria-describedby="pw-rules"&gt;
+&lt;ul id="pw-rules"&gt;&lt;li&gt;8+ characters&lt;/li&gt;&lt;li&gt;1 number&lt;/li&gt;&lt;/ul&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-05" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">5</span>
+    <h3>Mark optional fields</h3>
+    <p class="d-what">Mark the few optional fields “(optional)” in plain words; asterisks are a code many children and parents can't read.</p>
+    <p class="d-fit"><b>With care</b> Our games have no forms today; use it on a join-a-class or player-card screen if we add one.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice"><div class="f"><label for="d-1b-05-b1">Player name <span class="req">*</span></label><input class="inp" id="d-1b-05-b1" data-req autocomplete="off"><label for="d-1b-05-b2">Class code <span class="req">*</span></label><input class="inp" id="d-1b-05-b2" data-req autocomplete="off"><label for="d-1b-05-b3">Favourite animal</label><input class="inp" id="d-1b-05-b3" autocomplete="off"><button type="button" class="go">Save my card</button></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice"><div class="f"><label for="d-1b-05-a1">Player name</label><input class="inp" id="d-1b-05-a1" data-req autocomplete="off"><label for="d-1b-05-a2">Class code</label><input class="inp" id="d-1b-05-a2" data-req autocomplete="off"><label for="d-1b-05-a3">Favourite animal <span class="opt">(optional)</span></label><input class="inp" id="d-1b-05-a3" autocomplete="off"><button type="button" class="go">Save my card</button></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Fill in only what you must on both sides, then press Save my card.</p>
+    </div>
+    <pre class="d-code"><code>&lt;label for="animal"&gt;Favourite animal &lt;span&gt;(optional)&lt;/span&gt;&lt;/label&gt;
+&lt;input id="animal" name="animal"&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-06" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">6</span>
+    <h3>Descriptive button text</h3>
+    <p class="d-what">Buttons say what will happen, like “Keep playing” and “Quit mission”, so nobody has to decode Cancel and OK.</p>
+    <p class="d-fit"><b>Yes</b> The Last Light pause dialog and tide-fail card (Keep playing / Quit mission) and the Ice Cave explanation's Try again and Next buttons.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage rescue"><div class="dlg"><p class="tt">Are you sure?</p><p class="ds">Your rope plan for Palm Ridge will be lost.</p><div class="row"><button type="button" class="b2" data-act="keep">Cancel</button><button type="button" class="b1" data-act="quit">OK</button></div><p class="res" aria-live="polite"></p></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage rescue"><div class="dlg"><p class="tt">Quit Palm Ridge?</p><p class="ds">Your rope plan will be lost.</p><div class="row"><button type="button" class="b2" data-act="keep">Keep playing</button><button type="button" class="b1" data-act="quit">Quit mission</button></div><p class="res" aria-live="polite"></p></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">On both sides, press the button that keeps you playing.</p>
+    </div>
+    <pre class="d-code"><code>&lt;!-- say what happens, not "OK" --&gt;
+&lt;button&gt;Keep playing&lt;/button&gt; &lt;button&gt;Quit mission&lt;/button&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-07" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">7</span>
+    <h3>Format hints upfront</h3>
+    <p class="d-what">Show the expected format under the label before anyone types, instead of explaining it in an error afterwards.</p>
+    <p class="d-fit"><b>With care</b> Dates only appear on teacher screens like a homework due date, but the same idea puts “metres” beside the Last Light side-length entry before the child types.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="f"><p class="cap">Homework · Kite Point</p><label for="d-1b-07-b">Due date</label><input class="inp" id="d-1b-07-b" autocomplete="off"><p class="msg" aria-live="polite"></p><button type="button" class="go">Save</button></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="f"><p class="cap">Homework · Kite Point</p><label for="d-1b-07-a">Due date</label><p class="hint" id="d-1b-07-h">Format: <b>DD/MM/YYYY</b></p><input class="inp" id="d-1b-07-a" autocomplete="off" aria-describedby="d-1b-07-h"><p class="msg" aria-live="polite"></p><button type="button" class="go">Save</button></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Type a due date on both sides (try 12/25/2026), then press Save.</p>
+    </div>
+    <pre class="d-code"><code>&lt;label for="due"&gt;Due date&lt;/label&gt;
+&lt;p id="due-hint"&gt;Format: DD/MM/YYYY&lt;/p&gt;
+&lt;input id="due" aria-describedby="due-hint"&gt;</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-08" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">8</span>
+    <h3>Visible keyboard focus</h3>
+    <p class="d-what">Keep a clear focus ring for keyboard users instead of removing outlines, so they always know where they are.</p>
+    <p class="d-fit"><b>Yes</b> Every Ice Cave picker option, tap-cube and Check button, and every Last Light keypad key, for children who play with a keyboard or switch.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage ice" tabindex="-1"><div class="q"><p class="qt">Which is a factor of 24?</p><div class="opts"><button type="button" class="opt" aria-pressed="false">5</button><button type="button" class="opt" aria-pressed="false">6</button><button type="button" class="opt" aria-pressed="false">7</button></div><button type="button" class="chk">Check</button><p class="fb" aria-live="polite"></p></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage ice" tabindex="-1"><div class="q"><p class="qt">Which is a factor of 24?</p><div class="opts"><button type="button" class="opt" aria-pressed="false">5</button><button type="button" class="opt" aria-pressed="false">6</button><button type="button" class="opt" aria-pressed="false">7</button></div><button type="button" class="chk">Check</button><p class="fb" aria-live="polite"></p></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Click an empty spot in a pane, then press Tab a few times.</p>
+    </div>
+    <pre class="d-code"><code>/* never remove outlines without a replacement */
+:focus-visible { outline: 3px solid #e2702a; outline-offset: 3px; }</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-09" data-fit="yes">
+  <div class="d-side">
+    <span class="d-num">9</span>
+    <h3>Contrast every state</h3>
+    <p class="d-what">Check contrast for placeholder, hover, disabled and error states too, not just the default, so every state stays readable.</p>
+    <p class="d-fit"><b>Yes</b> The greyed-out Check button and picker hints in Ice Cave, and locked missions on the Last Light map, must stay readable for young eyes on cheap tablets.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="g"><input class="inp" placeholder="Search islands" aria-label="Search islands"><span class="bd">Placeholder<b>1.8:1 ✗</b></span><button type="button" class="btn hb">Start mission</button><span class="bd">Hover<b>1.8:1 ✗</b></span><button type="button" class="btn" disabled>Locked</button><span class="bd">Disabled<b>1.3:1 ✗</b></span><p class="err">No island found.</p><span class="bd">Error<b>2.8:1 ✗</b></span></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="g"><input class="inp" placeholder="Search islands" aria-label="Search islands"><span class="bd">Placeholder<b>4.8:1 ✓</b></span><button type="button" class="btn hb">Start mission</button><span class="bd">Hover<b>12:1 ✓</b></span><button type="button" class="btn" disabled>Locked</button><span class="bd">Disabled<b>6.1:1 ✓</b></span><p class="err">No island found.</p><span class="bd">Error<b>6.5:1 ✓</b></span></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Hover or press Start mission on both sides, then compare the grey text.</p>
+    </div>
+    <pre class="d-code"><code>::placeholder { color: #6b7280; }                       /* 4.8:1 */
+.btn:hover    { background: #33373e; }                  /* 12:1 */
+.btn:disabled { color: #4b5563; background: #e5e7eb; }  /* 6.1:1 */
+.error        { color: #b91c1c; }                       /* 6.5:1 */</code></pre>
+  </div>
+</article>
+
+<article class="d" id="d-1b-10" data-fit="maybe">
+  <div class="d-side">
+    <span class="d-num">10</span>
+    <h3>Readable mobile tables</h3>
+    <p class="d-what">On narrow screens, each table row becomes a stacked card where every value keeps its label, so nobody scrolls sideways.</p>
+    <p class="d-fit"><b>With care</b> The teacher's class results page on a phone; children's own recap screens should be cards from the start.</p>
+  </div>
+  <div class="d-main">
+    <div class="d-pair">
+      <div class="pane before"><span class="tag">Before</span><div class="stage"><div class="ph"><p class="ph-t">Class results<span>Class 5B · this week</span></p><div class="scr" tabindex="0" aria-label="Class results"></div></div></div></div>
+      <div class="pane after"><span class="tag">After</span><div class="stage"><div class="ph"><p class="ph-t">Class results<span>Class 5B · this week</span></p><div class="scr" tabindex="0" aria-label="Class results"></div></div></div></div>
+    </div>
+    <div class="d-tools">
+      <p class="d-try">Find Leo's time on both phones.</p>
+    </div>
+    <pre class="d-code"><code>@media (max-width: 600px) { tr, td { display: block; } }
+td::before { content: attr(data-label) " "; font-weight: 700; }</code></pre>
+  </div>
+</article>
+
+<script>
+{
+  const qa = (root, sel) => [...root.querySelectorAll(sel)];
+
+  /* 01 text before assets: before waits for every image, after shows text and fills slots */
+  {
+    const id = 'd-1b-01';
+    let timers = [];
+    DD.play(id, () => {
+      timers.forEach(clearTimeout); timers = [];
+      DD.both(id, (st, after) => {
+        const th = qa(st, '.th');
+        st.classList.add('rs');
+        th.forEach(t => t.classList.remove('in'));
+        st.classList.toggle('loading', !after);
+        void st.offsetWidth;
+        st.classList.remove('rs');
+        if (after) [500, 1300, 2400].forEach((ms, i) => timers.push(setTimeout(() => th[i].classList.add('in'), ms)));
+        else timers.push(setTimeout(() => { st.classList.remove('loading'); th.forEach(t => t.classList.add('in')); }, 2400));
+      });
+    });
+  }
+
+  /* 02 undo, don't confirm */
+  {
+    const items = [['Palm Ridge', '#ff9a5a'], ['Kite Point', '#72e1cf'], ['Twin Steps', '#ffbf47']];
+    DD.both('d-1b-02', (st, after) => {
+      const ul = st.querySelector('ul'), reset = st.querySelector('.reset');
+      const ov = st.querySelector('.ov'), toast = st.querySelector('.toast');
+      const gone = new Set();
+      let back = -1, pending = -1, last = -1, opener = null, tt;
+      const render = () => {
+        ul.innerHTML = items.map(([n, c], i) => gone.has(i) ? '' :
+          `<li${i === back ? ' class="back"' : ''}><i style="background:${c}"></i><span>${n}</span><button type="button" class="rm" data-i="${i}" aria-label="Remove ${n}">Remove</button></li>`).join('')
+          || '<li class="none">No missions set.</li>';
+        reset.hidden = !gone.size;
+        back = -1;
+      };
+      const hideToast = () => { clearTimeout(tt); toast && toast.classList.remove('show'); };
+      const closeDlg = () => {
+        ov.classList.remove('open');
+        const to = opener && opener.isConnected ? opener : st.querySelector('.rm') || reset;
+        to && to.focus({ preventScroll: true });
+      };
+      render();
+      st.addEventListener('keydown', e => { if (e.key === 'Escape' && ov && ov.classList.contains('open')) closeDlg(); });
+      st.addEventListener('click', e => {
+        const b = e.target.closest('button');
+        if (!b) return;
+        if (b.classList.contains('rm')) {
+          const i = +b.dataset.i;
+          if (!after) {
+            pending = i; opener = b;
+            ov.querySelector('.dt').textContent = `Remove ${items[i][0]}?`;
+            ov.classList.add('open');
+            ov.querySelector('.cn').focus({ preventScroll: true });
+          } else {
+            gone.add(i); last = i; render();
+            toast.querySelector('span').textContent = `${items[i][0]} removed`;
+            toast.classList.add('show');
+            clearTimeout(tt); tt = setTimeout(hideToast, 5000);
+          }
+        } else if (b.classList.contains('cn')) closeDlg();
+        else if (b.classList.contains('ok')) { gone.add(pending); opener = null; render(); closeDlg(); }
+        else if (b.classList.contains('undo')) { gone.delete(last); back = last; render(); hideToast(); }
+        else if (b.classList.contains('reset')) { gone.clear(); hideToast(); render(); }
+      });
+    });
+  }
+
+  /* 03 highlight differences only */
+  {
+    const rows = [
+      { k: 'Topic', values: ['Perimeter', 'Perimeter'] },
+      { k: 'Sides', values: ['4', '4'] },
+      { k: 'Posts', values: ['4', '4'] },
+      { k: 'Rope', values: ['24 m', '30 m'] },
+      { k: 'Tide', values: ['Slow', 'Fast'] },
+      { k: 'Stars', values: ['3', '3'] }
+    ];
+    // hide rows where every option matches
+    const diff = rows.filter(r => new Set(r.values).size > 1);
+    DD.both('d-1b-03', st => {
+      st.querySelector('tbody').innerHTML = rows.map(r =>
+        `<tr class="${diff.includes(r) ? 'df' : 'sm'}"><td>${r.k}</td><td>${r.values.join('</td><td>')}</td></tr>`).join('');
+      const sw = st.querySelector('.sw');
+      if (sw) sw.addEventListener('click', () => {
+        const on = sw.getAttribute('aria-checked') !== 'true';
+        sw.setAttribute('aria-checked', on);
+        st.classList.toggle('only', on);
+      });
+    });
+  }
+
+  /* 04 show password rules upfront */
+  {
+    const tests = [s => s.length >= 8, s => /\d/.test(s), s => /[^A-Za-z0-9]/.test(s)];
+    DD.both('d-1b-04', (st, after) => {
+      const inp = st.querySelector('.inp'), go = st.querySelector('.go'), msg = st.querySelector('.msg');
+      const lis = qa(st, '.rules li');
+      const check = () => tests.map(t => t(inp.value));
+      inp.addEventListener('input', () => {
+        const r = check();
+        lis.forEach((li, i) => { li.classList.toggle('ok', r[i]); if (r[i]) li.classList.remove('miss'); });
+        if (after && r.every(Boolean)) inp.classList.remove('bad');
+        if (go.classList.contains('done')) { go.classList.remove('done'); go.textContent = 'Create account'; }
+      });
+      go.addEventListener('click', () => {
+        const r = check(), good = r.every(Boolean);
+        inp.classList.toggle('bad', !good);
+        if (good) { go.classList.add('done'); go.textContent = '✓ Account created'; }
+        if (after) lis.forEach((li, i) => li.classList.toggle('miss', !r[i]));
+        else msg.textContent = good ? '' : '⚠\uFE0E Password doesn’t meet requirements.';
+      });
+    });
+  }
+
+  /* 05 mark optional fields */
+  {
+    DD.both('d-1b-05', st => {
+      const go = st.querySelector('.go'), req = qa(st, '.inp[data-req]');
+      qa(st, '.inp').forEach(i => i.addEventListener('input', () => {
+        i.classList.remove('bad');
+        if (go.classList.contains('done')) { go.classList.remove('done'); go.textContent = 'Save my card'; }
+      }));
+      go.addEventListener('click', () => {
+        const empty = req.filter(i => !i.value.trim());
+        req.forEach(i => i.classList.toggle('bad', !i.value.trim()));
+        if (empty.length) empty[0].focus({ preventScroll: true });
+        else { go.classList.add('done'); go.textContent = '✓ Card saved'; }
+      });
+    });
+  }
+
+  /* 06 descriptive button text */
+  {
+    DD.both('d-1b-06', st => {
+      const res = st.querySelector('.res');
+      let t;
+      st.addEventListener('click', e => {
+        const b = e.target.closest('button[data-act]');
+        if (!b) return;
+        const keep = b.dataset.act === 'keep';
+        res.textContent = keep ? 'Still on Palm Ridge' : 'Mission quit: back to the map';
+        res.className = 'res show ' + (keep ? 'keep' : 'quit');
+        clearTimeout(t); t = setTimeout(() => res.classList.remove('show'), 2600);
+      });
+    });
+  }
+
+  /* 07 format hints upfront */
+  {
+    const parse = v => {
+      const m = v.trim().match(/^(\d{1,2})\/(\d{1,2})\/(\d{4})$/);
+      if (!m) return null;
+      const d = new Date(+m[3], m[2] - 1, +m[1]);
+      return d.getMonth() === m[2] - 1 && d.getDate() === +m[1] ? d : null;
+    };
+    const nice = d => d.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' });
+    DD.both('d-1b-07', (st, after) => {
+      const inp = st.querySelector('.inp'), go = st.querySelector('.go'), msg = st.querySelector('.msg');
+      const say = (txt, ok) => { msg.textContent = txt; msg.classList.toggle('ok', !!ok); };
+      inp.addEventListener('input', () => {
+        if (go.classList.contains('done')) { go.classList.remove('done'); go.textContent = 'Save'; }
+        if (after) { inp.classList.remove('bad'); const d = parse(inp.value); say(d ? '✓ Due ' + nice(d) : '', true); }
+        else if (msg.classList.contains('ok')) say('');
+      });
+      go.addEventListener('click', () => {
+        const d = parse(inp.value);
+        inp.classList.toggle('bad', !d);
+        if (d) { go.classList.add('done'); go.textContent = '✓ Saved'; say('✓ Due ' + nice(d), true); }
+        else say('⚠\uFE0E Invalid date.');
+      });
+    });
+  }
+
+  /* 08 visible keyboard focus */
+  {
+    DD.both('d-1b-08', st => {
+      const opts = qa(st, '.opt'), fb = st.querySelector('.fb');
+      opts.forEach(o => o.addEventListener('click', () => {
+        opts.forEach(x => x.setAttribute('aria-pressed', x === o));
+        fb.textContent = '';
+      }));
+      st.querySelector('.chk').addEventListener('click', () => {
+        const sel = opts.find(o => o.getAttribute('aria-pressed') === 'true');
+        fb.textContent = !sel ? 'Pick a number first.' : sel.textContent === '6' ? 'Yes! 6 × 4 = 24' : 'Not this one. Try again!';
+      });
+    });
+  }
+
+  /* 09 contrast every state: press = hover on touch */
+  {
+    qa(document, '#d-1b-09 .hb').forEach(b => {
+      b.addEventListener('pointerdown', () => b.classList.add('hov'));
+      ['pointerup', 'pointerleave', 'pointercancel'].forEach(ev => b.addEventListener(ev, () => b.classList.remove('hov')));
+    });
+  }
+
+  /* 10 readable mobile tables */
+  {
+    const cols = ['Name', 'Missions', 'Stars', 'Hints', 'Time'];
+    const kids = [['Mia', 6, 15, 2, '12:40'], ['Leo', 5, 12, 4, '14:05'], ['Aarav', 6, 17, 1, '11:20'], ['Zoe', 4, 9, 3, '16:30']];
+    const html = `<table><thead><tr>${cols.map(c => `<th>${c}</th>`).join('')}</tr></thead><tbody>${
+      kids.map(r => `<tr>${r.map((v, i) => `<td data-label="${cols[i]}">${v}</td>`).join('')}</tr>`).join('')}</tbody></table>`;
+    DD.both('d-1b-10', st => { st.querySelector('.scr').innerHTML = html; });
+  }
+}
+</script>
